@@ -9,7 +9,7 @@ export default (): MiniSpec => ({
   cta: 'Next step: the full guide for this place',
   inputs: [
     { id: 'jur', label: 'Start here: country or state where the person lived', def: -1, options: jurOpts() },
-    { id: 'value', label: 'Estate value', def: 350000, max: 50000000, help: valueHelp },
+    { id: 'value', label: 'Value of what they owned', def: 350000, max: 50000000, help: valueHelp },
     { id: 'will', label: 'Is there a valid will?', def: 1, options: yesNo() },
     { id: 'spouse', label: 'Married or civil partner at death?', def: 1, options: yesNo(), showIf: (v) => v.will === 0 },
     { id: 'children', label: 'Children', def: 2, options: childOpts(), showIf: (v) => v.will === 0 },

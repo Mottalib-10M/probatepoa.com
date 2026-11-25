@@ -7,7 +7,7 @@ export default (): MiniSpec => ({
   cta: 'Fee and timing for letters of administration',
   inputs: [
     { id: 'jur', label: 'Where the person lived', def: -1, options: jurOpts(hasIntestacy) },
-    { id: 'value', label: 'Estate after debts and funeral costs', def: 350000, max: 50000000 },
+    { id: 'value', label: 'Value of what they owned, after debts and funeral costs', def: 350000, max: 50000000 },
     { id: 'spouse', label: 'Married or in a civil partnership at death?', def: 1, options: yesNo() },
     { id: 'children', label: 'Children or grandchildren', def: 2, options: childOpts() },
     { id: 'parents', label: 'A parent, brother or sister still alive?', def: 0, options: yesNo() },

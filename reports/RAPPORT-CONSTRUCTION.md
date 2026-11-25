@@ -1,26 +1,46 @@
 # Rapport de construction — probatepoa.com (2026-11-25)
 
 Idée n° 1 de `reports/niches-2026-11-25/SYNTHESE-IDEES.md` : succession, procurations, testaments, anglais, 5 pays
-(Royaume-Uni, Irlande, Canada, Australie, Nouvelle-Zélande). Domaines : `reports/DOMAINES.md` (préféré probatepoa.com,
-puis probatefeecheck.com, probatesums.com ; vérifiés libres, aucun achat).
+(Royaume-Uni, Irlande, Canada, Australie, Nouvelle-Zélande). 34 pages indexables.
+Domaines : `reports/DOMAINES.md` (préféré probatepoa.com, puis probatefeecheck.com, probatesums.com ; libres, aucun achat).
 
-## État (repris par un second agent, le premier ayant manqué de contexte)
-- Dépôt git LOCAL du site (`git init`, jamais de remote). Commit de reprise 4972d3a ; tour 3 testé sur 5db25e9.
-- `npm run check` : 0 (34 pages indexables ; check-sources 85 sources, 0 morte, 5 bloquées aux robots à vérifier à la main).
-- Dossiers de tours renommés pour le tri naturel : `test-naif-2026-11-25-tour01`, `-tour02`, puis `-tour03`…
-- Tour 1 : 5/6/6 · 7/6/6 · 5/6/6. Tour 2 : 6/7/6 · 7/6/7 · 5/5/6.
+## État exact (pause demandée par le coordinateur, refonte de la trame à porter ensuite)
+- **Non validé.** Dernier tour testé : tour 4 (commit 8522011) : Sandra 7/7/7 · Josh 7/7/8 · Bridget 5/6/7,
+  moyennes Clarté 6,3 · Facilité 6,7 · Utilité 7,3. Le senior (Clarté 5) reste le point bloquant.
+- Progression : tour 1 5,7/6,0/6,0 · tour 2 6,0/6,0/6,3 · tour 3 5,7/5,7/7,0 · tour 4 6,3/6,7/7,3.
+- Corrections du tour 4 faites et commitées, **non testées** (voir `test-naif-2026-11-25-tour04/synthese.md`).
+  `npm run check` : à 0 sur 8522011. Sur le dernier commit : build, snippets et tous les contrôles sans navigateur à 0 ;
+  les contrôles Playwright (layout, premier écran, contraste, saisie, nombres, sources) non relancés, verrou occupé par d'autres agents
+  (2 essais, `lockf` 10 min) : à relancer avec `_trame/avec-verrou-playwright.sh npm run check`.
+- Dépôt git LOCAL du site (`git init`, jamais de remote). Dossiers de tours renommés pour le tri naturel :
+  `test-naif-2026-11-25-tour01` … `-tour04` (le prochain : `-tour05`).
+- Pas de nouveau tour lancé (consigne de pause). Serveur de prévisualisation arrêté.
 
-## Tour 3 (corrections testées)
-- Lieu vide par défaut (« Choose the country or state »), seul champ affiché tant qu'il n'est pas choisi ; choix retenu
-  de page en page (localStorage, repli sans lui) ; page d'un pays → l'outil part de ce pays, modifiable (plus de « Set by this page »).
-- Mention d'exemple en clair : « put in your own details above to see your result » (test de trame adapté dans le site, commenté).
-- Lien direct « Official site: … » sous le résultat (service officiel où déposer la demande, ou barème officiel).
-- Menu court (3 rubriques, 14 liens), toutes les pages au pied de page ; intro de l'accueil en une phrase.
+## Déjà en place (tours 3 et 4)
+- Lieu vide par défaut (« Choose the country or state »), seul champ visible tant qu'il n'est pas choisi ; choix retenu
+  de page en page (localStorage, repli sans lui) ; page d'un pays → l'outil part de ce pays, modifiable.
+- Mention d'exemple sous le choix du lieu, au-dessus des autres champs : « … — type your own details below to see your result »
+  (tests de trame copiés adaptés dans le site, commentés). Symbole de la monnaie du lieu dans les champs de montant.
+- Lien direct « Official site: … → » sous chaque résultat de frais (5 sources ajoutées : scApply, onApply, bcApply, abApply, vicApply).
+- Menu court (3 rubriques, 14 liens), toutes les pages au pied de page ; intro de l'accueil en une phrase ; raccourcis pays
+  sous l'outil ; encart « Husband, wife or partner died? » (biens communs, réserve écossaise) ; tableaux et sections par pays repliés.
+- Libellé unique « Value of what they owned » ; ligne « Value counted » (Angleterre : net, assessed value, NCPFO 2004 —
+  à reporter dans `audit/AUDIT-PARAMETRES.md`) ; NSW : avis de 14 jours et délai total ; Irlande/Irlande du Nord : coût via solicitor.
 
-## Tour 3 → tour 4
-- Tour 3 (5db25e9) : Karen 5/5/7 · Liam 7/6/7 · Maureen 5/6/7 (moyennes 5,7 / 5,7 / 7,0). Corrections dans `test-naif-2026-11-25-tour03/synthese.md`, commit 8522011, check à 0.
-- Tour 4 lancé sur 8522011 (testeurs écrivent eux-mêmes `testeur-N.md`). Captures : `scratchpad/tour.sh NN` (captures.mjs + choix d'un lieu sur l'accueil).
+## Ce que les testeurs reprochent encore (tour 4)
+- Jargon et sigles dans le texte de fond (PA1P, caveat, sealed copies, grant, intestacy) : le senior décroche.
+- Accueil encore long sous l'outil ; la refonte de trame (texte de fond et sources repliés sous le résultat) y répond.
+- Nom « Probate POA » (POA non expliqué) ; inheritance tax absente (non retenu : autre site du portefeuille) ;
+  vérificateur de testament peu visible ; étapes de l'exécuteur sans le « comment ».
 
-## Reste avant la mise en ligne (étapes 4+ du §15.3, éditeur)
+## Reste avant la mise en ligne
+- Porter la refonte de trame, puis tour 5 de trois nouveaux testeurs jusqu'à `check-test-naif.py --moyenne-min=7` à 0.
 - SERP à refaire dans Chrome géolocalisé ; volume page par page (§2.0.2) non mesuré.
-- Icône à copier dans `_trame/icones-propres/` : `public/favicon.svg` du site (non copiée, écriture dans _trame réservée).
+- Icône à copier dans `_trame/icones-propres/` : `public/favicon.svg` du site (non copiée).
+- Script de captures du tour : `captures.mjs` avec chemins explicites (le sitemap pointe vers probatepoa.com, pas en ligne :
+  sans chemins, seuls l'accueil et --aussi sont capturés) + un passage « lieu choisi » (Playwright, sous verrou).
+
+## Défaut de trame noté (pour l'éditeur)
+- `check-test-naif.py` trie naturellement : « test-naif-2026-11-25b » passe après « …-25-tour03 » (« -t » < « b ») ;
+  d'où le renommage des anciens dossiers en tour01/tour02.
+- `captures.mjs` sans chemin lit le sitemap sur le domaine de production : en local, aucun page du sitemap n'est prise.

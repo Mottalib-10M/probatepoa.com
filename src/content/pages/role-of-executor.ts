@@ -43,7 +43,7 @@ export default defineGuide({
 </ul>
 
 <h2>Stepping down</h2>
-<p>An executor who has not yet dealt with the estate can renounce. Once they have taken steps (sometimes called intermeddling), renouncing needs the court. An executor can also keep the right to apply later while others act.</p>
+<p>An executor who has not yet dealt with the estate can renounce. Once they have started dealing with the estate (paying bills, selling things: lawyers call it intermeddling), renouncing needs the court. An executor can also keep the right to apply later while others act.</p>
 
 <h2>When there is no executor</h2>
 <p>If none can act, the person entitled under the will or the intestacy rules applies as administrator. ${h.a('letters-of-administration', 'Letters of administration')} explains the order.</p>

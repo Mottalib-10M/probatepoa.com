@@ -536,6 +536,7 @@
    "name": "England and Wales",
    "country": "uk",
    "cur": "GBP",
+   "basis": "net (after debts)",
    "grant": "grant of probate",
    "probate": [
     {

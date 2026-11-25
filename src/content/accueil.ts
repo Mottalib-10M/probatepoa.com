@@ -53,6 +53,7 @@ ${h.table(['Country or state', 'Document', 'Fee', 'Free below', 'Fee change alre
 <h2>Probate, confirmation, certificate: one job, several names</h2>
 <p>Whatever it is called, the document does one thing: it proves to banks, pension funds, share registrars and land registries that a named person may collect and distribute the estate. England and Wales, Northern Ireland, Ireland and most of Canada and New Zealand call it a grant of probate when there is a will and letters of administration when there is not. Scotland calls it confirmation, issued by the sheriff court. Ontario calls it a certificate of appointment of estate trustee, with or without a will. The ${h.a('probate', 'probate guide')} walks through the vocabulary, and the ${h.a('letters-of-administration', 'page on letters of administration')} covers estates with no will.</p>
 
+<details class="my-4 rounded-lg border border-navy-200 px-3 py-2"><summary class="cursor-pointer font-medium text-navy-900">Read the rules country by country</summary>
 <h2>England and Wales</h2>
 <p>Applications go to HM Courts and Tribunals Service, online through MyHMCTS for solicitors and the public service for everyone else, or on paper form PA1P (with a will) or PA1A (without). The fee is ${fee(h, 'ew', EX)} for any estate above ${cur(h, 'ew', nilBand(h, 'ew')!)}, in force since ${h.date(h.M.enVigueur(ew.probate).from)}; it was ${cur(h, 'ew', ew.previousFee as number)} before. Extra sealed copies cost ${cur(h, 'ew', ew.copies!.withApplication)} each when ordered with the application and ${cur(h, 'ew', ew.copies!.later)} later. If inheritance tax is due, HMRC must first confirm the account, which adds weeks. Detail on the ${h.a('apply-for-probate', 'application steps')}, the ${h.a('pa1p', 'PA1P form')} and ${h.a('probate-how-long', 'how long probate takes')}.</p>
 
@@ -73,6 +74,8 @@ ${h.table(['Country or state', 'Document', 'Fee', 'Free below', 'Fee change alre
 
 <h2>Australia</h2>
 <p>Each state and territory revises its Supreme Court fee on 1 July. Western Australia (${fee(h, 'wa', EX)}) and Queensland (${fee(h, 'qld', EX)}) charge one flat fee; New South Wales and Victoria use bands on the gross estate, with nothing to pay ${nilText(h, 'nsw')} in New South Wales and ${nilText(h, 'vic')} in Victoria. Family provision claims run from the death in New South Wales and Queensland, but from the grant elsewhere. See ${h.a('probate-australia', 'all eight scales')}, then ${h.a('probate-nsw', 'New South Wales')}, ${h.a('probate-victoria', 'Victoria')} and ${h.a('probate-queensland', 'Queensland')}.</p>
+
+</details>
 
 <h2>When there is no will</h2>
 <p>When there is no will, a law (the intestacy rules) decides who inherits. In most places the surviving husband, wife or civil partner takes a fixed sum first, then a share of what is left, and the children share the rest; in Ireland there is no fixed sum, and the spouse takes two thirds when there are children. Unmarried partners get nothing under these rules in the UK and Ireland, however long they lived together, and must go to court instead.</p>

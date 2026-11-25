@@ -19,7 +19,7 @@ export default defineGuide({
     ],
     body: (h) => `
 <h2>England and Wales: the Probate Service</h2>
-<p>HMCTS runs probate as a national service. Online applications are processed centrally; paper forms go to the address on the form. Contested matters (a challenge to a will, removal of an executor) go to the High Court’s Chancery Division or, below its financial limits, the County Court. The fee for the grant is ${fee(h, 'ew', 400000)} above the nil band.</p>
+<p>HMCTS runs probate as a national service. Online applications are processed centrally; paper forms go to the address on the form. Contested matters (a challenge to a will, removal of an executor) go to the High Court’s Chancery Division or, below its financial limits, the County Court. The fee for the grant is ${fee(h, 'ew', 400000)} above the no-fee limit.</p>
 
 <h2>Scotland: the sheriff court</h2>
 <p>An executor applies to the sheriff court for the sheriffdom where the person was domiciled; if they lived abroad, Edinburgh. The fee is set by the ${h.src('scConfirm', 'Sheriff Court Fees Order 2026')}: ${fee(h, 'sc', 400000)} for an estate over the middle band. See ${h.a('confirmation-scotland', 'confirmation in Scotland')}.</p>

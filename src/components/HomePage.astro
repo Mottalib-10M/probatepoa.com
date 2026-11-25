@@ -26,6 +26,7 @@ const jsonLd = [websiteSchema(lang), organizationSchema(lang), webPageSchema({ n
     <div id="outil" data-outil class="scroll-mt-24"><MiniSim client:load kind="estate" lang={lang} href={route('probate', lang)} idPrefix="home" /></div>
   </Hero>
   <p class="mb-3 text-base text-navy-900">Or go straight to the guide for: <Fragment set:html={[['grant-of-probate', 'England and Wales'], ['confirmation-scotland', 'Scotland'], ['probate-northern-ireland', 'Northern Ireland'], ['probate-ireland', 'Ireland'], ['probate-fees-ontario', 'Canada'], ['probate-australia', 'Australia'], ['probate-new-zealand', 'New Zealand']].map(([id, t]) => H.a(id, t)).join(' · ')} /></p>
+  <p class="mb-3 rounded-lg border-l-4 border-accent-500 bg-navy-50 p-3 text-base text-navy-900"><strong>Husband, wife or partner died?</strong> Things in both your names (a joint bank account, a home in both names) usually pass straight to you, without probate (in Scotland, only where the title deeds or the account say so). Probate is for what was in their name alone.</p>
   <p class="mb-2 text-sm text-navy-700">Fees checked on {H.date(P.retrieved_at)}. Below, the rules place by place.</p>
   <Clamp text={x.resume(H)} lang={lang} id="clamp-home" sentences={1} class="mb-3" />
   <p class="mb-8 text-sm text-navy-700">Site published by <a href={route('about', lang)} class="underline">{AUTHOR_NAME}</a> (the company that runs this site), an independent publisher with no link to any court, law firm or will writer.</p>

@@ -13,7 +13,7 @@ const MENU: Array<[string, string[]]> = [
   ['By country', ['grant-of-probate', 'confirmation-scotland', 'probate-northern-ireland', 'probate-ireland', 'probate-fees-ontario', 'probate-australia', 'probate-new-zealand']],
   ['Power of attorney and wills', ['power-of-attorney', 'lasting-power-of-attorney', 'how-to-make-a-will']],
 ];
-const MENU_LABEL: Record<string, string> = { 'grant-of-probate': 'England and Wales', 'confirmation-scotland': 'Scotland', 'probate-northern-ireland': 'Northern Ireland', 'probate-ireland': 'Ireland', 'probate-fees-ontario': 'Canada (Ontario, BC, Alberta)', 'probate-australia': 'Australia', 'probate-new-zealand': 'New Zealand' };
+const MENU_LABEL: Record<string, string> = { 'grant-of-probate': 'England and Wales', 'confirmation-scotland': 'Scotland', 'probate-northern-ireland': 'Northern Ireland', 'probate-ireland': 'Ireland', 'probate-fees-ontario': 'Canada (Ontario, BC, Alberta)', 'probate-australia': 'Australia (NSW, Victoria, Queensland…)', 'probate-new-zealand': 'New Zealand' };
 export const navCategories = (lang: Locale): NavCategory[] => MENU.map(([l, ids]) => ({ label: l, links: ids.filter((id) => pageById(id)).map((id) => ({ ...link(id, lang), label: MENU_LABEL[id] ?? label(id, lang) })) }));
 export const navDirect = (_lang: Locale): NavLink[] => [];
 export const footerColumns = (lang: Locale): NavCategory[] => [...GROUPS.map((g) => ({ label: GROUP_LABEL[g], links: inGroup(g, lang) })).filter((c) => c.links.length), { label: 'Site', links: ['home', 'method', 'about', 'contact', 'editorial', 'widget', 'terms', 'privacy', 'cookies'].map((i) => link(i, lang)) }];
