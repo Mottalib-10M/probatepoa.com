@@ -17,6 +17,10 @@ puis probatefeecheck.com, probatesums.com ; vérifiés libres, aucun achat).
 - Lien direct « Official site: … » sous le résultat (service officiel où déposer la demande, ou barème officiel).
 - Menu court (3 rubriques, 14 liens), toutes les pages au pied de page ; intro de l'accueil en une phrase.
 
+## Tour 3 → tour 4
+- Tour 3 (5db25e9) : Karen 5/5/7 · Liam 7/6/7 · Maureen 5/6/7 (moyennes 5,7 / 5,7 / 7,0). Corrections dans `test-naif-2026-11-25-tour03/synthese.md`, commit 8522011, check à 0.
+- Tour 4 lancé sur 8522011 (testeurs écrivent eux-mêmes `testeur-N.md`). Captures : `scratchpad/tour.sh NN` (captures.mjs + choix d'un lieu sur l'accueil).
+
 ## Reste avant la mise en ligne (étapes 4+ du §15.3, éditeur)
 - SERP à refaire dans Chrome géolocalisé ; volume page par page (§2.0.2) non mesuré.
 - Icône à copier dans `_trame/icones-propres/` : `public/favicon.svg` du site (non copiée, écriture dans _trame réservée).
