@@ -32,6 +32,10 @@ import MentionExemple from './MentionExemple';
 import { deuxPoints, exempleSuppose, libellesTrame } from '../../lib/libelles-trame';
 import { formatNumber } from '../../lib/format';
 import type { MiniInput } from '../../lib/mini-types';
+import { jurOf } from '../../lib/minis/_kit';
+import { jur } from '../../lib/engine/index';
+// probatepoa.com : symbole de la monnaie du lieu choisi dans les champs de montant (« 350,000 » seul était lu comme deviné).
+const SYM: Record<string, string> = { GBP: '£', EUR: '€', CAD: 'CA$', AUD: 'A$', NZD: 'NZ$' };
 
 interface Props { kind: string; lang?: string; href?: string; title?: string; idPrefix?: string; defaults?: Record<string, number>; saisiParLeLecteur?: boolean;
   /** Champs fixés par la page : gardés à `defaults[id]` (sinon `def`), non affichés comme champs, nommés sous le formulaire. */
@@ -68,7 +72,7 @@ export default function MiniSim({ kind, lang = 'en', href, title, idPrefix = 'm'
   const dp = deuxPoints(lang);
   const champ = (i: MiniInput) => (i.options
     ? <SelectField key={i.id} id={fid(i.id)} label={i.label} value={String(v[i.id])} onChange={(x) => set(i.id)(Number(x))} options={i.options} help={i.help} />
-    : <NumberField key={i.id} id={fid(i.id)} label={i.label} value={v[i.id]} onChange={set(i.id)} unit={i.unit} max={i.max} decimals={i.decimals} help={i.help} />);
+    : <NumberField key={i.id} id={fid(i.id)} label={i.label} value={v[i.id]} onChange={set(i.id)} unit={i.unit ?? (aJur && ['value', 'home'].includes(i.id) ? SYM[jur(jurOf(v)).cur] : undefined)} max={i.max} decimals={i.decimals} help={i.help} />);
   const visibles = spec.inputs.filter((i) => !locked.includes(i.id) && (!i.showIf || i.showIf(v)) && (!sansJur || i.id === 'jur'));
   const fixes = spec.inputs.filter((i) => locked.includes(i.id));
   const avances = visibles.filter((i) => i.avance);
@@ -78,7 +82,10 @@ export default function MiniSim({ kind, lang = 'en', href, title, idPrefix = 'm'
       <p className="text-base font-semibold text-navy-900">{title ?? spec.title}</p>
       <div className="mt-3 grid gap-5 sm:grid-cols-2 [&>*]:min-w-0">
         <form className="space-y-3" onSubmit={(e) => e.preventDefault()}>
-          {visibles.filter((i) => !i.avance).map(champ)}
+          {/* probatepoa.com (testeurs 2026-11-25) : la mention d'exemple au-dessus des champs, visible avant les valeurs pré-remplies. */}
+          {visibles.filter((i) => !i.avance && i.id === 'jur').map(champ)}
+          {out && visibles.length > 1 && <MentionExemple lang={lang} touched={saisis} modifiables={visibles.length - (aJur ? 1 : 0)} suppose={exemple ?? exempleSuppose(spec.exemple, v)} />}
+          {visibles.filter((i) => !i.avance && i.id !== 'jur').map(champ)}
           {avances.length > 0 && (
             <details data-repli className="rounded-lg border border-navy-200 px-3 py-2">
               <summary className="cursor-pointer text-sm font-medium text-navy-700">{lib.plusDeReglages}
@@ -95,7 +102,6 @@ export default function MiniSim({ kind, lang = 'en', href, title, idPrefix = 'm'
         </form>
         <div aria-live="polite" className="rounded-lg bg-navy-50 p-4">
           {!out ? <p data-choisir className="text-base font-semibold text-navy-900">Choose the country or state above to see the answer.</p> : <>
-          <MentionExemple lang={lang} touched={saisis} modifiables={visibles.length - (aJur ? 1 : 0)} suppose={exemple ?? exempleSuppose(spec.exemple, v)} />
           <p className="text-sm font-medium text-navy-700">{out.head[0]}</p>
           <p className="tabular-nums mt-1 text-3xl font-bold text-navy-900 [overflow-wrap:anywhere]">{out.head[1]}</p>
           {out.alert && <p data-alerte role="note" className="mt-2 border-l-4 border-amber-500 pl-2 text-sm font-semibold text-navy-900">{out.alert}</p>}

@@ -3,7 +3,7 @@ import { cur, J, frac, fee } from '../_t';
 import type { JurId } from '../../lib/engine/index';
 
 export default defineGuide({
-  id: 'letters-of-administration', group: 'probate', order: 6, tool: 'intestacy', defaults: { value: 450000 },
+  id: 'letters-of-administration', group: 'probate', order: 6, tool: 'intestacy', defaults: { value: 350000 },
   related: ['grant-of-probate', 'apply-for-probate', 'how-to-make-a-will', 'probate'],
   sources: ['ewNetSum', 'ewAea46', 'niSpouse', 'ieSuccession', 'onShare', 'bcWesa', 'scPrior', 'nzSmall'],
   en: {

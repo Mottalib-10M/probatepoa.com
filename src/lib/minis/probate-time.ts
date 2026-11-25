@@ -4,7 +4,7 @@ import { jur, waitWeeks } from '../engine/index';
 import { jurOpts, jurOf } from './_kit';
 export default (): MiniSpec => ({
   title: 'How much longer until the grant',
-  cta: 'Fees and who inherits, by jurisdiction',
+  cta: 'Fees and who inherits, country by country',
   inputs: [
     { id: 'jur', label: 'Where you applied', def: -1, options: jurOpts() },
     { id: 'since', label: 'Weeks since you sent the application', def: 4, max: 104, unit: 'weeks' },

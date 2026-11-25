@@ -12,7 +12,7 @@ export default (): MiniSpec => ({
   exemple: (v) => `Example for a grant issued ${v.weeks} weeks ago in ${jur(jurOf(v)).name}`,
   run: (v) => {
     const id = jurOf(v), c = jur(id).contest;
-    if (!c) return { head: ['Court time limit', 'None of this kind'], rows: [], note: id === 'sc' ? 'Scotland has no family provision claim: a spouse or child claims legal rights instead, which do not depend on the will.' : 'This jurisdiction’s time limit is not covered on this site yet: check the statute or ask a lawyer.' };
+    if (!c) return { head: ['Court time limit', 'None of this kind'], rows: [], note: id === 'sc' ? 'Scotland has no family provision claim: a spouse or child claims legal rights instead, which do not depend on the will.' : 'This place’s time limit is not covered on this site yet: check the statute or ask a lawyer.' };
     const total = c.months ? (c.months * 52) / 12 : (c.days ?? 0) / 7;
     const left = Math.round(total - v.weeks);
     const limit = c.months ? `${c.months} months` : `${c.days} days`;

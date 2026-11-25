@@ -1,9 +1,8 @@
 import { defineGuide } from '../../lib/guide-types';
 import { fee, contestText, J } from '../_t';
-import { idx } from '../../lib/minis/_kit';
 
 export default defineGuide({
-  id: 'role-of-executor', group: 'probate', order: 0, tool: 'estate', defaults: { jur: idx('ew'), value: 420000, will: 1 },
+  id: 'role-of-executor', group: 'probate', order: 0, tool: 'estate', defaults: { value: 350000, will: 1 },
   related: ['apply-for-probate', 'probate-how-long', 'contentious-probate', 'grant-of-probate'],
   sources: ['ewApply', 'ewIa4', 'onEat', 'nzProbate'],
   en: {

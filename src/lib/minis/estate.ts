@@ -20,7 +20,7 @@ export default (): MiniSpec => ({
     const rows: Array<[string, string]> = [...basisRow(id), ['Document needed', v.will === 1 ? j.grant : id === 'sc' ? 'confirmation (executor-dative)' : 'letters of administration']];
     if (f.next) rows.push([`Fee from ${d(f.next.from)}`, m(f.next.fee, id)]);
     rows.push(['Usual wait', w ? (w[0] === w[1] ? `about ${w[0]} weeks` : `${w[0]} to ${w[1]} weeks`) : 'not published']);
-    if (v.will === 0 && !hasIntestacy(id)) rows.push(['Who inherits', 'not covered yet for this jurisdiction']);
+    if (v.will === 0 && !hasIntestacy(id)) rows.push(['Who inherits', 'not covered yet for this place']);
     if (v.will === 0 && hasIntestacy(id)) { const h = intestacy(id, v.value, { spouse: v.spouse === 1, children: v.children, parents: false }); if (v.spouse === 1) rows.push(['Spouse inherits', m(h.spouse, id)]); if (h.children) rows.push(['Children, all together', m(h.children, id)]); }
     const c = j.contest;
     const de = c?.from === 'death' ? 'the death' : 'the grant';

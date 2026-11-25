@@ -15,7 +15,7 @@ export const HOME = {
       const go = (id: string, text: string) => h.a(id, text).replace('<a ', '<a class="font-semibold text-white underline" ');
       return `Someone has died? Choose where they lived: you see the official fee, the usual wait and who inherits.<br>${go('role-of-executor', 'Executor? What to do, in order')}`;
     },
-    resume: (h: Helpers) => `Getting the legal right to deal with someone’s estate costs a fixed court fee in most places, not a percentage. In England and Wales the probate fee is ${fee(h, 'ew', EX)} for any estate above ${cur(h, 'ew', nilBand(h, 'ew')!)}, and HMCTS says to expect the grant within about ${h.num(h.M.waitWeeks('ew')![0])} weeks. Scotland charges ${fee(h, 'sc', EX)} for confirmation of an estate this size, rising to ${feeNext(h, 'sc', EX)} on ${h.date(h.M.suivant(J(h, 'sc').probate)!.from)}. Ireland uses bands on the net estate and doubles the fee when you apply without a solicitor. Ontario is the exception: its estate administration tax grows with the estate, ${fee(h, 'on', EX)} on ${cur(h, 'on', EX)}. Registering a lasting power of attorney in England and Wales costs ${cur(h, 'ew', poa(h, 'ew').register)} per document. Where there is no will, a statute decides the shares: a surviving spouse in England and Wales keeps the first ${cur(h, 'ew', J(h, 'ew').intestacy.legacy![0]!)} and half of the rest when there are children. Family members who were left out usually have ${contestText(h, 'ew')} from the grant to go to court.`,
+    resume: (h: Helpers) => `Getting the legal right to deal with someone’s estate (everything they owned) costs a fixed court fee in most places, not a percentage. In England and Wales the probate fee is ${fee(h, 'ew', EX)} for any estate above ${cur(h, 'ew', nilBand(h, 'ew')!)}, and HMCTS says to expect the grant within about ${h.num(h.M.waitWeeks('ew')![0])} weeks. Scotland charges ${fee(h, 'sc', EX)} for confirmation of an estate this size, rising to ${feeNext(h, 'sc', EX)} on ${h.date(h.M.suivant(J(h, 'sc').probate)!.from)}. Ireland uses bands on the net estate and doubles the fee when you apply without a solicitor. Ontario is the exception: its estate administration tax grows with the estate, ${fee(h, 'on', EX)} on ${cur(h, 'on', EX)}. Registering a lasting power of attorney in England and Wales costs ${cur(h, 'ew', poa(h, 'ew').register)} per document. Where there is no will, a statute decides the shares: a surviving spouse in England and Wales keeps the first ${cur(h, 'ew', J(h, 'ew').intestacy.legacy![0]!)} and half of the rest when there are children. Family members who were left out usually have ${contestText(h, 'ew')} from the grant to go to court.`,
     faqs: (h: Helpers): FAQ[] => [
       { q: 'Is probate a percentage of the estate?', open: true, a: `Not in the UK, Ireland or New Zealand: those courts charge a flat or banded fee, so ${fee(h, 'ew', EX)} in England and Wales whether the estate is worth ${cur(h, 'ew', EX)} or ten times that. Ontario and British Columbia are different, because their charge is a tax on the value. Solicitors who quote a percentage are quoting their own fee, which no statute fixes.` },
       { q: 'Who pays the probate fee, the executor or the estate?', a: 'The executor pays it when applying, then takes it back from the estate before anything is shared out. Banks will often release money from the dead person’s account straight to the court or HMRC for the fee and any tax due, so nobody needs to fund it from their own savings for long.' },
@@ -45,7 +45,9 @@ export const HOME = {
 
 <h2>Official fee for an estate of ${h.num(EX)} in local currency</h2>
 <p>To compare like with like, the table applies each schedule to an estate of ${h.num(EX)} pounds, euros or dollars. Each row gives the fee today, then the value below which nothing is charged (“none” when every estate pays); and any rise already written into law.</p>
-${h.table(['Jurisdiction', 'Document', 'Fee', 'No-fee threshold', 'Next fee'], feeRows, `Court or tax fee for an estate of ${h.num(EX)} in local currency, schedules in force on ${h.date(h.P.retrieved_at)}`)}
+<details class="my-4 rounded-lg border border-navy-200 px-3 py-2"><summary class="cursor-pointer font-medium text-navy-900">Show the table for every country and state</summary>
+${h.table(['Country or state', 'Document', 'Fee', 'Free below', 'Fee change already announced'], feeRows, `Court or tax fee for an estate of ${h.num(EX)} in local currency, schedules in force on ${h.date(h.P.retrieved_at)}`)}
+</details>
 <p>Two patterns stand out. The UK, Ireland, Alberta and New Zealand charge a flat or banded court fee that stops growing at some point, so a large estate pays little in proportion. Ontario and British Columbia levy a charge per thousand dollars with no ceiling, which is why a house in Toronto can cost several thousand dollars to pass through probate when the same house in Manchester costs ${fee(h, 'ew', EX)}.</p>
 
 <h2>Probate, confirmation, certificate: one job, several names</h2>
@@ -73,17 +75,23 @@ ${h.table(['Jurisdiction', 'Document', 'Fee', 'No-fee threshold', 'Next fee'], f
 <p>Each state and territory revises its Supreme Court fee on 1 July. Western Australia (${fee(h, 'wa', EX)}) and Queensland (${fee(h, 'qld', EX)}) charge one flat fee; New South Wales and Victoria use bands on the gross estate, with nothing to pay ${nilText(h, 'nsw')} in New South Wales and ${nilText(h, 'vic')} in Victoria. Family provision claims run from the death in New South Wales and Queensland, but from the grant elsewhere. See ${h.a('probate-australia', 'all eight scales')}, then ${h.a('probate-nsw', 'New South Wales')}, ${h.a('probate-victoria', 'Victoria')} and ${h.a('probate-queensland', 'Queensland')}.</p>
 
 <h2>When there is no will</h2>
-<p>Intestacy rules give the surviving husband, wife or civil partner a fixed sum first, then a fraction of what is left, with the rest going to the children. Unmarried partners get nothing under these rules in the UK and Ireland, however long they lived together, and must go to court instead.</p>
+<p>When there is no will, a law (the intestacy rules) decides who inherits. In most places the surviving husband, wife or civil partner takes a fixed sum first, then a share of what is left, and the children share the rest; in Ireland there is no fixed sum, and the spouse takes two thirds when there are children. Unmarried partners get nothing under these rules in the UK and Ireland, however long they lived together, and must go to court instead.</p>
+<details class="my-4 rounded-lg border border-navy-200 px-3 py-2"><summary class="cursor-pointer font-medium text-navy-900">Show the table for every country and state</summary>
 ${h.table(['Jurisdiction', 'Spouse takes first', 'Share of the rest with children'], heirRows, 'Statutory shares on intestacy where the person left a spouse and children')}
+</details>
 <p>Scotland works differently: the spouse first takes prior rights in the home, its furniture and a cash sum, then legal rights in the moveable estate, and the children share what remains. The ${h.a('letters-of-administration', 'intestacy calculator')} handles all of these.</p>
 
 <h2>Powers of attorney</h2>
 <p>A power of attorney lets someone act for you while you are alive; it ends on death, which is when the executor takes over. Registration costs and rules differ more than probate fees do:</p>
+<details class="my-4 rounded-lg border border-navy-200 px-3 py-2"><summary class="cursor-pointer font-medium text-navy-900">Show the table for every country and state</summary>
 ${h.table(['Jurisdiction', 'Document', 'Fee to register', 'Next fee'], poaRows, 'Official fee to register one power of attorney')}
+</details>
 <p>Ontario, British Columbia, Alberta and New Zealand have no public register and no fee; the document takes effect once properly signed and witnessed. Start with the ${h.a('power-of-attorney', 'power of attorney guide')} or go straight to the ${h.a('lasting-power-of-attorney', 'lasting power of attorney')}.</p>
 
 <h2>How long it takes, and how long a claim can wait</h2>
+<details class="my-4 rounded-lg border border-navy-200 px-3 py-2"><summary class="cursor-pointer font-medium text-navy-900">Show the table for every country and state</summary>
 ${h.table(['Jurisdiction', 'Published wait for the grant', 'Time limit for a family claim'], timeRows, 'Registry waiting times and statutory time limits for claims against the estate')}
+</details>
 <p>Executors are wise not to pay out the whole estate before the claim period ends: a spouse, child or dependant who was left without reasonable provision can ask the court for more, and an executor who has already distributed may be personally exposed. The ${h.a('contentious-probate', 'contentious probate page')} counts down the time left.</p>
 
 <h2>What the official fee leaves out</h2>

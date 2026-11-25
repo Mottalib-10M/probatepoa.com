@@ -41,7 +41,7 @@ const toolHref = ROUTES.some((r) => r.id === cible) && cible !== page.id ? route
     </div>
   </Hero>
   <article>
-    <p class="mb-2 text-base font-medium text-navy-900">Your answer is above. What follows explains it, with the rules and the sources.</p>
+    <p class="mb-2 text-base font-medium text-navy-900">The tool above gives the answer. What follows explains the rules, with the sources.</p>
     <Clamp text={resume} lang={lang} id={`clamp-${page.id}`} sentences={1} class="mb-3" />
     <p class="mb-8 text-sm text-navy-700">Site published by <a href={route('about', lang)} class="underline hover:text-navy-900">{AUTHOR_NAME}</a> (the company that runs this site), an independent publisher with no link to any court, law firm or will writer. · <a href={route('editorial', lang)} class="underline hover:text-navy-900">{ui.editorialPolicy}</a> · <a href={route('method', lang)} class="underline hover:text-navy-900">{label('method', lang)}</a></p>
     <div class="prose prose-slate max-w-none">

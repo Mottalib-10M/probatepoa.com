@@ -2,7 +2,7 @@ import { defineGuide } from '../../lib/guide-types';
 import { fee, J } from '../_t';
 
 export default defineGuide({
-  id: 'probate-court', group: 'probate', order: 7, tool: 'probate-fee', defaults: { value: 400000 },
+  id: 'probate-court', group: 'probate', order: 7, tool: 'probate-fee', defaults: { value: 350000 },
   related: ['probate', 'contentious-probate', 'confirmation-scotland', 'probate-northern-ireland'],
   sources: ['ewApply', 'scConfirm', 'niApply', 'ieApply', 'nzProbate'],
   en: {
