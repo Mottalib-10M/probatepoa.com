@@ -6,7 +6,7 @@ export default (): MiniSpec => ({
   title: 'Time left to make a claim against the estate',
   cta: 'Probate fees and timings',
   inputs: [
-    { id: 'jur', label: 'Where the person lived', def: 0, options: jurOpts() },
+    { id: 'jur', label: 'Where the person lived', def: -1, options: jurOpts() },
     { id: 'weeks', label: 'Weeks since the grant (or since the death, where the limit runs from the death)', def: 10, max: 520, unit: 'weeks' },
   ],
   exemple: (v) => `Example for a grant issued ${v.weeks} weeks ago in ${jur(jurOf(v)).name}`,

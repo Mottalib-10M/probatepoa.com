@@ -1,14 +1,14 @@
 /** Outil de l'accueil : la démarche entière pour une juridiction (frais, délai, héritiers, délai de recours). */
 import type { MiniSpec } from '../mini-types';
 import { probateFee, intestacy, jur, waitWeeks, hasIntestacy } from '../engine/index';
-import { jurOpts, jurOf, m, d, yesNo, childOpts, valueHelp, basisRow, feeNote, claimLabel } from './_kit';
+import { jurOpts, jurOf, m, d, yesNo, childOpts, valueHelp, basisRow, feeNote, claimLabel, official } from './_kit';
 /** Page guide de chaque juridiction (les petits États australiens partagent la page Australie). */
 const GUIDE: Record<string, string> = { ew: 'grant-of-probate', sc: 'confirmation-scotland', ni: 'probate-northern-ireland', ie: 'probate-ireland', nz: 'probate-new-zealand', on: 'probate-fees-ontario', bc: 'probate-fees-bc', ab: 'probate-fees-alberta', nsw: 'probate-nsw', vic: 'probate-victoria', qld: 'probate-queensland' };
 export default (): MiniSpec => ({
   title: 'Fee, wait and heirs for one estate',
   cta: 'Next step: the full guide for this place',
   inputs: [
-    { id: 'jur', label: 'Start here: country or state where the person lived', def: 0, options: jurOpts() },
+    { id: 'jur', label: 'Start here: country or state where the person lived', def: -1, options: jurOpts() },
     { id: 'value', label: 'Estate value', def: 350000, max: 50000000, help: valueHelp },
     { id: 'will', label: 'Is there a valid will?', def: 1, options: yesNo() },
     { id: 'spouse', label: 'Married or civil partner at death?', def: 1, options: yesNo(), showIf: (v) => v.will === 0 },
@@ -26,6 +26,6 @@ export default (): MiniSpec => ({
     const de = c?.from === 'death' ? 'the death' : 'the grant';
     rows.push([claimLabel, c ? (c.months ? `${c.months} months from ${de}` : `${c.days} days from ${de}`) : id === 'sc' ? 'none (legal rights instead)' : 'not covered yet']);
     const page = GUIDE[id] ?? 'probate-australia';
-    return { head: ['Official fee', f.fee === 0 ? 'No fee' : m(f.fee, id)], rows, note: feeNote, go: [`Next step: how to apply in ${j.name} →`, `/en/${page}/`] };
+    return { head: ['Official fee', f.fee === 0 ? 'No fee' : m(f.fee, id)], rows, note: feeNote, official: official(id), go: [`Next step: how to apply in ${j.name} →`, `/en/${page}/`] };
   },
 });

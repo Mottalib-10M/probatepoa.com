@@ -3,7 +3,7 @@ import { fee, cur, J } from '../_t';
 import { idx } from '../../lib/minis/_kit';
 
 export default defineGuide({
-  id: 'probate-fees-alberta', group: 'probate', order: 14, tool: 'probate-fee', defaults: { jur: idx('ab'), value: 400000 }, locked: ['jur'],
+  id: 'probate-fees-alberta', group: 'probate', order: 14, tool: 'probate-fee', defaults: { jur: idx('ab'), value: 400000 },
   related: ['probate-fees-ontario', 'probate-fees-bc', 'letters-of-administration', 'power-of-attorney'],
   sources: ['abFees', 'abWsa', 'abPoa'],
   en: {

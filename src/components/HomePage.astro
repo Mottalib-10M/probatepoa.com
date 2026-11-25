@@ -25,7 +25,7 @@ const jsonLd = [websiteSchema(lang), organizationSchema(lang), webPageSchema({ n
   <Hero h1={x.h1} intro={x.intro(H)} slot="hero">
     <div id="outil" data-outil class="scroll-mt-24"><MiniSim client:load kind="estate" lang={lang} href={route('probate', lang)} idPrefix="home" /></div>
   </Hero>
-  <p class="mb-2 text-base font-medium text-navy-900">Your answer is above. What follows explains it, place by place.</p>
+  <p class="mb-2 text-base font-medium text-navy-900">Fees checked on {H.date(P.retrieved_at)}. Below, the rules place by place.</p>
   <Clamp text={x.resume(H)} lang={lang} id="clamp-home" sentences={1} class="mb-3" />
   <p class="mb-8 text-sm text-navy-700">Site published by <a href={route('about', lang)} class="underline">{AUTHOR_NAME}</a> (the company that runs this site), an independent publisher with no link to any court, law firm or will writer.</p>
   <div class="prose prose-slate max-w-none"><Fragment set:html={x.body(H)} /></div>

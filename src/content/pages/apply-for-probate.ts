@@ -3,7 +3,7 @@ import { fee, cur, nilBand, J } from '../_t';
 import { idx } from '../../lib/minis/_kit';
 
 export default defineGuide({
-  id: 'apply-for-probate', group: 'probate', order: 4, tool: 'probate-time', defaults: { jur: idx('ew'), since: 3 }, locked: ['jur'],
+  id: 'apply-for-probate', group: 'probate', order: 4, tool: 'probate-time', defaults: { jur: idx('ew'), since: 3 },
   related: ['grant-of-probate', 'pa1p', 'probate-how-long', 'role-of-executor'],
   sources: ['ewApply', 'ewAfter', 'ewFees'],
   en: {

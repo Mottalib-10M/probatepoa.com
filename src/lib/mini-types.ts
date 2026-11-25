@@ -12,7 +12,9 @@ export interface MiniOut { head: [string, string]; rows: Array<[string, string]>
   alert?: string;
   /** Lien qui dépend de la réponse : [libellé, chemin] (« Not eligible? See the other route → »). Remplace le lien
    *  fixe de la spec (`cta` + `href`) pour cette réponse ; chemin en dur, sans importer le routeur côté client. */
-  go?: [string, string] }
+  go?: [string, string];
+  /** Lien direct vers le site officiel où déposer la demande (probatepoa.com, 2026-11-25) : [libellé, URL]. */
+  official?: [string, string] }
 export interface MiniSpec {
   title: string; cta: string; inputs: MiniInput[];
   /** Ce que suppose l'exemple, en une phrase qui commence par « Example for… » dans la langue de la page

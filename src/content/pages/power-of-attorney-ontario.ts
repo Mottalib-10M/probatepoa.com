@@ -3,7 +3,7 @@ import { poa } from '../_t';
 import { idx } from '../../lib/minis/_kit';
 
 export default defineGuide({
-  id: 'power-of-attorney-ontario', group: 'poa', order: 26, tool: 'will-check', defaults: { jur: idx('on'), witnesses: 2, age: 70 }, locked: ['jur'],
+  id: 'power-of-attorney-ontario', group: 'poa', order: 26, tool: 'will-check', defaults: { jur: idx('on'), witnesses: 2, age: 70 },
   related: ['probate-fees-ontario', 'power-of-attorney', 'applying-for-power-of-attorney'],
   sources: ['onPoa', 'onSlra'],
   en: {

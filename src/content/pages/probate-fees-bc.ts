@@ -3,7 +3,7 @@ import { fee, cur, J } from '../_t';
 import { idx } from '../../lib/minis/_kit';
 
 export default defineGuide({
-  id: 'probate-fees-bc', group: 'probate', order: 13, tool: 'probate-fee', defaults: { jur: idx('bc'), value: 900000 }, locked: ['jur'],
+  id: 'probate-fees-bc', group: 'probate', order: 13, tool: 'probate-fee', defaults: { jur: idx('bc'), value: 900000 },
   related: ['probate-fees-ontario', 'probate-fees-alberta', 'contentious-probate', 'how-to-make-a-will'],
   sources: ['bcFee', 'bcRules', 'bcWesa', 'bcPoa'],
   en: {

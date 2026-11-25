@@ -3,7 +3,7 @@ import { cur, poa } from '../_t';
 import { idx } from '../../lib/minis/_kit';
 
 export default defineGuide({
-  id: 'power-of-attorney-scotland', group: 'poa', order: 24, tool: 'poa-fee', defaults: { jur: idx('sc'), docs: 2 }, locked: ['jur'],
+  id: 'power-of-attorney-scotland', group: 'poa', order: 24, tool: 'poa-fee', defaults: { jur: idx('sc'), docs: 2 },
   related: ['confirmation-scotland', 'lasting-power-of-attorney', 'applying-for-power-of-attorney', 'power-of-attorney'],
   sources: ['scPoa'],
   en: {

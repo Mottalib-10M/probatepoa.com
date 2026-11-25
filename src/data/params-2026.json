@@ -499,6 +499,36 @@
     "en": "Family Provision Act 1969 (ACT), section 9"
    },
    "published": "2023-12-12"
+  },
+  "scApply": {
+   "url": "https://www.scotcourts.gov.uk/taking-action/dealing-with-a-deceaseds-estate-in-scotland/guide-to-dealing-with-a-deceaseds-estate-in-scotland",
+   "label": {
+    "en": "Scottish Courts and Tribunals, Guide to dealing with a deceased's estate in Scotland"
+   }
+  },
+  "onApply": {
+   "url": "https://www.ontario.ca/page/apply-probate-estate",
+   "label": {
+    "en": "Ontario, Apply for probate of an estate"
+   }
+  },
+  "bcApply": {
+   "url": "https://www2.gov.bc.ca/gov/content/life-events/death/wills-estates",
+   "label": {
+    "en": "Government of British Columbia, Wills and estates"
+   }
+  },
+  "abApply": {
+   "url": "https://www.alberta.ca/surrogate-applications-non-contentious-matters",
+   "label": {
+    "en": "Alberta, Surrogate applications (probate and administration)"
+   }
+  },
+  "vicApply": {
+   "url": "https://www.supremecourt.vic.gov.au/wills-and-probate",
+   "label": {
+    "en": "Supreme Court of Victoria, Wills and probate"
+   }
   }
  },
  "jur": {

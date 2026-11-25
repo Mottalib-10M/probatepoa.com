@@ -13,7 +13,7 @@ export const HOME = {
     h1: 'Probate, power of attorney and wills: official fees and timing by country or state',
     intro: (h: Helpers) => {
       const go = (id: string, text: string) => h.a(id, text).replace('<a ', '<a class="font-semibold text-white underline" ');
-      return `Someone has died? See the official probate fees, how long it takes and who inherits. Fees checked on ${h.date(h.P.retrieved_at)}.<br>Where did they live? ${go('grant-of-probate', 'England and Wales')} · ${go('confirmation-scotland', 'Scotland')} · ${go('probate-northern-ireland', 'Northern Ireland')} · ${go('probate-ireland', 'Ireland')} · ${go('probate-fees-ontario', 'Canada')} · ${go('probate-australia', 'Australia')} · ${go('probate-new-zealand', 'New Zealand')}<br>Executor? ${go('role-of-executor', 'Start here: what to do, in order')}`;
+      return `Someone has died? Choose where they lived: you see the official fee, the usual wait and who inherits.<br>${go('role-of-executor', 'Executor? What to do, in order')}`;
     },
     resume: (h: Helpers) => `Getting the legal right to deal with someone’s estate costs a fixed court fee in most places, not a percentage. In England and Wales the probate fee is ${fee(h, 'ew', EX)} for any estate above ${cur(h, 'ew', nilBand(h, 'ew')!)}, and HMCTS says to expect the grant within about ${h.num(h.M.waitWeeks('ew')![0])} weeks. Scotland charges ${fee(h, 'sc', EX)} for confirmation of an estate this size, rising to ${feeNext(h, 'sc', EX)} on ${h.date(h.M.suivant(J(h, 'sc').probate)!.from)}. Ireland uses bands on the net estate and doubles the fee when you apply without a solicitor. Ontario is the exception: its estate administration tax grows with the estate, ${fee(h, 'on', EX)} on ${cur(h, 'on', EX)}. Registering a lasting power of attorney in England and Wales costs ${cur(h, 'ew', poa(h, 'ew').register)} per document. Where there is no will, a statute decides the shares: a surviving spouse in England and Wales keeps the first ${cur(h, 'ew', J(h, 'ew').intestacy.legacy![0]!)} and half of the rest when there are children. Family members who were left out usually have ${contestText(h, 'ew')} from the grant to go to court.`,
     faqs: (h: Helpers): FAQ[] => [
@@ -33,7 +33,7 @@ export const HOME = {
       });
       const heirRows = L.filter((id) => J(h, id).intestacy.model === 'share').map((id) => {
         const I = J(h, id).intestacy, [l0] = I.legacy!, [s1, s2] = I.share!;
-        return [J(h, id).name, l0 === null ? 'everything, if all children are also the spouse’s' : l0 === 0 ? 'no fixed sum' : cur(h, id, l0), l0 === null ? 'n/a' : s1 === s2 ? frac(s1) : `${frac(s1)} (one child), ${frac(s2)} (more)`];
+        return [J(h, id).name, l0 === null ? 'everything, if all children are also the spouse’s' : l0 === 0 ? 'no fixed sum' : cur(h, id, l0), l0 === null ? 'otherwise personal effects, a fixed sum and half' : s1 === s2 ? frac(s1) : `${frac(s1)} (one child), ${frac(s2)} (more)`];
       });
       const poaRows = L.filter((id) => h.M.hasPoa(id)).map((id) => { const p = poa(h, id), n = h.M.poaNext(id); return [J(h, id).name, p.name, p.register === 0 ? 'no registration fee' : cur(h, id, p.register), n ? `${cur(h, id, n.register)} from ${h.date(n.from)}` : '']; });
       const timeRows = L.map((id) => { const w = h.M.waitWeeks(id), c = contestText(h, id); return [J(h, id).name, w ? (w[0] === w[1] ? `about ${h.num(w[0])} weeks` : `${h.num(w[0])} to ${h.num(w[1])} weeks`) : 'not published', c ? `${c} ${contestFrom(h, id)}` : id === 'sc' ? 'no family provision claim' : 'not covered yet']; });

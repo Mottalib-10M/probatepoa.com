@@ -24,7 +24,7 @@
  * - `showIf` d'un champ : caché quand il ne change rien ; une valeur en mots longue passe sous son libellé.
  */
 import { LOCALE_TAG } from '../../data/site-config';
-import { useMemo, useState } from 'react';
+import { useEffect, useMemo, useState } from 'react';
 import NumberField from '../ui/NumberField';
 import SelectField from '../ui/SelectField';
 import { getSpec } from '../../lib/mini-specs';
@@ -46,18 +46,33 @@ export default function MiniSim({ kind, lang = 'en', href, title, idPrefix = 'm'
   const spec = getSpec(kind, lang);
   const [v, setV] = useState<Record<string, number>>(() => Object.fromEntries(spec.inputs.map((i) => [i.id, defaults[i.id] ?? i.def])));
   const [touched, setTouched] = useState<Record<string, boolean>>(() => (saisiParLeLecteur ? Object.fromEntries(spec.inputs.map((i) => [i.id, true])) : {}));
-  const out = useMemo(() => spec.run(v, touched), [v, spec, touched]);
-  const set = (id: string) => (x: number) => { setV((o) => ({ ...o, [id]: x })); setTouched((o) => (o[id] ? o : { ...o, [id]: true })); };
+  // probatepoa.com (testeurs du 2026-11-25) : le lieu part vide (« Choose the country or state »), sauf sur la page d'un
+  // pays (defaults.jur) ; le choix du lecteur le suit de page en page (localStorage, simple confort : repli sans lui).
+  const KEY = 'probatepoa-jur';
+  const aJur = spec.inputs.some((i) => i.id === 'jur');
+  const permis = (x: number) => spec.inputs.find((i) => i.id === 'jur')?.options?.some((o) => o.value === String(x) && x >= 0);
+  useEffect(() => {
+    if (!aJur || defaults.jur !== undefined || saisiParLeLecteur) return;
+    try { const x = Number(localStorage.getItem(KEY) ?? NaN); if (permis(x)) setV((o) => ({ ...o, jur: x })); } catch { /* stockage bloqué */ }
+  }, []);
+  const sansJur = aJur && v.jur < 0;
+  // Le lieu choisi n'est pas « votre chiffre » : la mention d'exemple reste tant que le reste n'est pas saisi.
+  const saisis = useMemo(() => Object.fromEntries(Object.entries(touched).filter(([k]) => k !== 'jur')), [touched]);
+  const out = useMemo(() => (sansJur ? null : spec.run(v, saisis)), [v, spec, saisis, sansJur]);
+  const set = (id: string) => (x: number) => {
+    setV((o) => ({ ...o, [id]: x })); setTouched((o) => (o[id] ? o : { ...o, [id]: true }));
+    if (id === 'jur' && x >= 0) try { localStorage.setItem(KEY, String(x)); } catch { /* stockage bloqué */ }
+  };
   const fid = (id: string) => `${idPrefix}-${kind}-${id}`;
   const lib = libellesTrame(lang);
   const dp = deuxPoints(lang);
   const champ = (i: MiniInput) => (i.options
     ? <SelectField key={i.id} id={fid(i.id)} label={i.label} value={String(v[i.id])} onChange={(x) => set(i.id)(Number(x))} options={i.options} help={i.help} />
     : <NumberField key={i.id} id={fid(i.id)} label={i.label} value={v[i.id]} onChange={set(i.id)} unit={i.unit} max={i.max} decimals={i.decimals} help={i.help} />);
-  const visibles = spec.inputs.filter((i) => !locked.includes(i.id) && (!i.showIf || i.showIf(v)));
+  const visibles = spec.inputs.filter((i) => !locked.includes(i.id) && (!i.showIf || i.showIf(v)) && (!sansJur || i.id === 'jur'));
   const fixes = spec.inputs.filter((i) => locked.includes(i.id));
   const avances = visibles.filter((i) => i.avance);
-  const lien: [string, string] | undefined = out.go ?? (href && spec.cta ? [`${spec.cta} →`, href] : undefined);
+  const lien: [string, string] | undefined = sansJur ? undefined : out?.go ?? (href && spec.cta ? [`${spec.cta} →`, href] : undefined);
   return (
     <div data-chrome data-mini={kind} className="not-prose rechner-mini my-8 rounded-xl border border-accent-200 bg-white p-4 shadow-sm sm:p-5">
       <p className="text-base font-semibold text-navy-900">{title ?? spec.title}</p>
@@ -79,7 +94,8 @@ export default function MiniSim({ kind, lang = 'en', href, title, idPrefix = 'm'
           )}
         </form>
         <div aria-live="polite" className="rounded-lg bg-navy-50 p-4">
-          <MentionExemple lang={lang} touched={touched} modifiables={visibles.length} suppose={exemple ?? exempleSuppose(spec.exemple, v)} />
+          {!out ? <p data-choisir className="text-base font-semibold text-navy-900">Choose the country or state above to see the answer.</p> : <>
+          <MentionExemple lang={lang} touched={saisis} modifiables={visibles.length - (aJur ? 1 : 0)} suppose={exemple ?? exempleSuppose(spec.exemple, v)} />
           <p className="text-sm font-medium text-navy-700">{out.head[0]}</p>
           <p className="tabular-nums mt-1 text-3xl font-bold text-navy-900 [overflow-wrap:anywhere]">{out.head[1]}</p>
           {out.alert && <p data-alerte role="note" className="mt-2 border-l-4 border-amber-500 pl-2 text-sm font-semibold text-navy-900">{out.alert}</p>}
@@ -89,9 +105,11 @@ export default function MiniSim({ kind, lang = 'en', href, title, idPrefix = 'm'
               : <tr key={l}><td className="py-1.5 pr-3 text-navy-700 hyphens-auto [overflow-wrap:anywhere]">{l}</td><td className="tabular-nums py-1.5 text-right text-navy-900 [overflow-wrap:break-word]">{x}</td></tr>))}
           </tbody></table>
           {out.note && <p className="mt-2 text-xs text-navy-700">{out.note}</p>}
+          {out.official && <a data-officiel href={out.official[1]} rel="noopener" className="mt-2 inline-block text-sm font-medium text-accent-700 underline">{out.official[0]}</a>}
+          </>}
         </div>
       </div>
-      {lien && <a data-lien-reponse={out.go ? '' : undefined} href={lien[1]} className="mt-4 inline-block text-sm font-medium text-accent-700 hover:underline">{lien[0]}</a>}
+      {lien && <a data-lien-reponse={out?.go ? '' : undefined} href={lien[1]} className="mt-4 inline-block text-sm font-medium text-accent-700 hover:underline">{lien[0]}</a>}
     </div>
   );
 }

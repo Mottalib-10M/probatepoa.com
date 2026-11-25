@@ -6,7 +6,7 @@ export default (): MiniSpec => ({
   title: 'Cost to register a power of attorney',
   cta: 'Every country’s power of attorney',
   inputs: [
-    { id: 'jur', label: 'Where the donor lives', def: 0, options: jurOpts(hasPoa) },
+    { id: 'jur', label: 'Where the donor lives', def: -1, options: jurOpts(hasPoa) },
     { id: 'docs', label: 'How many documents', def: 2, options: [{ value: '1', label: 'One (money or health)' }, { value: '2', label: 'Two (money and health)' }] },
   ],
   exemple: (v) => `Example for ${v.docs === 2 ? 'two documents' : 'one document'} in ${jur(jurOf(v)).name}`,

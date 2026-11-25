@@ -3,7 +3,7 @@ import { fee, cur, J } from '../_t';
 import { idx } from '../../lib/minis/_kit';
 
 export default defineGuide({
-  id: 'probate-ireland', group: 'probate', order: 11, tool: 'probate-fee', defaults: { jur: idx('ie'), value: 320000, personal: 1 }, locked: ['jur'],
+  id: 'probate-ireland', group: 'probate', order: 11, tool: 'probate-fee', defaults: { jur: idx('ie'), value: 320000, personal: 1 },
   related: ['enduring-power-of-attorney-ireland', 'letters-of-administration', 'probate-how-long', 'contentious-probate'],
   sources: ['ieFees', 'ieTimes', 'ieApply', 'ieSuccession'],
   en: {

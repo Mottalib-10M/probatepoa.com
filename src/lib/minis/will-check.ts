@@ -6,7 +6,7 @@ export default (): MiniSpec => ({
   title: 'Check a will was signed correctly (yours or a relative’s)',
   cta: 'What happens when there is no valid will',
   inputs: [
-    { id: 'jur', label: 'Where the will-maker lives or lived', def: 0, options: jurOpts(hasWill) },
+    { id: 'jur', label: 'Where the will-maker lives or lived', def: -1, options: jurOpts(hasWill) },
     { id: 'age', label: 'Age of the will-maker', def: 45, max: 120, unit: 'years' },
     { id: 'witnesses', label: 'Witnesses who signed', def: 2, max: 5 },
     { id: 'together', label: 'Were the witnesses in the room together when the will was signed?', def: 1, options: yesNo() },

@@ -3,7 +3,7 @@ import { fee, feeNext, cur, J, nilBand } from '../_t';
 import { idx } from '../../lib/minis/_kit';
 
 export default defineGuide({
-  id: 'probate-northern-ireland', group: 'probate', order: 10, tool: 'probate-fee', defaults: { jur: idx('ni'), value: 220000, personal: 1 }, locked: ['jur'],
+  id: 'probate-northern-ireland', group: 'probate', order: 10, tool: 'probate-fee', defaults: { jur: idx('ni'), value: 220000, personal: 1 },
   related: ['enduring-power-of-attorney', 'letters-of-administration', 'probate-court', 'probate-ireland'],
   sources: ['niProbate', 'niApply', 'niSpouse', 'niAe7', 'niIp6', 'niWills'],
   en: {

@@ -3,7 +3,7 @@ import { cur, poa } from '../_t';
 import { idx } from '../../lib/minis/_kit';
 
 export default defineGuide({
-  id: 'lasting-power-of-attorney', group: 'poa', order: 21, tool: 'poa-fee', defaults: { jur: idx('ew'), docs: 2 }, locked: ['jur'],
+  id: 'lasting-power-of-attorney', group: 'poa', order: 21, tool: 'poa-fee', defaults: { jur: idx('ew'), docs: 2 },
   related: ['applying-for-power-of-attorney', 'power-of-attorney', 'power-of-attorney-scotland', 'role-of-executor'],
   sources: ['opgFees', 'opgRegister'],
   en: {

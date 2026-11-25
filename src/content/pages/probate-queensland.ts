@@ -3,7 +3,7 @@ import { fee, cur, J, contestText } from '../_t';
 import { idx } from '../../lib/minis/_kit';
 
 export default defineGuide({
-  id: 'probate-queensland', group: 'probate', order: 19, tool: 'contest', defaults: { jur: idx('qld'), weeks: 20 }, locked: ['jur'],
+  id: 'probate-queensland', group: 'probate', order: 19, tool: 'contest', defaults: { jur: idx('qld'), weeks: 20 },
   related: ['probate-australia', 'probate-nsw', 'enduring-power-of-attorney-australia', 'contentious-probate'],
   sources: ['qldFees', 'qldApply', 'qldSuccession', 'qldPoa'],
   en: {

@@ -1,11 +1,17 @@
 /** Outils communs aux mini-simulateurs (préfixe « _ » : ignoré par le registre). */
 import { JURS, jur, type JurId } from '../engine/index';
+import { P, type SourceKey } from '../engine/params';
 import { moneyCite, displayDate } from '../format';
 export type L = 'en';
 export const yesNo = () => [{ value: '0', label: 'No' }, { value: '1', label: 'Yes' }];
 /** Liste des juridictions ; `filtre` restreint (ex. pays). La valeur est l'index dans JURS, stable pour les URL. */
-export const jurOpts = (filtre?: (id: JurId) => boolean) => JURS.map((id, i) => ({ id, value: String(i), label: jur(id).name })).filter((o) => !filtre || filtre(o.id)).map(({ value, label }) => ({ value, label }));
+// Lieu vide par défaut (leçon des testeurs du 2026-11-25) : -1 = « Choose… », MiniSim n'affiche rien d'autre tant qu'il n'est pas choisi.
+export const NO_JUR = -1;
+export const jurOpts = (filtre?: (id: JurId) => boolean) => [{ value: String(NO_JUR), label: 'Choose the country or state' }, ...JURS.map((id, i) => ({ id, value: String(i), label: jur(id).name })).filter((o) => !filtre || filtre(o.id)).map(({ value, label }) => ({ value, label }))];
 export const jurOf = (v: Record<string, number>) => JURS[v.jur] ?? JURS[0];
+/** Site officiel où l'on dépose la demande (ou, à défaut, le barème officiel) : lien direct sous chaque résultat. */
+const APPLY: Record<string, SourceKey> = { ew: 'ewApply', sc: 'scApply', ni: 'niApply', ie: 'ieApply', nz: 'nzProbate', on: 'onApply', bc: 'bcApply', ab: 'abApply', nsw: 'nswTimes', vic: 'vicApply', qld: 'qldApply', wa: 'waFees', sa: 'saFees', tas: 'tasFees', act: 'actFees', nt: 'ntFees' };
+export const official = (id: JurId): [string, string] => { const s = P.sources[APPLY[id]]; return [`Official site: ${s.label.en.split(',')[0]} →`, s.url]; };
 export const idx = (id: JurId) => JURS.indexOf(id);
 export const m = (n: number, id: JurId) => moneyCite(n, jur(id).cur);
 export const d = (iso: string) => displayDate(iso, 'en-GB');

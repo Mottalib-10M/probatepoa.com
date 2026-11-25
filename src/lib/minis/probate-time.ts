@@ -6,7 +6,7 @@ export default (): MiniSpec => ({
   title: 'How much longer until the grant',
   cta: 'Fees and who inherits, by jurisdiction',
   inputs: [
-    { id: 'jur', label: 'Where you applied', def: 0, options: jurOpts() },
+    { id: 'jur', label: 'Where you applied', def: -1, options: jurOpts() },
     { id: 'since', label: 'Weeks since you sent the application', def: 4, max: 104, unit: 'weeks' },
   ],
   exemple: (v) => `Example for an application sent ${v.since} weeks ago in ${jur(jurOf(v)).name}`,

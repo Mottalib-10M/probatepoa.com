@@ -3,7 +3,7 @@ import { fee, cur, J, nilText, contestText } from '../_t';
 import { idx } from '../../lib/minis/_kit';
 
 export default defineGuide({
-  id: 'probate-victoria', group: 'probate', order: 18, tool: 'probate-fee', defaults: { jur: idx('vic'), value: 800000 }, locked: ['jur'],
+  id: 'probate-victoria', group: 'probate', order: 18, tool: 'probate-fee', defaults: { jur: idx('vic'), value: 800000 },
   related: ['probate-australia', 'probate-nsw', 'enduring-power-of-attorney-australia', 'letters-of-administration'],
   sources: ['vicFees', 'vicSmall', 'vicFaq', 'vicApa'],
   en: {

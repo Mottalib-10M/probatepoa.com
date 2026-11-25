@@ -3,7 +3,7 @@ import { cur, poa } from '../_t';
 import { idx } from '../../lib/minis/_kit';
 
 export default defineGuide({
-  id: 'enduring-power-of-attorney-ireland', group: 'poa', order: 25, tool: 'poa-fee', defaults: { jur: idx('ie'), docs: 1 }, locked: ['jur'],
+  id: 'enduring-power-of-attorney-ireland', group: 'poa', order: 25, tool: 'poa-fee', defaults: { jur: idx('ie'), docs: 1 },
   related: ['probate-ireland', 'enduring-power-of-attorney', 'applying-for-power-of-attorney'],
   sources: ['ieDss', 'ieEpa'],
   en: {

@@ -3,7 +3,7 @@ import { poa } from '../_t';
 import { idx } from '../../lib/minis/_kit';
 
 export default defineGuide({
-  id: 'enduring-power-of-attorney-nz', group: 'poa', order: 27, tool: 'poa-fee', defaults: { jur: idx('nz'), docs: 2 }, locked: ['jur'],
+  id: 'enduring-power-of-attorney-nz', group: 'poa', order: 27, tool: 'poa-fee', defaults: { jur: idx('nz'), docs: 2 },
   related: ['probate-new-zealand', 'power-of-attorney', 'applying-for-power-of-attorney'],
   sources: ['nzEpa', 'nzPppr'],
   en: {
