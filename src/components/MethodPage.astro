@@ -1,0 +1,43 @@
+---
+/** Méthode et sources (page de confiance, RECETTE §8.2) : d'où vient chaque barème, comment le moteur calcule, tests, limites. */
+import PageLayout from '../layouts/PageLayout.astro';
+import { route, type Locale } from '../i18n/routes';
+import { P } from '../lib/engine/params';
+import * as M from '../lib/engine/index';
+import { money, displayDate } from '../lib/format';
+import { breadcrumbSchema, webPageSchema } from '../lib/seo';
+import { CONTACT_EMAIL } from '../data/site-config';
+interface Props { lang: Locale }
+const { lang } = Astro.props;
+const d = (iso: string) => displayDate(iso, 'en-GB');
+const title = 'Probate fee method: how every figure here is worked out';
+const description = 'Probate fee method: which fee order applies on which date, how bands and per-thousand charges are applied, how intestacy shares are split, and the tests.';
+const h1 = 'Method and sources';
+const path = route('method', lang);
+const sources = Object.values(P.sources) as Array<{ url: string; label: { en: string }; published?: string }>;
+const onEx = M.probateFee('on', 240000).fee;
+const ie = M.probateFee('ie', 1200000), ieP = M.probateFee('ie', 1200000, { personal: true });
+const ew = M.intestacy('ew', 500000, { spouse: true, children: 2, parents: false });
+---
+<PageLayout title={title} description={description} lang={lang} jsonLd={[webPageSchema({ name: h1, description, path, lang }), breadcrumbSchema([{ name: 'Home', path: route('home', lang) }, { name: h1, path }])]} breadcrumbs={[{ label: h1 }]}>
+  <header class="mb-6"><h1 class="text-3xl font-bold text-navy-900 md:text-4xl">{h1}</h1></header>
+  <div class="prose prose-slate max-w-none">
+    <p>Every amount on this site lives in one file, <code>src/data/params-2026.json</code>, read against the official texts on {d(P.retrieved_at)}. No page types a fee by hand: the text and the calculators both read that file, so they cannot disagree.</p>
+    <h2>1. Which fee applies on which day</h2>
+    <p>Each jurisdiction holds a list of fee schedules, each with the date it took effect. The calculator uses the latest one in force on today’s date, and shows the next one when a fee order has already fixed it. Scotland’s Sheriff Court Fees Order 2026 and Northern Ireland’s 2026 probate fees order both set amounts for April 2027, so those appear now.</p>
+    <h2>2. Bands, per-thousand charges and flat fees</h2>
+    <p>Three shapes cover every schedule. A band table returns the fee for the first band the estate fits in (England and Wales, Scotland, Alberta). A per-thousand charge adds a fixed amount for each thousand, or part of a thousand, above a threshold, rounded up as the statute says (Ontario, British Columbia, and Ireland above one million euros, where the step is five hundred thousand). Australian schedules that say “under” a value are applied strictly: an estate of exactly the band limit pays the next band. A personal application multiplier or surcharge applies in Ireland and Northern Ireland. As a check, the Ontario Ministry of Finance gives the example of a {money(240000, 'CAD')} estate paying {money(onEx, 'CAD')}; the engine returns the same figure. An Irish estate of {money(1200000, 'EUR')} pays {money(ie.fee, 'EUR')} through a solicitor and {money(ieP.fee, 'EUR')} in person.</p>
+    <h2>3. Value of the estate</h2>
+    <p>The value the fee is based on is not the same everywhere: gross value in Scotland and British Columbia, net value after debts in England and Wales, Ireland and Alberta, and in Ontario the value of the assets that pass under the certificate. Each page says which one applies. The calculator takes the figure you type as that value.</p>
+    <h2>4. Intestacy shares</h2>
+    <p>For most jurisdictions the statute gives the surviving spouse a fixed sum and a fraction of the rest, varying with the number of children and whether parents survive. The engine applies that formula. In England and Wales, an estate of {money(500000, 'GBP')} with a spouse and children gives the spouse {money(ew.spouse, 'GBP')} and the children {money(ew.children, 'GBP')}. Scotland uses prior rights (home, furniture, cash) then legal rights in moveable property; the calculator assumes the rest of the estate is moveable and says so. Personal chattels, interest on the statutory legacy and life interests are not modelled.</p>
+    <h2>5. Waiting times and time limits</h2>
+    <p>Waiting times come only from what the registry itself publishes. Where it publishes nothing (Scotland, Northern Ireland, the Canadian provinces) the calculator says so. Time limits for family claims are counted from the date of the grant, month by month, with the end of a short month respected.</p>
+    <h2>6. Tests</h2>
+    <p>The engine is covered by automated tests built on the examples in the official texts: the Ontario worked example, the bands of each fee order, the April 2027 switch in Scotland, the doubling in Ireland, the statutory legacy in England and Wales. A change that breaks one is not published.</p>
+    <h2>7. Limits</h2>
+    <p>The site does not estimate professional fees, inheritance tax, gazette notices or bonds, and it gives no legal advice on a particular estate. Fees for applications on paper and online are the same unless a page says otherwise. For Western Australia, South Australia, Tasmania, the ACT and the Northern Territory, the site gives fees and claim limits but not yet the intestacy shares or will formalities. Errors: <a href={`mailto:${CONTACT_EMAIL}`}>{CONTACT_EMAIL}</a>.</p>
+    <h2>Every source</h2>
+    <ul>{sources.map((s) => <li><a href={s.url} target="_blank" rel="nofollow noopener noreferrer">{s.label.en}</a>{s.published ? `, published ${d(s.published)}` : ''}</li>)}</ul>
+  </div>
+</PageLayout>

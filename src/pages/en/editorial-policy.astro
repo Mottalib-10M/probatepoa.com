@@ -1,0 +1,27 @@
+---
+import PageLayout from '../../layouts/PageLayout.astro';
+import { AUTHOR_NAME, CONTACT_EMAIL, LAST_UPDATED, SITE_NAMES } from '../../data/site-config';
+import { route } from '../../i18n/routes';
+const lang = 'en';
+---
+<PageLayout title={`Editorial policy – ${SITE_NAMES[lang]}`} description="Where the probate, confirmation and power of attorney fees published here come from, who answers for them, how often each fee order is reread, and what we do after an error." lang={lang} noindex={true} breadcrumbs={[{ label: 'Editorial policy' }]} showAuthor={false}>
+  <div class="prose prose-slate max-w-none">
+    <h1>Editorial policy and corrections</h1>
+    <p>An executor who budgets with last year’s fee, or a family that misses a six-month time limit, pays for an out-of-date page. Here is how we keep ours right.</p>
+    <h2>Responsibility</h2><p>{AUTHOR_NAME} answers for every fee, share and time limit on this site. A figure that does not match its source can be reported to <a href={`mailto:${CONTACT_EMAIL}`}>{CONTACT_EMAIL}</a>.</p>
+    <h2>Only primary sources</h2>
+    <ul>
+      <li><strong>Fees</strong> come from the fee order itself (statutory instrument, regulation or court schedule) and, where it exists, the court’s own fee page; when the two differ we say so and follow the instrument.</li>
+      <li><strong>Inheritance shares, ages, witnesses and time limits</strong> come from the statute in its consolidated version, with the section number.</li>
+      <li><strong>Waiting times</strong> come only from what the registry publishes; when it publishes nothing, the site says so instead of guessing.</li>
+    </ul>
+    <p>No figure comes from a law firm’s blog, a forum or a will-writing company.</p>
+    <h2>Dated fee schedules</h2><p>Every fee carries the date it took effect. When a fee order already sets the next year’s amount (Scotland and Northern Ireland do), the calculators show both.</p>
+    <h2>Checks before publication</h2><p>The calculations are covered by automated tests built from the examples in the official texts (for instance the Ontario Ministry of Finance worked example); an update that breaks one is not published.</p>
+    <h2>Update schedule</h2><p>Fee orders are reread every quarter and on every announced change (the UK and Irish fee rounds in April and July, Australian and Canadian budgets in July).</p>
+    <h2>Handling errors</h2>
+    <ol><li>Check against the instrument.</li><li>Fix the parameter file and add a test.</li><li>Change the date on the pages concerned.</li></ol>
+    <h2>Independence</h2><p>No law firm, will writer or probate company pays for this site or for a link on it.</p>
+    <p>See also the <a href={route('method', lang)}>method</a>. Version: {LAST_UPDATED}.</p>
+  </div>
+</PageLayout>

@@ -1,0 +1,51 @@
+---
+/**
+ * Rendu d'une page démarche × juridiction définie dans `src/content/pages/`. Ordre (RECETTE §5, §9.3, §21) :
+ * bandeau (H1, réponse directe, mention « site indépendant ») puis l'outil de la page au premier écran ;
+ * ensuite le bloc citable replié, le corps, la FAQ, les pages associées, les sources et l'encart auteur
+ * (PageLayout). FAQ affichée et balisée depuis la même liste (§7).
+ */
+import PageLayout from '../layouts/PageLayout.astro';
+import MiniSim from './calc/MiniSim';
+import Clamp from './Clamp.astro';
+import Hero from './Hero.astro';
+import { route, ROUTES, type Locale } from '../i18n/routes';
+import { label } from '../i18n/nav';
+import { t } from '../i18n/ui';
+import { pageById } from '../lib/guides';
+import { helpers } from '../lib/helpers';
+import { P } from '../lib/engine/params';
+import { articleSchema, faqSchema, breadcrumbSchema, webPageSchema, webApplicationSchema } from '../lib/seo';
+import { AUTHOR_NAME } from '../data/site-config';
+import type { PageDef } from '../lib/guide-types';
+interface Props { page: PageDef; lang: Locale }
+const { page, lang } = Astro.props;
+const x = page[lang];
+const ui = t(lang);
+const path = route(page.id, lang);
+const H = helpers(lang);
+const resume = x.resume(H);
+const parts = x.body(H).split(/<!--mini:([A-Za-z0-9_-]+)-->/);
+const faqs = x.faqs(H);
+const jsonLd = [articleSchema({ title: x.h1, description: x.description, path, lang }), webPageSchema({ name: x.h1, description: x.description, path, lang }), breadcrumbSchema([{ name: ui.breadcrumbHome, path: route('home', lang) }, { name: x.nav, path }]), webApplicationSchema({ name: x.h1, description: x.description, path, lang })];
+if (faqs.length) jsonLd.push(faqSchema(faqs, lang));
+const related = page.related.filter((id) => ROUTES.some((r) => r.id === id)).map((id) => ({ href: route(id, lang), name: label(id, lang), description: pageById(id)?.[lang].card ?? '' }));
+const sources = page.sources.map((k) => ({ name: P.sources[k].label.en, url: P.sources[k].url, published: (P.sources[k] as { published?: string }).published, retrieved: (P.sources[k] as { retrieved?: string }).retrieved ?? P.retrieved_at }));
+const cible = page.toolHref ?? 'home';
+const toolHref = ROUTES.some((r) => r.id === cible) && cible !== page.id ? route(cible, lang) : undefined;
+---
+<PageLayout title={x.title} description={x.description} lang={lang} jsonLd={jsonLd} faqs={faqs} related={related} sources={sources} breadcrumbs={[{ label: x.nav }]}>
+  <Hero h1={x.h1} intro={typeof x.intro === 'function' ? x.intro(H) : x.intro} slot="hero">
+    <div id="outil" data-outil class="scroll-mt-24">
+      <MiniSim client:load kind={page.tool} lang={lang} href={toolHref} idPrefix={`p-${page.id}`} defaults={page.defaults} locked={page.locked} />
+    </div>
+  </Hero>
+  <article>
+    <p class="mb-2 text-base font-medium text-navy-900">Your answer is above. What follows explains it, with the rules and the sources.</p>
+    <Clamp text={resume} lang={lang} id={`clamp-${page.id}`} sentences={1} class="mb-3" />
+    <p class="mb-8 text-sm text-navy-700">Site published by <a href={route('about', lang)} class="underline hover:text-navy-900">{AUTHOR_NAME}</a> (the company that runs this site), an independent publisher with no link to any court, law firm or will writer. · <a href={route('editorial', lang)} class="underline hover:text-navy-900">{ui.editorialPolicy}</a> · <a href={route('method', lang)} class="underline hover:text-navy-900">{label('method', lang)}</a></p>
+    <div class="prose prose-slate max-w-none">
+      {parts.map((p, i) => i % 2 === 0 ? <Fragment set:html={p} /> : <div class="mini-bloc not-prose my-6" data-simulateur-secondaire><MiniSim client:visible kind={p} lang={lang} href={toolHref} idPrefix={`s-${page.id}-${i}`} /></div>)}
+    </div>
+  </article>
+</PageLayout>

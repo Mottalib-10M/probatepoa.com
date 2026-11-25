@@ -1,0 +1,1616 @@
+{
+ "_lisezmoi": "Tous les paramètres légaux du site vivent ici (RECETTE §4). Chaque valeur relue sur la source officielle citée le jour de retrieved_at ; audit §17.4 dans reports/audit/AUDIT-PARAMETRES.md. Barèmes datés : chaque juridiction porte la liste de ses barèmes avec la date d'entrée en vigueur (`from`), le moteur prend le dernier en vigueur à la date demandée, ce qui affiche 2026 et 2027 quand le texte publie les deux.",
+ "year": 2026,
+ "retrieved_at": "2026-11-25",
+ "valid_from": "2026-01-01",
+ "valid_to": "2027-12-31",
+ "sources": {
+  "ewFees": {
+   "url": "https://www.gov.uk/applying-for-probate/fees",
+   "label": {
+    "en": "GOV.UK, Applying for probate: fees"
+   }
+  },
+  "ewFeesNews": {
+   "url": "https://www.gov.uk/government/news/court-and-tribunal-fees-updates-from-july-2026",
+   "label": {
+    "en": "Ministry of Justice, Court and tribunal fees updates from July 2026"
+   },
+   "published": "2026-06-19"
+  },
+  "ewApply": {
+   "url": "https://www.gov.uk/applying-for-probate/apply-for-probate",
+   "label": {
+    "en": "GOV.UK, Applying for probate: apply"
+   }
+  },
+  "ewAfter": {
+   "url": "https://www.gov.uk/applying-for-probate/after-youve-applied",
+   "label": {
+    "en": "GOV.UK, Applying for probate: after you have applied"
+   }
+  },
+  "ewNetSum": {
+   "url": "https://www.legislation.gov.uk/uksi/2023/758/made",
+   "label": {
+    "en": "Administration of Estates Act 1925 (Fixed Net Sum) Order 2023, SI 2023/758"
+   }
+  },
+  "ewAea46": {
+   "url": "https://www.legislation.gov.uk/ukpga/Geo5/15-16/23/section/46",
+   "label": {
+    "en": "Administration of Estates Act 1925, section 46 (succession on intestacy)"
+   }
+  },
+  "ewIa4": {
+   "url": "https://www.legislation.gov.uk/ukpga/1975/63/section/4",
+   "label": {
+    "en": "Inheritance (Provision for Family and Dependants) Act 1975, section 4 (time limit)"
+   }
+  },
+  "ewWills9": {
+   "url": "https://www.legislation.gov.uk/ukpga/Will4and1Vict/7/26/section/9",
+   "label": {
+    "en": "Wills Act 1837, section 9 (signing and attestation)"
+   }
+  },
+  "ewWills15": {
+   "url": "https://www.legislation.gov.uk/ukpga/Will4and1Vict/7/26/section/15",
+   "label": {
+    "en": "Wills Act 1837, section 15 (gifts to attesting witnesses)"
+   }
+  },
+  "ewWills7": {
+   "url": "https://www.legislation.gov.uk/ukpga/Will4and1Vict/7/26/section/7",
+   "label": {
+    "en": "Wills Act 1837, section 7 (minimum age)"
+   }
+  },
+  "opgFees": {
+   "url": "https://www.gov.uk/government/publications/power-of-attorney-fees",
+   "label": {
+    "en": "Office of the Public Guardian, Power of attorney fees"
+   },
+   "published": "2026-11-02"
+  },
+  "opgRegister": {
+   "url": "https://www.gov.uk/power-of-attorney/register",
+   "label": {
+    "en": "GOV.UK, Make, register or end a lasting power of attorney: register"
+   }
+  },
+  "scConfirm": {
+   "url": "https://www.legislation.gov.uk/ssi/2026/74/made",
+   "label": {
+    "en": "Sheriff Court Fees Order 2026, SSI 2026/74 (inventory of estate)"
+   }
+  },
+  "scSmall": {
+   "url": "https://www.legislation.gov.uk/ssi/2011/435/made",
+   "label": {
+    "en": "Confirmation to Small Estates (Scotland) Order 2011, SSI 2011/435"
+   },
+   "published": "2011-12-07"
+  },
+  "scPrior": {
+   "url": "https://www.legislation.gov.uk/ssi/2011/436/made",
+   "label": {
+    "en": "Prior Rights of Surviving Spouse and Civil Partner (Scotland) Order 2011, SSI 2011/436"
+   },
+   "published": "2011-12-07"
+  },
+  "scSuccession": {
+   "url": "https://www.legislation.gov.uk/ukpga/1964/41/section/8",
+   "label": {
+    "en": "Succession (Scotland) Act 1964, sections 8 and 9 (prior rights)"
+   }
+  },
+  "scPoa": {
+   "url": "https://www.legislation.gov.uk/ssi/2026/81/made",
+   "label": {
+    "en": "Adults with Incapacity (Public Guardian's Fees) (Scotland) Amendment Regulations 2026, SSI 2026/81"
+   },
+   "published": "2026-02-11"
+  },
+  "scWitness": {
+   "url": "https://www.legislation.gov.uk/ukpga/1995/7/section/3",
+   "label": {
+    "en": "Requirements of Writing (Scotland) Act 1995, section 3 (one witness)"
+   }
+  },
+  "scAge": {
+   "url": "https://www.legislation.gov.uk/ukpga/1991/50/section/2",
+   "label": {
+    "en": "Age of Legal Capacity (Scotland) Act 1991, section 2(2) (testamentary capacity at 12)"
+   }
+  },
+  "niProbate": {
+   "url": "https://www.legislation.gov.uk/nisr/2026/35/made",
+   "label": {
+    "en": "Court of Judicature (Non-Contentious Probate) Fees (Amendment) Order (Northern Ireland) 2026"
+   }
+  },
+  "niCourt": {
+   "url": "https://www.legislation.gov.uk/nisr/2026/39/made",
+   "label": {
+    "en": "Court of Judicature Fees (Amendment) Order (Northern Ireland) 2026 (enduring powers of attorney)"
+   }
+  },
+  "niApply": {
+   "url": "https://www.nidirect.gov.uk/articles/applying-probate",
+   "label": {
+    "en": "nidirect, Applying for probate"
+   }
+  },
+  "niSpouse": {
+   "url": "https://www.legislation.gov.uk/nisr/2007/452/made",
+   "label": {
+    "en": "Administration of Estates (Rights of Surviving Spouse or Civil Partner) Order (Northern Ireland) 2007"
+   },
+   "published": "2007-10-29"
+  },
+  "niAe7": {
+   "url": "https://www.legislation.gov.uk/apni/1955/24/section/7",
+   "label": {
+    "en": "Administration of Estates Act (Northern Ireland) 1955, section 7"
+   }
+  },
+  "niIp6": {
+   "url": "https://www.legislation.gov.uk/nisi/1979/924/article/6",
+   "label": {
+    "en": "Inheritance (Provision for Family and Dependants) (Northern Ireland) Order 1979, article 6"
+   }
+  },
+  "niWills": {
+   "url": "https://www.legislation.gov.uk/nisi/1994/1899/article/5",
+   "label": {
+    "en": "Wills and Administration Proceedings (Northern Ireland) Order 1994, articles 4, 5 and 8"
+   }
+  },
+  "ieFees": {
+   "url": "https://www.irishstatutebook.ie/eli/2021/si/80/made/en/print",
+   "label": {
+    "en": "S.I. No. 80/2021, Supreme Court, Court of Appeal and High Court (Fees) (Amendment) Order 2021"
+   },
+   "published": "2021-02-23"
+  },
+  "ieTimes": {
+   "url": "https://www.courts.ie/guides/probate-processing-times",
+   "label": {
+    "en": "Courts Service, Probate processing times"
+   },
+   "published": "2026-11-23"
+  },
+  "ieApply": {
+   "url": "https://www.courts.ie/guides/how-to-apply-for-probate",
+   "label": {
+    "en": "Courts Service, How to apply for probate"
+   },
+   "published": "2025-04-02"
+  },
+  "ieSuccession": {
+   "url": "https://revisedacts.lawreform.ie/eli/1965/act/27/revised/en/html",
+   "label": {
+    "en": "Succession Act 1965 (revised), sections 67, 77, 78, 82, 111 and 117"
+   },
+   "published": "2026-11-11"
+  },
+  "ieDss": {
+   "url": "https://www.decisionsupportservice.ie/fees",
+   "label": {
+    "en": "Decision Support Service, Fees"
+   }
+  },
+  "ieEpa": {
+   "url": "https://www.citizensinformation.ie/en/death/before-a-death/power-of-attorney/",
+   "label": {
+    "en": "Citizens Information, Power of attorney"
+   },
+   "published": "2025-12-04"
+  },
+  "nzFees": {
+   "url": "https://www.legislation.govt.nz/secondary-legislation/pco-drafted/2013/226/en/latest/",
+   "label": {
+    "en": "High Court Fees Regulations 2013, Schedule item 35"
+   },
+   "published": "2026-08-05"
+  },
+  "nzProbate": {
+   "url": "https://www.justice.govt.nz/courts/high-court/probate-information-and-guidance/",
+   "label": {
+    "en": "Ministry of Justice, Probate information and guidance"
+   },
+   "published": "2026-07-22"
+  },
+  "nzGuide": {
+   "url": "https://www.justice.govt.nz/assets/Probate-Documentation/Applying-for-probate-a-practical-guide.pdf",
+   "label": {
+    "en": "Ministry of Justice, Applying for probate: a practical guide"
+   },
+   "published": "2026-07-01"
+  },
+  "nzSmall": {
+   "url": "https://www.legislation.govt.nz/secondary-legislation/pco-drafted/2009/70/en/latest/",
+   "label": {
+    "en": "Administration (Prescribed Amounts) Regulations 2009, regulations 4A and 5"
+   },
+   "published": "2025-09-24"
+  },
+  "nzChallenge": {
+   "url": "https://www.justice.govt.nz/family/challenge-a-will/apply-to-challenge-a-will/",
+   "label": {
+    "en": "Ministry of Justice, Apply to challenge a will"
+   },
+   "published": "2023-01-01"
+  },
+  "nzEpa": {
+   "url": "https://www.officeforseniors.govt.nz/our-work/promoting-enduring-power-of-attorney/how-to-create-an-enduring-power-of-attorney",
+   "label": {
+    "en": "Office for Seniors, How to create an enduring power of attorney"
+   },
+   "published": "2025-07-24"
+  },
+  "onEat": {
+   "url": "https://www.ontario.ca/page/estate-administration-tax",
+   "label": {
+    "en": "Ontario Ministry of Finance, Estate Administration Tax"
+   },
+   "published": "2026-06-24"
+  },
+  "onSmall": {
+   "url": "https://www.ontario.ca/laws/regulation/210110",
+   "label": {
+    "en": "O. Reg. 110/21 under the Estates Act (small estate limit)"
+   }
+  },
+  "onSlra": {
+   "url": "https://www.ontario.ca/laws/statute/90s26",
+   "label": {
+    "en": "Succession Law Reform Act, R.S.O. 1990, c. S.26"
+   },
+   "published": "2025-12-11"
+  },
+  "onShare": {
+   "url": "https://www.ontario.ca/laws/regulation/950054",
+   "label": {
+    "en": "O. Reg. 54/95, preferential share of the spouse"
+   }
+  },
+  "onPoa": {
+   "url": "https://www.ontario.ca/page/make-power-attorney",
+   "label": {
+    "en": "Ontario, Make a power of attorney"
+   },
+   "published": "2025-10-14"
+  },
+  "bcFee": {
+   "url": "https://www.bclaws.gov.bc.ca/civix/document/id/complete/statreg/99004_01",
+   "label": {
+    "en": "Probate Fee Act, S.B.C. 1999, c. 4, section 2"
+   },
+   "published": "2026-11-17"
+  },
+  "bcRules": {
+   "url": "https://www.bclaws.gov.bc.ca/civix/document/id/complete/statreg/168_2009_06",
+   "label": {
+    "en": "Supreme Court Civil Rules, Appendix C, Schedule 1, item 1"
+   },
+   "published": "2026-11-17"
+  },
+  "bcWesa": {
+   "url": "https://www.bclaws.gov.bc.ca/civix/document/id/complete/statreg/09013_01",
+   "label": {
+    "en": "Wills, Estates and Succession Act, S.B.C. 2009, c. 13"
+   },
+   "published": "2026-11-17"
+  },
+  "abFees": {
+   "url": "https://www.alberta.ca/court-fees",
+   "label": {
+    "en": "Alberta, Court fees (surrogate matters)"
+   }
+  },
+  "abWsa": {
+   "url": "https://kings-printer.alberta.ca/documents/Acts/W12P2.pdf",
+   "label": {
+    "en": "Wills and Succession Act, S.A. 2010, c. W-12.2"
+   },
+   "published": "2025-06-11"
+  },
+  "bcPoa": {
+   "url": "https://www.bclaws.gov.bc.ca/civix/document/id/complete/statreg/96370_01",
+   "label": {
+    "en": "Power of Attorney Act, R.S.B.C. 1996, c. 370, section 16"
+   },
+   "published": "2026-11-17"
+  },
+  "abPoa": {
+   "url": "https://kings-printer.alberta.ca/documents/Acts/P20.pdf",
+   "label": {
+    "en": "Powers of Attorney Act, R.S.A. 2000, c. P-20, section 2"
+   },
+   "published": "2024-12-05"
+  },
+  "nzWills": {
+   "url": "https://www.legislation.govt.nz/act/public/2007/0036/latest/",
+   "label": {
+    "en": "Wills Act 2007, sections 9, 11 and 13"
+   }
+  },
+  "nzAdmin": {
+   "url": "https://www.legislation.govt.nz/act/public/1969/0052/latest/",
+   "label": {
+    "en": "Administration Act 1969, section 77 (distribution on intestacy)"
+   }
+  },
+  "nzPppr": {
+   "url": "https://www.legislation.govt.nz/act/public/1988/0004/latest/",
+   "label": {
+    "en": "Protection of Personal and Property Rights Act 1988, Part 9 (enduring powers of attorney)"
+   }
+  },
+  "nswFees": {
+   "url": "https://supremecourt.nsw.gov.au/documents/Forms-and-Fees/FEES/Fee-Schedules/Fees_1_July_2026.pdf",
+   "label": {
+    "en": "Supreme Court of NSW, Filing fees as at 1 July 2026"
+   },
+   "published": "2026-06-30"
+  },
+  "nswTimes": {
+   "url": "https://supremecourt.nsw.gov.au/wills-probate.html",
+   "label": {
+    "en": "Supreme Court of NSW, Wills and probate (processing times)"
+   },
+   "published": "2026-11-23"
+  },
+  "nswSuccession": {
+   "url": "https://legislation.nsw.gov.au/view/html/inforce/current/act-2006-080",
+   "label": {
+    "en": "Succession Act 2006 (NSW), sections 5, 6, 58 and 106"
+   }
+  },
+  "nswIntestacy": {
+   "url": "https://www.nsw.gov.au/family-and-relationships/deaths/after-a-death/will-and-deceased-estate/dying-without-a-will",
+   "label": {
+    "en": "NSW Government, Dying without a will"
+   }
+  },
+  "nswLrs": {
+   "url": "https://nswlrs.com.au/assets/f/1129775276948026/x/5fed3e7cd6/2026-2027_nsw-lrs-fees_final.pdf",
+   "label": {
+    "en": "NSW Land Registry Services, 2026/27 fees update"
+   },
+   "published": "2026-06-01"
+  },
+  "vicFees": {
+   "url": "https://www.supremecourt.vic.gov.au/sites/default/files/2026-06/Supreme%20Court%20-%20Court%20Fees%20-%20Effective%201%20July%202026_0.pdf",
+   "label": {
+    "en": "Supreme Court of Victoria, Court fees effective 1 July 2026"
+   },
+   "published": "2026-07-01"
+  },
+  "vicSmall": {
+   "url": "https://www.supremecourt.vic.gov.au/wills-and-probate/support/small-estates",
+   "label": {
+    "en": "Supreme Court of Victoria, Small estates"
+   }
+  },
+  "vicFaq": {
+   "url": "https://www.supremecourt.vic.gov.au/wills-and-probate/support/probate-faqs",
+   "label": {
+    "en": "Supreme Court of Victoria, Probate FAQs (statutory legacy, processing)"
+   }
+  },
+  "qldFees": {
+   "url": "https://www.courts.qld.gov.au/fees-in-the-courts/supreme-court-fees",
+   "label": {
+    "en": "Queensland Courts, Supreme Court fees 2026-27"
+   }
+  },
+  "qldApply": {
+   "url": "https://www.courts.qld.gov.au/services-and-online-actions/applications-and-appeals/wills-and-probate/apply-for-a-grant-of-administration",
+   "label": {
+    "en": "Queensland Courts, Apply for a grant of administration"
+   }
+  },
+  "qldSuccession": {
+   "url": "https://www.legislation.qld.gov.au/view/html/inforce/current/act-1981-069",
+   "label": {
+    "en": "Succession Act 1981 (Qld), sections 9, 10, 41 and Schedule 2"
+   }
+  },
+  "waFees": {
+   "url": "https://www.supremecourt.wa.gov.au/P/probate_fees.aspx",
+   "label": {
+    "en": "Supreme Court of Western Australia, Probate fees"
+   },
+   "published": "2026-07-03"
+  },
+  "saFees": {
+   "url": "https://www.courts.sa.gov.au/rules-forms-fees/fees/probate-fees/",
+   "label": {
+    "en": "Courts Administration Authority SA, Probate fees"
+   }
+  },
+  "tasFees": {
+   "url": "https://www.supremecourt.tas.gov.au/probate/probate-fees/",
+   "label": {
+    "en": "Supreme Court of Tasmania, Probate fees from 1 July 2026"
+   }
+  },
+  "actFees": {
+   "url": "https://www.legislation.act.gov.au/DownloadFile/di/2026-112/current/PDF/2026-112.PDF",
+   "label": {
+    "en": "Court Procedures (Fees) Determination 2026 (ACT), DI2026-112"
+   }
+  },
+  "ntFees": {
+   "url": "https://supremecourt.nt.gov.au/about/registry/wills-and-probate",
+   "label": {
+    "en": "Supreme Court of the Northern Territory, Wills and probate"
+   }
+  },
+  "vicApa": {
+   "url": "https://www.legislation.vic.gov.au/in-force/acts/administration-and-probate-act-1958",
+   "label": {
+    "en": "Administration and Probate Act 1958 (Vic), sections 70K to 70M and 99"
+   }
+  },
+  "vicPoa": {
+   "url": "https://www.legislation.vic.gov.au/in-force/acts/powers-attorney-act-2014",
+   "label": {
+    "en": "Powers of Attorney Act 2014 (Vic), section 35"
+   }
+  },
+  "saSuccession": {
+   "url": "https://www.legislation.sa.gov.au/lz?path=%2Fc%2Fa%2Fsuccession%20act%202023",
+   "label": {
+    "en": "Succession Act 2023 (SA), section 118"
+   }
+  },
+  "ntFp": {
+   "url": "https://legislation.nt.gov.au/en/Legislation/FAMILY-PROVISION-ACT-1970",
+   "label": {
+    "en": "Family Provision Act 1970 (NT), section 9"
+   }
+  },
+  "qldPoa": {
+   "url": "https://www.legislation.qld.gov.au/view/html/inforce/current/act-1998-022",
+   "label": {
+    "en": "Powers of Attorney Act 1998 (Qld), sections 31 and 44"
+   }
+  },
+  "waFp": {
+   "url": "https://www.legislation.wa.gov.au/legislation/statutes.nsf/RedirectURL?OpenAgent&query=mrdoc_49104.pdf",
+   "label": {
+    "en": "Family Provision Act 1972 (WA), section 7"
+   },
+   "published": "2025-12-18"
+  },
+  "tasTfm": {
+   "url": "https://www.legislation.tas.gov.au/search/inforce?title=true&q=Testator%27s%20Family%20Maintenance",
+   "label": {
+    "en": "Testator's Family Maintenance Act 1912 (Tas), section 11, on the Tasmanian legislation register"
+   }
+  },
+  "actFp": {
+   "url": "https://www.legislation.act.gov.au/a/1969-15/",
+   "label": {
+    "en": "Family Provision Act 1969 (ACT), section 9"
+   },
+   "published": "2023-12-12"
+  }
+ },
+ "jur": {
+  "ew": {
+   "name": "England and Wales",
+   "country": "uk",
+   "cur": "GBP",
+   "grant": "grant of probate",
+   "probate": [
+    {
+     "from": "2026-07-13",
+     "src": "ewFees",
+     "bands": [
+      [
+       5000,
+       0
+      ],
+      [
+       null,
+       526
+      ]
+     ]
+    }
+   ],
+   "previousFee": 300,
+   "copies": {
+    "withApplication": 2,
+    "later": 16
+   },
+   "wait": {
+    "weeks": [
+     12,
+     12
+    ],
+    "src": "ewAfter"
+   },
+   "intestacy": {
+    "model": "share",
+    "legacy": [
+     322000,
+     null
+    ],
+    "share": [
+     0.5,
+     0.5,
+     1
+    ],
+    "src": "ewNetSum"
+   },
+   "contest": {
+    "months": 6,
+    "from": "grant",
+    "src": "ewIa4"
+   },
+   "will": {
+    "age": 18,
+    "witnesses": 2,
+    "together": true,
+    "witnessGiftVoid": true,
+    "src": "ewWills9"
+   },
+   "poa": [
+    {
+     "from": "2025-11-17",
+     "name": "lasting power of attorney",
+     "register": 92,
+     "src": "opgFees",
+     "weeks": [
+      8,
+      10
+     ],
+     "lowIncome": 12000
+    }
+   ]
+  },
+  "sc": {
+   "name": "Scotland",
+   "country": "uk",
+   "cur": "GBP",
+   "grant": "confirmation",
+   "probate": [
+    {
+     "from": "2026-04-01",
+     "src": "scConfirm",
+     "bands": [
+      [
+       50000,
+       0
+      ],
+      [
+       250000,
+       351
+      ],
+      [
+       null,
+       705
+      ]
+     ]
+    },
+    {
+     "from": "2027-04-01",
+     "src": "scConfirm",
+     "bands": [
+      [
+       50000,
+       0
+      ],
+      [
+       250000,
+       362
+      ],
+      [
+       null,
+       726
+      ]
+     ]
+    }
+   ],
+   "previousFee": [
+    341,
+    684
+   ],
+   "smallEstate": 36000,
+   "wait": null,
+   "intestacy": {
+    "model": "scotland",
+    "house": 473000,
+    "furniture": 29000,
+    "cash": [
+     50000,
+     89000
+    ],
+    "legalRights": [
+     0.3333333333,
+     0.5
+    ],
+    "src": "scPrior"
+   },
+   "contest": null,
+   "will": {
+    "age": 12,
+    "witnesses": 1,
+    "together": false,
+    "witnessGiftVoid": false,
+    "src": "scWitness"
+   },
+   "poa": [
+    {
+     "from": "2026-04-01",
+     "name": "continuing or welfare power of attorney",
+     "register": 99,
+     "src": "scPoa"
+    },
+    {
+     "from": "2027-04-01",
+     "name": "continuing or welfare power of attorney",
+     "register": 102,
+     "src": "scPoa"
+    }
+   ],
+   "poaPrevious": 96,
+   "basis": "gross (before debts)"
+  },
+  "ni": {
+   "name": "Northern Ireland",
+   "country": "uk",
+   "cur": "GBP",
+   "grant": "grant of probate",
+   "probate": [
+    {
+     "from": "2026-04-01",
+     "src": "niProbate",
+     "bands": [
+      [
+       10000,
+       0
+      ],
+      [
+       null,
+       326
+      ]
+     ],
+     "personalAdd": {
+      "over": 10000,
+      "add": 81
+     }
+    },
+    {
+     "from": "2027-04-01",
+     "src": "niProbate",
+     "bands": [
+      [
+       10000,
+       0
+      ],
+      [
+       null,
+       333
+      ]
+     ],
+     "personalAdd": {
+      "over": 10000,
+      "add": 83
+     }
+    },
+    {
+     "from": "2028-04-01",
+     "src": "niProbate",
+     "bands": [
+      [
+       10000,
+       0
+      ],
+      [
+       null,
+       340
+      ]
+     ],
+     "personalAdd": {
+      "over": 10000,
+      "add": 85
+     }
+    }
+   ],
+   "smallEstate": 20000,
+   "caveat": 123,
+   "wait": null,
+   "intestacy": {
+    "model": "share",
+    "legacy": [
+     250000,
+     450000
+    ],
+    "share": [
+     0.5,
+     0.3333333333,
+     0.5
+    ],
+    "src": "niSpouse"
+   },
+   "contest": {
+    "months": 6,
+    "from": "grant",
+    "src": "niIp6"
+   },
+   "will": {
+    "age": 18,
+    "witnesses": 2,
+    "together": true,
+    "witnessGiftVoid": true,
+    "src": "niWills"
+   },
+   "poa": [
+    {
+     "from": "2026-04-01",
+     "name": "enduring power of attorney",
+     "register": 189,
+     "src": "niCourt"
+    },
+    {
+     "from": "2027-04-01",
+     "name": "enduring power of attorney",
+     "register": 193,
+     "src": "niCourt"
+    },
+    {
+     "from": "2028-04-01",
+     "name": "enduring power of attorney",
+     "register": 197,
+     "src": "niCourt"
+    }
+   ]
+  },
+  "ie": {
+   "name": "Ireland",
+   "country": "ie",
+   "cur": "EUR",
+   "grant": "grant of probate",
+   "probate": [
+    {
+     "from": "2021-03-01",
+     "src": "ieFees",
+     "bands": [
+      [
+       100000,
+       100
+      ],
+      [
+       250000,
+       200
+      ],
+      [
+       500000,
+       350
+      ],
+      [
+       750000,
+       500
+      ],
+      [
+       1000000,
+       650
+      ],
+      [
+       null,
+       650
+      ]
+     ],
+     "tiers": [
+      [
+       1000000,
+       null,
+       500000,
+       400
+      ]
+     ],
+     "personalMult": 2
+    }
+   ],
+   "copies": {
+    "official": 15,
+    "certified": 20
+   },
+   "caveat": 100,
+   "wait": {
+    "weeks": [
+     13,
+     15
+    ],
+    "src": "ieTimes",
+    "appointmentWeeks": [
+     10,
+     12
+    ],
+    "postWeeks": 3
+   },
+   "intestacy": {
+    "model": "share",
+    "legacy": [
+     0,
+     null
+    ],
+    "share": [
+     0.6666666667,
+     0.6666666667,
+     1
+    ],
+    "src": "ieSuccession"
+   },
+   "legalRight": [
+    0.5,
+    0.3333333333
+   ],
+   "contest": {
+    "months": 6,
+    "from": "grant",
+    "src": "ieSuccession"
+   },
+   "will": {
+    "age": 18,
+    "witnesses": 2,
+    "together": true,
+    "witnessGiftVoid": true,
+    "src": "ieSuccession"
+   },
+   "poa": [
+    {
+     "from": "2023-04-26",
+     "name": "enduring power of attorney",
+     "register": 30,
+     "notify": 90,
+     "objectionWeeks": 5,
+     "registerWithinMonths": 3,
+     "src": "ieDss"
+    }
+   ],
+   "basis": "net (after debts and funeral costs)"
+  },
+  "nz": {
+   "name": "New Zealand",
+   "country": "nz",
+   "cur": "NZD",
+   "grant": "probate",
+   "probate": [
+    {
+     "from": "2026-07-01",
+     "src": "nzFees",
+     "bands": [
+      [
+       null,
+       275
+      ]
+     ]
+    }
+   ],
+   "previousFee": 269,
+   "copies": {
+    "sealed": 69
+   },
+   "smallEstate": 40000,
+   "smallEstateFrom": "2025-09-24",
+   "smallEstateBefore": 15000,
+   "wait": {
+    "workingDays": 15,
+    "src": "nzGuide"
+   },
+   "intestacy": {
+    "model": "share",
+    "legacy": [
+     155000,
+     155000
+    ],
+    "share": [
+     0.3333333333,
+     0.3333333333,
+     0.6666666667
+    ],
+    "src": "nzAdmin"
+   },
+   "contest": {
+    "months": 12,
+    "from": "grant",
+    "src": "nzChallenge"
+   },
+   "will": {
+    "age": 18,
+    "witnesses": 2,
+    "together": true,
+    "witnessGiftVoid": true,
+    "src": "nzWills"
+   },
+   "poa": [
+    {
+     "from": "2008-09-26",
+     "name": "enduring power of attorney",
+     "register": 0,
+     "src": "nzEpa",
+     "attorneyMinAge": 20
+    }
+   ]
+  },
+  "on": {
+   "name": "Ontario",
+   "country": "ca",
+   "cur": "CAD",
+   "grant": "certificate of appointment of estate trustee",
+   "probate": [
+    {
+     "from": "2020-01-01",
+     "src": "onEat",
+     "bands": [
+      [
+       null,
+       0
+      ]
+     ],
+     "tiers": [
+      [
+       50000,
+       null,
+       1000,
+       15
+      ]
+     ]
+    }
+   ],
+   "smallEstate": 150000,
+   "returnDays": 180,
+   "wait": null,
+   "intestacy": {
+    "model": "share",
+    "legacy": [
+     350000,
+     null
+    ],
+    "share": [
+     0.5,
+     0.3333333333,
+     1
+    ],
+    "src": "onShare"
+   },
+   "contest": {
+    "months": 6,
+    "from": "grant",
+    "src": "onSlra"
+   },
+   "will": {
+    "age": 18,
+    "witnesses": 2,
+    "together": true,
+    "witnessGiftVoid": true,
+    "holograph": true,
+    "src": "onSlra"
+   },
+   "poa": [
+    {
+     "from": "1995-04-03",
+     "name": "continuing power of attorney for property",
+     "register": 0,
+     "src": "onPoa",
+     "witnesses": 2,
+     "minAge": 18
+    }
+   ],
+   "basis": "gross, less mortgages on land"
+  },
+  "bc": {
+   "name": "British Columbia",
+   "country": "ca",
+   "cur": "CAD",
+   "grant": "grant of probate",
+   "probate": [
+    {
+     "from": "2009-01-01",
+     "src": "bcFee",
+     "bands": [
+      [
+       null,
+       0
+      ]
+     ],
+     "tiers": [
+      [
+       25000,
+       50000,
+       1000,
+       6
+      ],
+      [
+       50000,
+       null,
+       1000,
+       14
+      ]
+     ],
+     "add": {
+      "over": 25000,
+      "add": 200
+     }
+    }
+   ],
+   "wait": null,
+   "intestacy": {
+    "model": "share",
+    "legacy": [
+     300000,
+     null
+    ],
+    "share": [
+     0.5,
+     0.5,
+     1
+    ],
+    "legacyOther": 150000,
+    "src": "bcWesa"
+   },
+   "contest": {
+    "days": 180,
+    "from": "grant",
+    "src": "bcWesa"
+   },
+   "will": {
+    "age": 16,
+    "witnesses": 2,
+    "together": true,
+    "witnessGiftVoid": true,
+    "src": "bcWesa"
+   },
+   "poa": [
+    {
+     "from": "2011-09-01",
+     "name": "enduring power of attorney",
+     "register": 0,
+     "src": "bcPoa",
+     "witnesses": 2,
+     "minAge": 19
+    }
+   ],
+   "basis": "gross (before debts)"
+  },
+  "ab": {
+   "name": "Alberta",
+   "country": "ca",
+   "cur": "CAD",
+   "grant": "grant of probate",
+   "probate": [
+    {
+     "from": "2014-01-01",
+     "src": "abFees",
+     "bands": [
+      [
+       10000,
+       35
+      ],
+      [
+       25000,
+       135
+      ],
+      [
+       125000,
+       275
+      ],
+      [
+       250000,
+       400
+      ],
+      [
+       null,
+       525
+      ]
+     ]
+    }
+   ],
+   "wait": null,
+   "intestacy": {
+    "model": "share",
+    "legacy": [
+     null,
+     null
+    ],
+    "share": [
+     1,
+     1,
+     1
+    ],
+    "legacyOther": 150000,
+    "src": "abWsa"
+   },
+   "contest": null,
+   "will": {
+    "age": null,
+    "witnesses": 2,
+    "together": true,
+    "witnessGiftVoid": true,
+    "src": "abWsa"
+   },
+   "poa": [
+    {
+     "from": "1991-01-01",
+     "name": "enduring power of attorney",
+     "register": 0,
+     "src": "abPoa",
+     "witnesses": 1
+    }
+   ],
+   "basis": "net (after debts)"
+  },
+  "nsw": {
+   "name": "New South Wales",
+   "country": "au",
+   "cur": "AUD",
+   "grant": "grant of probate",
+   "probate": [
+    {
+     "from": "2026-07-01",
+     "src": "nswFees",
+     "bands": [
+      [
+       100000,
+       0
+      ],
+      [
+       250000,
+       960
+      ],
+      [
+       500000,
+       1303
+      ],
+      [
+       1000000,
+       1999
+      ],
+      [
+       2000000,
+       2663
+      ],
+      [
+       5000000,
+       4439
+      ],
+      [
+       null,
+       7399
+      ]
+     ],
+     "strict": true
+    }
+   ],
+   "previousBands": [
+    921,
+    1250,
+    1918,
+    2555,
+    4258,
+    7099
+   ],
+   "notice": 59,
+   "wait": {
+    "weeks": [
+     2,
+     3
+    ],
+    "src": "nswTimes",
+    "loaWeeks": [
+     7,
+     9
+    ]
+   },
+   "intestacy": {
+    "model": "share",
+    "legacy": [
+     null,
+     null
+    ],
+    "share": [
+     1,
+     1,
+     1
+    ],
+    "legacyOther": 587649,
+    "legacyOtherDate": "2025-05-01",
+    "src": "nswIntestacy"
+   },
+   "contest": {
+    "months": 12,
+    "from": "death",
+    "src": "nswSuccession"
+   },
+   "will": {
+    "age": 18,
+    "witnesses": 2,
+    "together": true,
+    "witnessGiftVoid": false,
+    "src": "nswSuccession"
+   },
+   "poa": [
+    {
+     "from": "2026-07-01",
+     "name": "enduring power of attorney (land use only)",
+     "register": 166.1,
+     "registerGst": 182.71,
+     "src": "nswLrs",
+     "optional": true
+    }
+   ],
+   "basis": "gross (before debts)"
+  },
+  "vic": {
+   "name": "Victoria",
+   "country": "au",
+   "cur": "AUD",
+   "grant": "grant of probate",
+   "probate": [
+    {
+     "from": "2026-07-01",
+     "src": "vicFees",
+     "bands": [
+      [
+       250000,
+       0
+      ],
+      [
+       500000,
+       544
+      ],
+      [
+       1000000,
+       1088
+      ],
+      [
+       2000000,
+       2538.7
+      ],
+      [
+       3000000,
+       5077.4
+      ],
+      [
+       5000000,
+       7598.8
+      ],
+      [
+       7000000,
+       12693.4
+      ],
+      [
+       null,
+       17770.8
+      ]
+     ],
+     "strict": true
+    }
+   ],
+   "previousBands": [
+    0,
+    529.5,
+    1059,
+    2471.1,
+    4942.1,
+    7396.4,
+    12355.4,
+    17297.5
+   ],
+   "smallEstate": 137210,
+   "smallEstatePrev": 133090,
+   "smallEstateFee": 285,
+   "notice": 38,
+   "wait": {
+    "weeks": [
+     6,
+     6
+    ],
+    "src": "vicFaq",
+    "published": [
+     1,
+     2
+    ]
+   },
+   "intestacy": {
+    "model": "share",
+    "legacy": [
+     null,
+     null
+    ],
+    "share": [
+     1,
+     1,
+     1
+    ],
+    "legacyOther": 591390,
+    "src": "vicFaq"
+   },
+   "contest": {
+    "months": 6,
+    "from": "grant",
+    "src": "vicApa"
+   },
+   "will": null,
+   "poa": [
+    {
+     "from": "2015-09-01",
+     "name": "enduring power of attorney",
+     "register": 0,
+     "src": "vicPoa",
+     "witnesses": 2
+    }
+   ],
+   "basis": "gross (before debts)"
+  },
+  "qld": {
+   "name": "Queensland",
+   "country": "au",
+   "cur": "AUD",
+   "grant": "grant of probate",
+   "probate": [
+    {
+     "from": "2026-07-01",
+     "src": "qldFees",
+     "bands": [
+      [
+       null,
+       847.6
+      ]
+     ],
+     "strict": true
+    }
+   ],
+   "wait": null,
+   "intestacy": {
+    "model": "share",
+    "legacy": [
+     150000,
+     null
+    ],
+    "share": [
+     0.5,
+     0.3333333333,
+     1
+    ],
+    "src": "qldSuccession"
+   },
+   "contest": {
+    "months": 9,
+    "from": "death",
+    "src": "qldSuccession"
+   },
+   "will": {
+    "age": 18,
+    "witnesses": 2,
+    "together": true,
+    "witnessGiftVoid": false,
+    "src": "qldSuccession"
+   },
+   "poa": [
+    {
+     "from": "1998-06-30",
+     "name": "enduring power of attorney",
+     "register": 0,
+     "src": "qldPoa",
+     "witnesses": 1
+    }
+   ]
+  },
+  "wa": {
+   "name": "Western Australia",
+   "country": "au",
+   "cur": "AUD",
+   "grant": "grant of probate",
+   "probate": [
+    {
+     "from": "2026-07-01",
+     "src": "waFees",
+     "bands": [
+      [
+       null,
+       418
+      ]
+     ],
+     "strict": true
+    }
+   ],
+   "wait": null,
+   "intestacy": {
+    "model": "none",
+    "src": "waFees"
+   },
+   "contest": {
+    "months": 6,
+    "from": "grant",
+    "src": "waFp"
+   },
+   "will": null,
+   "poa": null
+  },
+  "sa": {
+   "name": "South Australia",
+   "country": "au",
+   "cur": "AUD",
+   "grant": "grant of probate",
+   "probate": [
+    {
+     "from": "2026-07-01",
+     "src": "saFees",
+     "bands": [
+      [
+       200000,
+       1020
+      ],
+      [
+       500000,
+       2038
+      ],
+      [
+       1000000,
+       2715
+      ],
+      [
+       null,
+       4075
+      ]
+     ],
+     "strict": false
+    }
+   ],
+   "wait": null,
+   "intestacy": {
+    "model": "none",
+    "src": "saFees"
+   },
+   "contest": {
+    "months": 6,
+    "from": "grant",
+    "src": "saSuccession"
+   },
+   "will": null,
+   "poa": null
+  },
+  "tas": {
+   "name": "Tasmania",
+   "country": "au",
+   "cur": "AUD",
+   "grant": "grant of probate",
+   "probate": [
+    {
+     "from": "2026-07-01",
+     "src": "tasFees",
+     "bands": [
+      [
+       50000,
+       548.8
+      ],
+      [
+       250000,
+       991.76
+      ],
+      [
+       500000,
+       1074.08
+      ],
+      [
+       1000000,
+       1352.4
+      ],
+      [
+       2000000,
+       1713.04
+      ],
+      [
+       5000000,
+       1946.28
+      ],
+      [
+       null,
+       2338.28
+      ]
+     ],
+     "strict": true
+    }
+   ],
+   "provisional": 188.16,
+   "wait": null,
+   "intestacy": {
+    "model": "none",
+    "src": "tasFees"
+   },
+   "contest": {
+    "months": 3,
+    "from": "grant",
+    "src": "tasTfm"
+   },
+   "will": null,
+   "poa": null
+  },
+  "act": {
+   "name": "Australian Capital Territory",
+   "country": "au",
+   "cur": "AUD",
+   "grant": "grant of probate",
+   "probate": [
+    {
+     "from": "2026-07-01",
+     "src": "actFees",
+     "bands": [
+      [
+       50000,
+       0
+      ],
+      [
+       250000,
+       1164
+      ],
+      [
+       500000,
+       1471
+      ],
+      [
+       1000000,
+       2224
+      ],
+      [
+       null,
+       2961
+      ]
+     ],
+     "strict": true
+    }
+   ],
+   "wait": null,
+   "intestacy": {
+    "model": "none",
+    "src": "actFees"
+   },
+   "contest": {
+    "months": 6,
+    "from": "grant",
+    "src": "actFp"
+   },
+   "will": null,
+   "poa": null
+  },
+  "nt": {
+   "name": "Northern Territory",
+   "country": "au",
+   "cur": "AUD",
+   "grant": "grant of probate",
+   "probate": [
+    {
+     "from": "2026-07-01",
+     "src": "ntFees",
+     "bands": [
+      [
+       null,
+       1585
+      ]
+     ],
+     "strict": true
+    }
+   ],
+   "wait": null,
+   "intestacy": {
+    "model": "none",
+    "src": "ntFees"
+   },
+   "contest": {
+    "months": 12,
+    "from": "grant",
+    "src": "ntFp"
+   },
+   "will": null,
+   "poa": null
+  }
+ }
+}

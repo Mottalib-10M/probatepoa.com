@@ -1,0 +1,1 @@
+pas de dépôt git (aucun dépôt autorisé par le brief) ; empreinte de src/ testée : b52a50b5a538 (2026-11-25)

@@ -1,0 +1,21 @@
+{
+ "name": "Probate POA",
+ "short_name": "Probate POA",
+ "description": "Probate, power of attorney and wills in the UK, Ireland, Canada, Australia and New Zealand: official fees, waiting times and who inherits, by jurisdiction.",
+ "start_url": "/en/",
+ "display": "standalone",
+ "background_color": "#ffffff",
+ "theme_color": "#012169",
+ "icons": [
+  {
+   "src": "/icon-192.png",
+   "sizes": "192x192",
+   "type": "image/png"
+  },
+  {
+   "src": "/icon-512.png",
+   "sizes": "512x512",
+   "type": "image/png"
+  }
+ ]
+}
