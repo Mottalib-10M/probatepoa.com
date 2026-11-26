@@ -10,7 +10,9 @@
   --font-sans: 'Inter', system-ui, -apple-system, sans-serif;
   --font-serif: 'Source Serif 4', Georgia, 'Times New Roman', serif;
 }
-html { font-size: 17px; } body { line-height: 1.65; } .tabular-nums { font-variant-numeric: tabular-nums; }
+/* Testeurs tour 07 (3/3) : sans ceci, Chrome gardait le texte sous l'outil à l'écran (ancrage du défilement) quand la
+   carte de résultat apparaissait au-dessus : le lecteur sautait son résultat. */
+html { font-size: 17px; overflow-anchor: none; } body { line-height: 1.65; } .tabular-nums { font-variant-numeric: tabular-nums; }
 @media (prefers-reduced-motion: no-preference) { html { scroll-behavior: smooth; } }
 .sr-only { position: absolute; width: 1px; height: 1px; padding: 0; margin: -1px; overflow: hidden; clip: rect(0,0,0,0); white-space: nowrap; border-width: 0; }
 .skip-link { position: absolute; top: -100%; left: 50%; transform: translateX(-50%); z-index: 100; padding: .75rem 1.5rem; background: var(--color-accent-600); color: #fff; font-weight: 600; border-radius: 0 0 .5rem .5rem; text-decoration: none; transition: top .2s; } .skip-link:focus { top: 0; }

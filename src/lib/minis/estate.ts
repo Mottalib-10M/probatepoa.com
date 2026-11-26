@@ -33,11 +33,14 @@ export default (): MiniSpec => ({
     // qualifié garde son recours même sans testament (Civil Partnership and Cohabitants Act 2010, s. 194(1), 6 mois).
     const surTestament = ['ie', 'bc'].includes(id);
     const delai = c ? (c.months ? `${c.months} months from ${de}` : `${c.days} days from ${de}`) : '';
-    rows.push([claimLabel, !c ? (id === 'sc' ? 'none (legal rights instead)' : 'not covered yet') : surTestament && v.will === 2 ? `does not apply without a will: the law fixes the shares${id === 'ie' ? ` (a qualified unmarried partner can still claim within ${delai})` : ''}` : surTestament && v.will === 3 ? `${delai}, only if there is a will` : delai]);
+    // Testeurs tour 07 (2/3) : « … a bigger share within » suivi de « does not apply » se lisait mal : question à part.
+    if (surTestament && v.will === 2) rows.push(['Can a relative ask a court for a bigger share?', `No: without a will, the law fixes the shares${id === 'ie' ? ` (only a qualified unmarried partner can still claim, within ${delai})` : ''}`]);
+    else rows.push([claimLabel, !c ? (id === 'sc' ? 'none (legal rights instead)' : 'not covered yet') : surTestament && v.will === 3 ? `${delai}, only if there is a will` : delai]);
     const page = GUIDE[id] ?? 'probate-australia';
     // Testeurs tour 06 (Irlande) : le frais d'une demande faite soi-même (sans solicitor) est dit aussi, pas seulement celui du solicitor.
+    // Irlande : le double (S.I. 80/2021, Sch. 1 Part 8 item 5) ; Irlande du Nord : un supplément, pas le double.
     const seul = probateFee(id, v.value, { personal: true }).fee;
-    if (seul !== f.fee) rows.unshift(['If you apply yourself, without a solicitor', seul === 0 ? 'No fee' : m(seul, id)]);
-    return { head: [seul !== f.fee ? 'Official fee through a solicitor' : 'Official fee', f.fee === 0 ? 'No fee' : m(f.fee, id)], rows, note: feeNote, official: official(id), go: [`Next step: how to apply in ${j.name} →`, `/en/${page}/`] };
+    if (seul !== f.fee) rows.unshift([id === 'ie' ? 'If you apply yourself, without a solicitor (the court charges double)' : 'If you apply yourself, without a solicitor', seul === 0 ? 'No fee' : m(seul, id)]);
+    return { head: [seul !== f.fee ? 'Official fee through a solicitor' : 'Official fee', f.fee === 0 ? 'No fee' : m(f.fee, id)], rows, note: j.country === 'ca' ? feeNote.replace('A solicitor', 'A lawyer') : feeNote, official: official(id), go: [`Next step: how to apply in ${j.name} →`, `/en/${page}/`] };
   },
 });
