@@ -28,8 +28,15 @@ export default (): MiniSpec => ({
     if (v.will > 1 && hasIntestacy(id)) { const h = intestacy(id, v.value, { spouse: v.spouse === 1, children: v.children, parents: false }); if (v.spouse === 1) rows.push([si('Spouse inherits'), m(h.spouse, id)]); if (h.children) rows.push([si('Children, all together'), m(h.children, id)]); }
     const c = j.contest;
     const de = c?.from === 'death' ? 'the death' : 'the grant';
-    rows.push([claimLabel, c ? (c.months ? `${c.months} months from ${de}` : `${c.days} days from ${de}`) : id === 'sc' ? 'none (legal rights instead)' : 'not covered yet']);
+    // Testeurs tour 06 : Irlande (Succession Act 1965, s. 117 : « child of a testator ») et Colombie-Britannique (WESA s. 60 :
+    // « will-maker ») : ce recours ne vise qu'un testament ; sans testament, la loi fixe les parts.
+    const surTestament = ['ie', 'bc'].includes(id);
+    const delai = c ? (c.months ? `${c.months} months from ${de}` : `${c.days} days from ${de}`) : '';
+    rows.push([claimLabel, !c ? (id === 'sc' ? 'none (legal rights instead)' : 'not covered yet') : surTestament && v.will === 2 ? 'does not apply without a will: the law fixes the shares' : surTestament && v.will === 3 ? `${delai}, only if there is a will` : delai]);
     const page = GUIDE[id] ?? 'probate-australia';
-    return { head: ['Official fee', f.fee === 0 ? 'No fee' : m(f.fee, id)], rows, note: feeNote, official: official(id), go: [`Next step: how to apply in ${j.name} →`, `/en/${page}/`] };
+    // Testeurs tour 06 (Irlande) : le frais d'une demande faite soi-même (sans solicitor) est dit aussi, pas seulement celui du solicitor.
+    const seul = probateFee(id, v.value, { personal: true }).fee;
+    if (seul !== f.fee) rows.unshift(['If you apply yourself, without a solicitor', seul === 0 ? 'No fee' : m(seul, id)]);
+    return { head: [seul !== f.fee ? 'Official fee through a solicitor' : 'Official fee', f.fee === 0 ? 'No fee' : m(f.fee, id)], rows, note: feeNote, official: official(id), go: [`Next step: how to apply in ${j.name} →`, `/en/${page}/`] };
   },
 });
