@@ -22,7 +22,7 @@ export const m = (n: number, id: JurId) => moneyCite(n, jur(id).cur);
 export const d = (iso: string) => displayDate(iso, 'en-GB');
 export const childOpts = () => [{ value: '0', label: 'None' }, { value: '1', label: 'One' }, { value: '2', label: 'Two or more' }];
 /** Aide commune du champ valeur, et ligne « valeur comptée » quand le barème dépend de la valeur (testeurs 2026-11-25). */
-export const valueHelp = 'Everything in their name alone: home, savings, shares. Things in joint names (a joint account, a home in both names) usually pass straight to the co-owner (in Scotland, only if the deeds or account say so): leave them out. If everything was joint, you may not need probate at all.';
+export const valueHelp = 'Everything in their name alone: home, savings, shares. Things in joint names (a joint account, a home in both names) usually pass straight to the co-owner (not always in Scotland): leave them out. If everything was joint, you may not need probate at all.';
 export const basisRow = (id: JurId): Array<[string, string]> => (jur(id).basis ? [['Value counted', jur(id).basis as string]] : []);
 export const feeNote = 'Court fee only. A solicitor, if you use one, charges on top, and fees vary by firm: ask two for a fixed-price quote. You can also apply yourself.';
 export const claimLabel = 'A relative left out can ask a court for a bigger share within';

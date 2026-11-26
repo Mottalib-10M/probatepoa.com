@@ -3,7 +3,7 @@ import { fee, feeNext, cur, J } from '../_t';
 import { idx } from '../../lib/minis/_kit';
 
 export default defineGuide({
-  id: 'confirmation-scotland', group: 'probate', order: 9, tool: 'probate-fee', defaults: { jur: idx('sc'), value: 180000 },
+  id: 'confirmation-scotland', group: 'probate', order: 9, tool: 'probate-fee', defaults: { jur: idx('sc') },
   related: ['power-of-attorney-scotland', 'letters-of-administration', 'contentious-probate', 'probate-court'],
   sources: ['scConfirm', 'scSmall', 'scPrior', 'scWitness', 'scAge'],
   en: {

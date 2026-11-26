@@ -79,7 +79,7 @@ export default function MiniSim({ kind, lang = 'en', href, title, idPrefix = 'm'
             <p key={i.id} data-fixe className="flex flex-wrap items-baseline gap-x-3 gap-y-1 rounded-lg bg-accent-50 px-3 py-2 text-sm text-navy-700">
               <span>{avecValeur(lib.surCettePage, valeurAffichee(i, v[i.id], lang))}</span>
               {<button type="button" data-changer className={bouton} onClick={() => debloquer(i.id)}>{lib.changer}</button>}
-              {retenu[i.id] !== undefined && retenu[i.id] !== v[i.id] && <button type="button" data-retour className={bouton} onClick={() => { set(i.id)(retenu[i.id]); debloquer(i.id); }}>{avecValeur(lib.retourA, valeurAffichee(i, retenu[i.id], lang))}</button>}
+              {/* probatepoa.com (testeurs tour 5, 3/3) : pas de « Back to … » ; un appui sur un raccourci, retenu, faisait croire que la page montrait un autre pays. */}
             </p>
           ))}
           {avances.length > 0 && (

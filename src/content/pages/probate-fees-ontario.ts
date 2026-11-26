@@ -3,7 +3,7 @@ import { fee, cur, J } from '../_t';
 import { idx } from '../../lib/minis/_kit';
 
 export default defineGuide({
-  id: 'probate-fees-ontario', group: 'probate', order: 12, tool: 'probate-fee', defaults: { jur: idx('on'), value: 750000 },
+  id: 'probate-fees-ontario', group: 'probate', order: 12, tool: 'probate-fee', defaults: { jur: idx('on') },
   related: ['power-of-attorney-ontario', 'probate-fees-bc', 'probate-fees-alberta', 'letters-of-administration'],
   sources: ['onEat', 'onSmall', 'onSlra', 'onShare'],
   en: {
@@ -11,7 +11,7 @@ export default defineGuide({
     title: 'Probate fees Ontario 2026: estate administration tax',
     description: 'Probate fees in Ontario for 2026: estate administration tax above $50,000, the official worked example, the small estate certificate and the 180-day return.',
     h1: 'Probate fees in Ontario: the estate administration tax, worked out',
-    intro: (h) => `Ontario charges a tax, not a court fee: ${fee(h, 'on', 750000)} on an estate of ${cur(h, 'on', 750000)}. Enter the value of the estate that passes under the certificate.`,
+    intro: (h) => `Ontario charges a tax, not a court fee: ${fee(h, 'on', 350000)} on an estate of ${cur(h, 'on', 350000)}. Enter the value of the estate that passes under the certificate.`,
     resume: (h) => {
       const t = h.M.enVigueur(J(h, 'on').probate).tiers![0];
       return `What Ontarians call probate fees is the estate administration tax, payable when the estate trustee applies for a certificate of appointment. Under the Estate Administration Tax Act, 1998 there is no tax on the first ${cur(h, 'on', t[0])}; above that it is ${cur(h, 'on', t[3])} for every ${cur(h, 'on', t[2])}, or part of ${cur(h, 'on', t[2])}, of value. The Ministry of Finance rounds the value up to the next thousand and gives the example of a ${cur(h, 'on', 240000)} estate paying ${fee(h, 'on', 240000)}; ${cur(h, 'on', 750000)} pays ${fee(h, 'on', 750000)}, and there is no ceiling. The tax is paid as a deposit with the application to the Superior Court of Justice, which charges no separate filing fee for the certificate. Within 180 days of the certificate, the trustee must file an estate information return with the Ministry. Estates up to ${cur(h, 'on', J(h, 'on').smallEstate as number)} can use the simpler small estate certificate, which carries the same tax.`;

@@ -5,7 +5,7 @@
  * (terme suivi d'une parenthèse quelque part). Définitions volontairement générales : chaque fait chiffré reste dans le texte.
  */
 const MOTS: Array<[RegExp, string]> = [
-  [/\bgrant of probate\b/i, 'the court document that lets the executor collect and share out what the person owned'],
+  [/\bgrant of probate\b(?! fees?\b)/i, 'the court document that lets the executor collect and share out what the person owned'],
   [/\bletters of administration\b/i, 'the court document given when there is no valid will, so a close relative can deal with the estate'],
   [/\bgrant\b(?! of probate)(?!ed)/i, 'the court document that gives someone the right to deal with the estate'],
   [/\bintestacy rules\b/i, 'the law that decides who inherits when there is no will'],
@@ -40,6 +40,18 @@ const MOTS: Array<[RegExp, string]> = [
   [/\bresidue\b/i, 'what is left after debts, costs and specific gifts'],
   [/\btestator\b/i, 'the person who made the will'],
   [/\bdonor\b/i, 'the person who gives the power of attorney'],
+  [/\bLPAs?\b/, 'lasting power of attorney'],
+  [/\bEPAs?\b/, 'enduring power of attorney'],
+  [/\bOPG\b/, 'the Office of the Public Guardian, which registers powers of attorney'],
+  [/\bNSW\b/, 'New South Wales'],
+  [/\blodgement\b/i, 'sending in the application'],
+  [/\bswear(?:ing)? the papers\b/i, 'signing a sworn statement in front of an authorised official'],
+  [/\bsworn gross value\b/i, 'the value before debts, as declared on oath'],
+  [/\bresealing\b/i, 'getting a grant from another country recognised here'],
+  [/\bS\.I\. No\. \d+ of \d{4}\b/, 'the official order that sets the fees'],
+  [/\bdistrict registry\b/i, 'a local court office'],
+  [/\bcontentious probate\b/i, 'a court dispute about a will or an estate'],
+  [/\bbanded fee\b/i, 'a fee that goes up in steps with the value'],
   [/\bpersonal representative\b/i, 'the executor or administrator: the person who deals with the estate'],
 ];
 /** Balises dont le texte ne reçoit jamais d'explication (titres, liens, replis, tableaux, code). */
@@ -47,7 +59,8 @@ const SAUTE = /^(?:a|h[1-6]|summary|th|td|caption|script|style|code|button|label
 
 export function expliquer(html: string): string {
   const texte = html.replace(/<[^>]*>/g, ' ');
-  const restants = MOTS.filter(([re]) => !new RegExp(`${re.source}\\s*\\(`, re.flags).test(texte));
+  // Déjà expliqué sur la page : « terme (…) » ou « … (terme) ».
+  const restants = MOTS.filter(([re]) => !new RegExp(`${re.source}\\s*\\(|\\(${re.source}\\)`, re.flags).test(texte));
   const morceaux = html.split(/(<[^>]*>)/);
   const pile: string[] = [];
   let apresLien = '';
@@ -78,3 +91,6 @@ export function expliquer(html: string): string {
   }
   return morceaux.join('');
 }
+
+/** Texte brut (résumé replié, sans HTML) : mêmes explications, sans balise. */
+export const expliquerTexte = (t: string) => expliquer(t).replace(/<\/?span[^>]*>/g, '');

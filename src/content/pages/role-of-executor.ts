@@ -2,7 +2,15 @@ import { defineGuide } from '../../lib/guide-types';
 import { fee, contestText, J } from '../_t';
 
 export default defineGuide({
-  id: 'role-of-executor', group: 'probate', order: 0, tool: 'estate', defaults: { value: 350000, will: 1 },
+  id: 'role-of-executor', group: 'probate', order: 0, tool: 'estate', defaults: { will: 1 },
+  etapes: [
+    'Register the death and ask for several copies of the death certificate.',
+    'Find the original will and keep it safe.',
+    'List what the person owned and what they owed.',
+    'Tell the banks, pension providers and insurers about the death.',
+    'Apply for the court document that lets you act (the tool above shows the fee and the wait).',
+    'Pay the debts and any tax, keep a record, then share out what is left as the will says.',
+  ],
   related: ['apply-for-probate', 'probate-how-long', 'contentious-probate', 'grant-of-probate'],
   sources: ['ewApply', 'ewIa4', 'onEat', 'nzProbate'],
   en: {

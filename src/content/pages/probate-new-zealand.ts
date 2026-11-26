@@ -3,7 +3,7 @@ import { fee, cur, J, contestText } from '../_t';
 import { idx } from '../../lib/minis/_kit';
 
 export default defineGuide({
-  id: 'probate-new-zealand', group: 'probate', order: 15, tool: 'probate-fee', defaults: { jur: idx('nz'), value: 650000 },
+  id: 'probate-new-zealand', group: 'probate', order: 15, tool: 'probate-fee', defaults: { jur: idx('nz') },
   related: ['enduring-power-of-attorney-nz', 'letters-of-administration', 'contentious-probate', 'probate-court'],
   sources: ['nzFees', 'nzProbate', 'nzGuide', 'nzSmall', 'nzChallenge', 'nzWills'],
   en: {

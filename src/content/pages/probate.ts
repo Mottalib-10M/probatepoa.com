@@ -3,7 +3,7 @@ import { fee, cur, J, nilText } from '../_t';
 import type { JurId } from '../../lib/engine/index';
 
 export default defineGuide({
-  id: 'probate', group: 'probate', order: 1, tool: 'probate-fee', defaults: { value: 350000 },
+  id: 'probate', group: 'probate', order: 1, tool: 'probate-fee', defaults: {},
   related: ['grant-of-probate', 'confirmation-scotland', 'probate-ireland', 'probate-fees-ontario', 'probate-new-zealand', 'probate-court'],
   sources: ['ewFees', 'scConfirm', 'niProbate', 'ieFees', 'nzFees', 'onEat'],
   en: {

@@ -56,6 +56,8 @@ export interface PageDef {
   locked?: string[];
   /** Page de destination du bouton de l'outil (sinon l'accueil). */
   toolHref?: string;
+  /** Étapes visibles sous l'outil, hors repli (testeurs tour 5 : « what to do, in order » promis, caché). */
+  etapes?: string[];
   related: string[];
   sources: SourceKey[];
   en: PageText;

@@ -3,7 +3,7 @@ import { fee, cur, J } from '../_t';
 import { idx } from '../../lib/minis/_kit';
 
 export default defineGuide({
-  id: 'probate-fees-bc', group: 'probate', order: 13, tool: 'probate-fee', defaults: { jur: idx('bc'), value: 900000 },
+  id: 'probate-fees-bc', group: 'probate', order: 13, tool: 'probate-fee', defaults: { jur: idx('bc') },
   related: ['probate-fees-ontario', 'probate-fees-alberta', 'contentious-probate', 'how-to-make-a-will'],
   sources: ['bcFee', 'bcRules', 'bcWesa', 'bcPoa'],
   en: {
@@ -11,7 +11,7 @@ export default defineGuide({
     title: 'Probate fees BC 2026: Probate Fee Act and filing fee',
     description: 'Probate fees in British Columbia for 2026: the Probate Fee Act rate per $1,000, the $200 court filing fee, what value counts, and spouse shares under WESA.',
     h1: 'Probate fees in British Columbia: the per-thousand fee and the filing fee',
-    intro: (h) => `Two charges add up: the probate fee and the court filing fee. On ${cur(h, 'bc', 900000)} the total is ${fee(h, 'bc', 900000)}.`,
+    intro: (h) => `Two charges add up: the probate fee and the court filing fee. On ${cur(h, 'bc', 350000)} the total is ${fee(h, 'bc', 350000)}.`,
     resume: (h) => {
       const s = h.M.enVigueur(J(h, 'bc').probate), [t1, t2] = s.tiers!;
       return `British Columbia charges two things when an executor applies for a grant of probate or administration. The probate fee, under section 2 of the Probate Fee Act, is nil for an estate of ${cur(h, 'bc', t1[0])} or less, then ${cur(h, 'bc', t1[3])} for every ${cur(h, 'bc', 1000)} or part of ${cur(h, 'bc', 1000)} between ${cur(h, 'bc', t1[0])} and ${cur(h, 'bc', t1[1]!)}, and ${cur(h, 'bc', t2[3])} for every ${cur(h, 'bc', 1000)} or part above that. The Supreme Court then charges a filing fee of ${cur(h, 'bc', s.add!.add)} for estates over ${cur(h, 'bc', s.add!.over)}. An estate of ${cur(h, 'bc', 900000)} therefore pays ${fee(h, 'bc', 900000)} in all, with no upper limit. The value is the gross value of property in BC plus, for a BC resident, intangible property anywhere. Without a will, a spouse takes the household furnishings, ${cur(h, 'bc', J(h, 'bc').intestacy.legacy![0]!)} where all the children are shared and half the rest. Children or a spouse left out of a will can apply to vary it within 180 days of the grant.`;
