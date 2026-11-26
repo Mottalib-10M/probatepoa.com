@@ -1,12 +1,12 @@
 /** Coût d'enregistrement d'une procuration (LPA, continuing POA, EPA). */
 import type { MiniSpec } from '../mini-types';
 import { poaNow, poaNext, jur, hasPoa } from '../engine/index';
-import { jurOpts, jurOf, m, d } from './_kit';
+import { lieu, jurOf, m, d } from './_kit';
 export default (): MiniSpec => ({
   title: 'Cost to register a power of attorney',
   cta: 'Every country’s power of attorney',
   inputs: [
-    { id: 'jur', label: 'Where the donor lives', def: -1, options: jurOpts(hasPoa) },
+    lieu('Where the donor lives', hasPoa),
     { id: 'docs', label: 'How many documents', def: 2, options: [{ value: '1', label: 'One (money or health)' }, { value: '2', label: 'Two (money and health)' }] },
   ],
   exemple: (v) => `Example for ${v.docs === 2 ? 'two documents' : 'one document'} in ${jur(jurOf(v)).name}`,

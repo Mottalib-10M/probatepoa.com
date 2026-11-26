@@ -1,12 +1,12 @@
 /** Délai restant avant le grant, d'après le délai publié par l'autorité. */
 import type { MiniSpec } from '../mini-types';
 import { jur, waitWeeks } from '../engine/index';
-import { jurOpts, jurOf } from './_kit';
+import { lieu, jurOf } from './_kit';
 export default (): MiniSpec => ({
   title: 'How much longer until the grant',
   cta: 'Fees and who inherits, country by country',
   inputs: [
-    { id: 'jur', label: 'Where you applied', def: -1, options: jurOpts() },
+    lieu('Where you applied'),
     { id: 'since', label: 'Weeks since you sent the application', def: 4, max: 104, unit: 'weeks' },
   ],
   exemple: (v) => `Example for an application sent ${v.since} weeks ago in ${jur(jurOf(v)).name}`,

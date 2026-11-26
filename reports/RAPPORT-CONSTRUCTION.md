@@ -16,6 +16,22 @@ Domaines : `reports/DOMAINES.md` (préféré probatepoa.com, puis probatefeechec
   `test-naif-2026-11-25-tour01` … `-tour04` (le prochain : `-tour05`).
 - Pas de nouveau tour lancé (consigne de pause). Serveur de prévisualisation arrêté.
 
+## 2026-11-26 : trame 2026-11-25 portée, jargon expliqué (tour 5)
+- Trame portée (REPORT-SITES.md) : mini-etat (lieu vide `def: 0` + `choisir`, `rapides` England and Wales / Ireland /
+  Ontario / NSW, mémoire `probatepoa-lieu` avec « Forget it »), pages de pays en `locked` (« Showing X on this page. Change »),
+  mention d'exemple de la trame (dans le résultat), Sources repliées, nombres selon la langue, menu par situation
+  (« Someone has died », « No will, or a family dispute », « Planning ahead », chacun avec `sub`) + choix « Your country ».
+  Valeur du lieu = rang dans JURS + 1 (0 = vide) : `idx()` et `jurOf()` dans `lib/minis/_kit.ts`.
+- Gardé du site : symbole de monnaie dans les champs, lien « Official site », contraste navy-700, mention d'exemple qui
+  reste tant que seul le lieu est choisi (le lieu n'est pas « votre chiffre »).
+- Jargon (reproche n° 1 du senior) : texte de fond replié sous le résultat (« Read the full rules, step by step (legal
+  words explained in plain English) ») et `lib/mots-simples.ts` : à la première apparition de chaque terme (PA1P, PA1A,
+  caveat, grant, intestacy, sealed copies, HMCTS, HMRC, codicil, affidavit, prior/legal rights, section 117…), sa définition
+  en mots simples entre parenthèses ; jamais dans un titre, un tableau, ni si la page l'explique déjà. Test : tests/mots-simples.test.ts.
+  « Document needed » de l'outil d'accueil : « …: the court paper that lets you deal with what they owned ».
+- Contrôles sans navigateur : à 0. `avec-verrou-playwright.sh` a échoué une fois en code 75 (file d'attente de ~15 agents
+  sur le verrou, plafond 10 min) : relancé sous le même verrou avec `lockf -t 3600`.
+
 ## Déjà en place (tours 3 et 4)
 - Lieu vide par défaut (« Choose the country or state »), seul champ visible tant qu'il n'est pas choisi ; choix retenu
   de page en page (localStorage, repli sans lui) ; page d'un pays → l'outil part de ce pays, modifiable.

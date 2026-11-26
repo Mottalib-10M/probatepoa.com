@@ -1,12 +1,12 @@
 /** Frais officiels de la demande (probate, confirmation, certificat, EAT) + barème suivant + délai publié. */
 import type { MiniSpec } from '../mini-types';
 import { probateFee, jur, waitWeeks } from '../engine/index';
-import { jurOpts, jurOf, m, d, yesNo, valueHelp, basisRow, feeNote, official } from './_kit';
+import { lieu, jurOf, m, d, yesNo, valueHelp, basisRow, feeNote, official } from './_kit';
 export default (): MiniSpec => ({
   title: 'Official fee to get the grant',
   cta: 'Fees, timings and heirs in every country',
   inputs: [
-    { id: 'jur', label: 'Where the person lived', def: -1, options: jurOpts() },
+    lieu('Where the person lived'),
     { id: 'value', label: 'Value of what they owned', def: 350000, max: 50000000, help: valueHelp },
     { id: 'personal', label: 'Applying yourself, without a solicitor?', def: 1, options: yesNo(), showIf: (v) => ['ie', 'ni'].includes(jurOf(v)) },
   ],
