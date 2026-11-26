@@ -1,0 +1,22 @@
+01 / → /en/
+02 menu ☰ ouvert (rubriques dépliées)
+01 même page, replis ouverts (« 01-accueil-replis-… »)
+03 /en/role-of-executor/
+03 même page, replis ouverts (« 03-en-role-of-executor-replis-… »)
+04 /en/letters-of-administration/
+04 même page, replis ouverts (« 04-en-letters-of-administration-replis-… »)
+05 /en/probate-ireland/
+05 même page, replis ouverts (« 05-en-probate-ireland-replis-… »)
+06 /en/probate-australia/
+06 même page, replis ouverts (« 06-en-probate-australia-replis-… »)
+07 /en/lasting-power-of-attorney/
+07 même page, replis ouverts (« 07-en-lasting-power-of-attorney-replis-… »)
+-- téléphone neuf : mémoire vide, les gestes qui suivent sont tapés de zéro
+08 /en/ (gestes : choisir=#home-estate-jur=1 · taper=#home-estate-value=240000 · cliquer=[data-boutons] button:nth-child(1))
+08 même page, replis ouverts (« 08-en-1-240000-data-boutons-button-nth-chil-replis-… »)
+-- téléphone neuf : mémoire vide, les gestes qui suivent sont tapés de zéro
+09 /en/probate-new-zealand/ (gestes : taper=#p-probate-new-zealand-probate-fee-value=600000)
+09 même page, replis ouverts (« 09-en-probate-new-zealand-600000-replis-… »)
+-- téléphone neuf : mémoire vide, les gestes qui suivent sont tapés de zéro
+10 /en/ (gestes : choisir=#home-estate-jur=4 · taper=#home-estate-value=300000 · cliquer=[data-boutons] button:nth-child(2))
+10 même page, replis ouverts (« 10-en-4-300000-data-boutons-button-nth-chil-replis-… »)
