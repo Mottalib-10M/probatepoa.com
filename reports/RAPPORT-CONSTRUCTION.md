@@ -145,3 +145,14 @@ Sources relues ce jour (texte officiel téléchargé, passages exacts) :
   **Confirmé** (180 jours du grant, seulement avec testament).
 - Fusion `correctif-tour06` dans main (0eec392), précision s. 194, test `tests/estate-irlande-bc.test.ts` ;
   build 0, vitest 142/142.
+- Tour 07 (55fc17b) : Siobhán 8/6/7 · Tyler 7/7/8 · Declan 7/6/7 → 7,3 / 6,3 / 7,3, NON validé (Facilité). Correctifs
+  (3a4a457) : recours sans testament (IE, BC) posé en question « Can a relative ask a court for a bigger share? No: … » ;
+  « (the court charges double) » pour l'Irlande (S.I. 80/2021 item 5) ; « A lawyer » au Canada ; `overflow-anchor: none`.
+- **Tour 08 (3a4a457) : Aoife 8/7/7 · Jordan 8/7/8 · Maureen 7/7/7 → 7,7 / 7,0 / 7,3. check-test-naif : 0 défaut →
+  VALIDÉ.** Avant / après : tour 06 7,3 / 7,3 / 7,3 → tour 08 7,7 / 7,0 / 7,3.
+- Défauts de factory : (1) `_trame/test-naif/captures.mjs`, `geste()` : la capture pleine page de comparaison
+  (`p.screenshot({ fullPage: true })` après le geste) fait défiler la page (mesuré : y = 519 après l'appui → 2220 après
+  la capture), d'où l'image « -1 » des cas tapés qui montre le texte sous l'outil ; 3/3 testeurs du tour 07 l'ont pris
+  pour l'écran réel. Contourné par une phrase dans la consigne du tour 08. Correctif possible : relever `scrollY` avant
+  la capture pleine page et le rétablir après. (2) Scratchpad partagé entre sessions : un `diag.sh` d'un autre agent
+  (verduurzaamkosten.nl) a écrasé le mien ; noms uniques depuis.
