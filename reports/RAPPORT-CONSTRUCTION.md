@@ -103,4 +103,15 @@ Domaines : `reports/DOMAINES.md` (préféré probatepoa.com, puis probatefeechec
 - Menu : « No will, or a dispute » (en-tête). package.json : check:statique / check:navigateur, preview --host.
 - Reproche du tour 5 traité : page exécuteur, Ontario sur 350,000 (CA$4,500 : 15 $ par 1 000 $ au-delà de 50 000 $,
   Estate Administration Tax Act) au lieu de 420,000 (CA$5,550).
-- Commit 06bed75. Chaîne check-puis-captures lancée (tour06).
+- Commit 06bed75. 1er passage de check-puis-captures : check:statique 0, check-premier-ecran KO sur les 4 pages à lien
+  (« résultat introuvable ») → la carte du lien porte `data-resultat` (5c9e5e2) ; 2e passage (navigateur + captures,
+  sous le verrou, statique déjà à 0) : rc 0, 0 erreur JS.
+- **Tour 06 (commit 5c9e5e2) : Helen 7/7/7 · Josh 8/8/8 · Bernadette 7/7/7 → 7,3 / 7,3 / 7,3. check-test-naif : 0 défaut
+  → VALIDÉ.** Avant / après : tour 05 5,7 / 5,3 / 6,7 → tour 06 7,3 / 7,3 / 7,3.
+- Correctif juridique APRÈS validation, sur la branche locale `correctif-tour06` (non fusionnée, non testée) : outil de
+  l'accueil, Irlande et Irlande du Nord : frais d'une demande faite soi-même affiché (€700 contre €350 via solicitor) ;
+  recours « A relative left out… » : « does not apply without a will » pour l'Irlande (s. 117 Succession Act 1965) et la
+  Colombie-Britannique (WESA s. 60). Le fusionner demande un tour de trois nouveaux testeurs (check-test-naif, point 5).
+- Défauts de factory vus : captures.mjs, l'écran « -1 » d'un cas tapé part défilé (FAQ) ; check-premier-ecran prend la
+  case du repli (`input.clamp-toggle`) pour un simulateur sur une page sans outil et exige alors `data-resultat` ;
+  check-trame demande une date en haut à une page dont l'outil est remplacé par un lien (règle §9.3 de check-simulateurs).
