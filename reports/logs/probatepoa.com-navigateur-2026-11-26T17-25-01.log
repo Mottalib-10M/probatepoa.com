@@ -1,0 +1,15 @@
+
+> probatepoa.com@0.1.0 check:navigateur
+> $HOME/Documents/GitHub/_trame/avec-verrou-playwright.sh sh -c 'node scripts/check-layout.mjs . && node scripts/check-url-propre.mjs . && node scripts/check-premier-ecran.mjs . && node scripts/check-nombres.mjs . && node scripts/check-contraste.mjs . && node scripts/check-saisie.mjs .'
+
+check-layout: 34 pages × 4 largeurs, 0 défaut(s)
+check-url-propre: 34 page(s) du sitemap, 0 défaut(s)
+✗ /en/pa1p/
+   - résultat introuvable : marquer le bloc du résultat avec data-resultat
+✗ /en/power-of-attorney/
+   - résultat introuvable : marquer le bloc du résultat avec data-resultat
+✗ /en/probate-court/
+   - résultat introuvable : marquer le bloc du résultat avec data-resultat
+✗ /en/role-of-executor/
+   - résultat introuvable : marquer le bloc du résultat avec data-resultat
+check-premier-ecran : 4 page(s) fautive(s) sur 32 page(s) à simulateur (34 pages lues)

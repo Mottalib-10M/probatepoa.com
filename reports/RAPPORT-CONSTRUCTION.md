@@ -84,3 +84,23 @@ Domaines : `reports/DOMAINES.md` (préféré probatepoa.com, puis probatefeechec
 - `check-test-naif.py` trie naturellement : « test-naif-2026-11-25b » passe après « …-25-tour03 » (« -t » < « b ») ;
   d'où le renommage des anciens dossiers en tour01/tour02.
 - `captures.mjs` sans chemin lit le sitemap sur le domaine de production : en local, aucun page du sitemap n'est prise.
+
+## 2026-11-26 (soir) : factory 2026-11-26 portée (BRIEF-PORTAGE-26), tour 06
+- Fusion trois voies (base banc-A c78775f) : copiés libelles-trame, MiniSimAutonome, MentionExemple, Clamp, Sources,
+  LegalIdentity, Fond (nouveau), tests 11-25, 11-26 (nouveau), testeurs-naifs, check-trame, check-simulateurs,
+  check-cookies, gen-flag-icon, check-layout ; fusionnés à la main : mini-etat (`depart` de la trame : la page d'un pays
+  garde son pays ; test page-pays-son-pays passé de `reprendre` à `depart`), MiniSim (verdict, boutons ≤ 5 options,
+  repli en bouton ; PAS de bouton « Show your choice » sur une page de pays, choix du site au tour 5 ; navy-700 pour le
+  contraste), kit (rappel + mention posée par Shell, carte vide sans résultat), NumberField (placeholder + groupe),
+  PageLayout (sources en <details> de la trame, dates du site gardées), BaseLayout (charte bleue du site,
+  `data-nav-liens text-white`, liens directs sans couleur en dur), test 11-14 (signe selon la locale).
+- params-2026.json `exemple` (350,000) lu par estate, intestacy, probate-fee (`EX_VALUE` de minis/_kit.ts).
+- check-simulateurs (5 doublons) : pa1p → lien vers grant-of-probate ; power-of-attorney → applying-for-power-of-attorney
+  ?docs=2 ; probate-court → /en/probate/ ; role-of-executor → accueil ?will=1 (PageDef `lienOutil`, ContentPage) ;
+  probate-australia passe à l'outil « estate » (frais, délai, héritiers). mini-etat lit la valeur du lien dans l'adresse
+  (jamais un champ que la page donne). Pages à lien : date en haut (check-trame). Aucune citation de loi dans les résultats.
+- will-check : verdict tu pendant l'exemple (`verdict: true`, plus de « Change the answers above »).
+- Menu : « No will, or a dispute » (en-tête). package.json : check:statique / check:navigateur, preview --host.
+- Reproche du tour 5 traité : page exécuteur, Ontario sur 350,000 (CA$4,500 : 15 $ par 1 000 $ au-delà de 50 000 $,
+  Estate Administration Tax Act) au lieu de 420,000 (CA$5,550).
+- Commit 06bed75. Chaîne check-puis-captures lancée (tour06).

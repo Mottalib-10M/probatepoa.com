@@ -39,7 +39,7 @@ const toolHref = ROUTES.some((r) => r.id === cible) && cible !== page.id ? route
   <Hero h1={x.h1} intro={expliquer(typeof x.intro === 'function' ? x.intro(H) : x.intro)} slot="hero">
     <div id="outil" data-outil class="scroll-mt-24">
       {page.lienOutil
-        ? <p class="not-prose rounded-xl border border-accent-200 bg-white p-4 shadow-sm"><a data-lien-outil href={`${route(page.lienOutil.cible, lang)}?${page.lienOutil.q}`} class="text-lg font-semibold text-accent-700 underline underline-offset-2 hover:text-accent-800">{page.lienOutil.texte} →</a></p>
+        ? <p data-resultat class="not-prose rounded-xl border border-accent-200 bg-white p-4 shadow-sm"><a data-lien-outil href={`${route(page.lienOutil.cible, lang)}?${page.lienOutil.q}`} class="text-lg font-semibold text-accent-700 underline underline-offset-2 hover:text-accent-800">{page.lienOutil.texte} →</a></p>
         : <MiniSim client:load kind={page.tool} lang={lang} href={toolHref} idPrefix={`p-${page.id}`} defaults={page.defaults} locked={page.locked ?? (page.defaults?.jur ? ['jur'] : undefined)} />}
     </div>
   </Hero>
