@@ -83,7 +83,7 @@ export function expliquer(html: string): string {
       if (!r) continue;
       const fin = r.index + r[0].length;
       restants.splice(n--, 1);
-      const x = ` <span data-mot-simple class="text-navy-700">(${def})</span>`;
+      const x = ` <span data-mot-simple>(${def})</span>`;
       if (dansLien) apresLien += x; else if (!/^\s*\(/.test(m.slice(fin))) ajouts.push([fin, x]);
     }
     if (dansLien) continue;
