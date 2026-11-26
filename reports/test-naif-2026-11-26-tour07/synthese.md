@@ -6,7 +6,7 @@ Correctif du tour 06 relu par les trois : €700 « If you apply yourself » vu 
 
 | Difficulté | Décision |
 |---|---|
-| Après « No » / « Yes », l'écran montre le texte sous l'outil (£526, 12 weeks), pas le résultat (3/3) | **corrigé** : `overflow-anchor: none` (global.css) ; l'ancrage du défilement de Chrome gardait à l'écran le texte sous l'outil quand la carte apparaissait au-dessus |
+| Après « No » / « Yes », l'écran montre le texte sous l'outil (£526, 12 weeks), pas le résultat (3/3) | **non retenu (dispositif)** : mesuré sous le verrou (Playwright, 390×844) : après l'appui, la page est à y = 519 (boutons à l'écran, résultat juste dessous) ; c'est la capture pleine page de `geste()` (captures.mjs, comparaison avant/après) qui la fait passer à y = 2220 avant la capture « -1 ». `overflow-anchor: none` ajouté quand même (sans effet sur ce défaut) ; dit aux testeurs du tour 08 |
 | Ligne « A relative left out … within » + « does not apply without a will » mal construite (2/3) | **corrigé** : sans testament (IE, BC) la ligne devient « Can a relative ask a court for a bigger share? » → « No: without a will, the law fixes the shares (only a qualified unmarried partner can still claim, within 6 months from the grant) » (IE, s. 194 du 2010 Act) |
 | €700 soi-même plus cher que €350 via solicitor : doublement non expliqué (2/3) | **corrigé** : « If you apply yourself, without a solicitor (the court charges double) » (S.I. 80/2021, item 5) ; pas de comparaison avec les honoraires d'un solicitor (aucune source officielle) |
 | « solicitor » pour la Colombie-Britannique (1/3) | **corrigé** : « A lawyer » pour les provinces canadiennes |

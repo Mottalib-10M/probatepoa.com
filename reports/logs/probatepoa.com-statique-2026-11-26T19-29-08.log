@@ -1,0 +1,125 @@
+
+> probatepoa.com@0.1.0 check:statique
+> python3 scripts/check-code.py . && npm run build && npx vitest run && node scripts/typo-nbsp.mjs dist --check && node scripts/check-legal.mjs && python3 scripts/check-seo.py . && python3 scripts/check-unique.py . && python3 scripts/check-trame.py . && python3 scripts/check-liens.py . && node scripts/check-sources.mjs . && python3 scripts/check-simulateurs.py . && python3 scripts/check-hreflang.py . && python3 scripts/check-anglais.py . && python3 scripts/check-portefeuille.py . && python3 scripts/check-cookies.py . && node scripts/check-droits.mjs . && node scripts/check-copie.mjs . && python3 scripts/check-regles.py . && python3 scripts/check-motcle.py .
+
+check-code : 0 défaut (barre en bas, formateurs, tests sur dist/)
+
+> probatepoa.com@0.1.0 build
+> astro build && node scripts/typo-nbsp.mjs && python3 scripts/check-snippets.py dist
+
+19:29:10 [types] Generated 29ms
+19:29:10 [build] output: "static"
+19:29:10 [build] mode: "static"
+19:29:10 [build] directory: /Users/mottalib/Documents/GitHub/a-publier/Mottalib-10M/probatepoa.com/dist/
+19:29:10 [build] Collecting build info...
+19:29:10 [build] ✓ Completed in 53ms.
+19:29:10 [build] Building static entrypoints...
+19:29:11 [vite] ✓ built in 1.22s
+19:29:12 [vite] ✓ built in 567ms
+19:29:12 [build] Rearranging server assets...
+
+ generating static routes 
+19:29:12   ├─ /404.html (+11ms) 
+19:29:12   ├─ /embed/probate-fee-calculator/index.html (+15ms) 
+19:29:12   ├─ /en/about/index.html (+5ms) 
+19:29:12   ├─ /en/contact/index.html (+6ms) 
+19:29:12   ├─ /en/cookies/index.html (+4ms) 
+19:29:12   ├─ /en/editorial-policy/index.html (+4ms) 
+19:29:12   ├─ /en/legal-notice/index.html (+5ms) 
+19:29:12   ├─ /en/method/index.html (+8ms) 
+19:29:12   ├─ /en/privacy/index.html (+4ms) 
+19:29:12   ├─ /en/widget/index.html (+4ms) 
+19:29:12   ├─ /en/role-of-executor/index.html (+18ms) 
+19:29:12   ├─ /en/probate/index.html (+10ms) 
+19:29:12   ├─ /en/grant-of-probate/index.html (+7ms) 
+19:29:12   ├─ /en/probate-how-long/index.html (+7ms) 
+19:29:12   ├─ /en/apply-for-probate/index.html (+8ms) 
+19:29:12   ├─ /en/pa1p/index.html (+4ms) 
+19:29:12   ├─ /en/letters-of-administration/index.html (+5ms) 
+19:29:12   ├─ /en/probate-court/index.html (+4ms) 
+19:29:12   ├─ /en/contentious-probate/index.html (+6ms) 
+19:29:12   ├─ /en/confirmation-scotland/index.html (+5ms) 
+19:29:12   ├─ /en/probate-northern-ireland/index.html (+5ms) 
+19:29:12   ├─ /en/probate-ireland/index.html (+7ms) 
+19:29:12   ├─ /en/probate-fees-ontario/index.html (+4ms) 
+19:29:12   ├─ /en/probate-fees-bc/index.html (+4ms) 
+19:29:12   ├─ /en/probate-fees-alberta/index.html (+4ms) 
+19:29:12   ├─ /en/probate-new-zealand/index.html (+4ms) 
+19:29:12   ├─ /en/probate-australia/index.html (+4ms) 
+19:29:12   ├─ /en/probate-nsw/index.html (+4ms) 
+19:29:12   ├─ /en/probate-victoria/index.html (+3ms) 
+19:29:12   ├─ /en/probate-queensland/index.html (+3ms) 
+19:29:12   ├─ /en/power-of-attorney/index.html (+3ms) 
+19:29:12   ├─ /en/lasting-power-of-attorney/index.html (+3ms) 
+19:29:12   ├─ /en/applying-for-power-of-attorney/index.html (+3ms) 
+19:29:12   ├─ /en/enduring-power-of-attorney/index.html (+4ms) 
+19:29:12   ├─ /en/power-of-attorney-scotland/index.html (+3ms) 
+19:29:12   ├─ /en/enduring-power-of-attorney-ireland/index.html (+6ms) 
+19:29:12   ├─ /en/power-of-attorney-ontario/index.html (+4ms) 
+19:29:12   ├─ /en/enduring-power-of-attorney-nz/index.html (+5ms) 
+19:29:12   ├─ /en/enduring-power-of-attorney-australia/index.html (+4ms) 
+19:29:12   ├─ /en/how-to-make-a-will/index.html (+6ms) 
+19:29:12   ├─ /en/online-will-kit/index.html (+5ms) 
+19:29:12   ├─ /en/index.html (+11ms) 
+19:29:12   ├─ /index.html (+7ms) 
+19:29:12 ✓ Completed in 289ms.
+
+19:29:12 [build] ✓ Completed in 2.12s.
+19:29:12 [@astrojs/sitemap] `sitemap-index.xml` created at `dist`
+19:29:12 [build] 43 page(s) built in 2.21s
+19:29:12 [build] Complete!
+typo-nbsp: 0 espace(s) rendue(s) insécable(s) dans 0 page(s)
+check-snippets : 34 pages indexables, titres 50-60, descriptions 150-160, ordre des mots et unicite conformes
+
+ RUN  v4.1.12 /Users/mottalib/Documents/GitHub/a-publier/Mottalib-10M/probatepoa.com
+
+
+ Test Files  9 passed (9)
+      Tests  142 passed (142)
+   Start at  19:29:13
+   Duration  726ms (transform 1.93s, setup 0ms, import 2.72s, tests 426ms, environment 1ms)
+
+typo-nbsp: 0 espace(s) à corriger dans 0 page(s)
+typo-nbsp: 0 décimale(s) avec un point dans une langue à virgule
+typo-nbsp: 0 pourcentage(s) écrit(s) mal placé(s) : « 20 % » là où la langue écrit « 20% », ou après le nombre en turc, qui écrit « %20 » (souvent dans un composant React : corriger la source)
+typo-nbsp: 0 mot(s) français sans accent ou avec un accent faux
+Identité légale complète, aucune mention provisoire.
+. : 34 pages indexables, 0 à corriger
+
+. : 34 pages comparées, 0 paire(s) trop proches, 0 question(s) recyclée(s)
+
+. : 42 pages, 0 à corriger, 0 question(s) de FAQ recyclée(s)
+. : 46 pages, 0 cible(s) morte(s), 0 lien(s) a corriger, 0 route(s) vide(s)
+check-sources: 85 source(s), 0 morte(s), 0 injoignable(s), 5 bloquée(s) aux robots
+  ? 403 https://www.citizensinformation.ie/en/death/before-a-death/power-of-attorney/  (à vérifier à la main)
+  ? 403 https://legislation.nsw.gov.au/view/html/inforce/current/act-2006-080  (à vérifier à la main)
+  ? 403 https://www.courts.qld.gov.au/fees-in-the-courts/supreme-court-fees  (à vérifier à la main)
+  ? 403 https://www.courts.qld.gov.au/services-and-online-actions/applications-and-appeals/wills-and-probate/apply-for-a-grant-of-administration  (à vérifier à la main)
+  ? 403 https://supremecourt.nt.gov.au/about/registry/wills-and-probate  (à vérifier à la main)
+   (avertissement) /en/applying-for-power-of-attorney/ : liste courte réglée d'avance (p-applying-for-power-of-attorney-poa-fee-docs) dans « poa-fee » — si le choix est décisif : des boutons, sans valeur d'avance (`choisir`, §17.1)
+   (avertissement) /en/enduring-power-of-attorney-australia/ : liste courte réglée d'avance (p-enduring-power-of-attorney-australia-poa-fee-docs) dans « poa-fee » — si le choix est décisif : des boutons, sans valeur d'avance (`choisir`, §17.1)
+   (avertissement) /en/enduring-power-of-attorney-ireland/ : liste courte réglée d'avance (p-enduring-power-of-attorney-ireland-poa-fee-docs) dans « poa-fee » — si le choix est décisif : des boutons, sans valeur d'avance (`choisir`, §17.1)
+   (avertissement) /en/enduring-power-of-attorney-nz/ : liste courte réglée d'avance (p-enduring-power-of-attorney-nz-poa-fee-docs) dans « poa-fee » — si le choix est décisif : des boutons, sans valeur d'avance (`choisir`, §17.1)
+   (avertissement) /en/enduring-power-of-attorney/ : liste courte réglée d'avance (p-enduring-power-of-attorney-poa-fee-docs) dans « poa-fee » — si le choix est décisif : des boutons, sans valeur d'avance (`choisir`, §17.1)
+   (avertissement) /en/lasting-power-of-attorney/ : liste courte réglée d'avance (p-lasting-power-of-attorney-poa-fee-docs) dans « poa-fee » — si le choix est décisif : des boutons, sans valeur d'avance (`choisir`, §17.1)
+   (avertissement) /en/power-of-attorney-scotland/ : liste courte réglée d'avance (p-power-of-attorney-scotland-poa-fee-docs) dans « poa-fee » — si le choix est décisif : des boutons, sans valeur d'avance (`choisir`, §17.1)
+. : 32 page(s) de contenu, 0 sans simulateur, 0 défaut(s) d'outil (doublon, citation)
+. : 34 pages, 0 avec hreflang, 0 à corriger
+. : site anglophone, contrôle sans objet.
+check-portefeuille : 0 paragraphe(s) copiés, 0 site(s) du portefeuille liés, 59 sites comparés.
+check-cookies : 0 défaut (44 pages, Clarity sur 0, GA4 sur 0, langues en)
+check-droits : 42 page(s) lues dans dist ; licences citées : OGL ; workflow planifié : non
+  (a) liens soumis à autorisation (citer l’organisme sans lien : titre, adresse en texte, date) : 0
+  (b) relais juridique présenté comme officiel (lien vers le texte officiel, ou « relais non officiel ») : 0
+  (c) copie web.archive.org présentée comme officielle (écrire « copie archivée du JJ/MM/AAAA ») : 0
+  (d) attribution de licence absente du pied de page : 0
+  (e) promesse de mise à jour sans workflow planifié (écrire « lu le JJ/MM/AAAA, mise à jour manuelle ») : 0
+check-droits : 0 défaut
+check-copie : sans objet (pas de data/textes-sources/*.txt)
+  trame        ok         site le plus proche : poabystate.com (build local) (38 % de blocs en commun)
+  chiffres     ok         date de mise à jour visible · 8 source(s) officielle(s) liée(s)
+  credibilite  ok         À propos lié · méthode liée
+  reseau       ok         liens vers : aucun site du portefeuille
+  publicite    ok         0 emplacement(s) publicitaire(s) sur l’accueil
+check-regles : 313 accueils comparés, 0 règle(s) KO ou à revoir
+check-motcle : 0/32 page(s) où le terme-clé du titre manque {}
