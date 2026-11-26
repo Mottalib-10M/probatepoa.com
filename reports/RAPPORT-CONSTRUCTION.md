@@ -29,6 +29,9 @@ Domaines : `reports/DOMAINES.md` (préféré probatepoa.com, puis probatefeechec
   caveat, grant, intestacy, sealed copies, HMCTS, HMRC, codicil, affidavit, prior/legal rights, section 117…), sa définition
   en mots simples entre parenthèses ; jamais dans un titre, un tableau, ni si la page l'explique déjà. Test : tests/mots-simples.test.ts.
   « Document needed » de l'outil d'accueil : « …: the court paper that lets you deal with what they owned ».
+- **Tour 5** (commit 05015c1, `npm run check` à 0) : Karen 6/6/7 · Liam 6/5/6 · Maureen 5/5/7 → 5,7 / 5,3 / 6,7 (recul).
+  Cause n° 1 (3/3) : le bouton « Back to England and Wales » de la trame (un appui sur un raccourci retenu comme choix).
+  Corrigé dans 48f1c7a (voir `test-naif-2026-11-26-tour05/synthese.md`). Tour 6 lancé (`test-naif-2026-11-26-tour06`).
 - Contrôles sans navigateur : à 0. `avec-verrou-playwright.sh` a échoué une fois en code 75 (file d'attente de ~15 agents
   sur le verrou, plafond 10 min) : relancé sous le même verrou avec `lockf -t 3600`.
 
