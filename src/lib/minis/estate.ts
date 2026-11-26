@@ -10,18 +10,22 @@ export default (): MiniSpec => ({
   inputs: [
     lieu('Start here: country or state where the person lived'),
     { id: 'value', label: 'Value of what they owned', def: 350000, max: 50000000, help: valueHelp },
-    { id: 'will', label: 'Is there a valid will?', def: 1, options: yesNo() },
-    { id: 'spouse', label: 'Married or civil partner at death?', def: 1, options: yesNo(), showIf: (v) => v.will === 0 },
-    { id: 'children', label: 'Children', def: 2, options: childOpts(), showIf: (v) => v.will === 0 },
+    // Testeurs tour 5 (2/3) : pas de « Yes » réglé d'avance, et « Not sure » ; 1 = Yes (lien de la page exécuteur), 2 = No, 3 = Not sure.
+    { id: 'will', label: 'Is there a valid will?', def: 0, options: [{ value: '1', label: 'Yes' }, { value: '2', label: 'No' }, { value: '3', label: 'Not sure' }], choisir: 'Choose Yes, No or Not sure', rapides: ['1', '2', '3'] },
+    { id: 'spouse', label: 'Married or civil partner at death?', def: 1, options: yesNo(), showIf: (v) => v.will > 1 },
+    { id: 'children', label: 'Children', def: 2, options: childOpts(), showIf: (v) => v.will > 1 },
   ],
   exemple: (v) => `Example for an estate of ${m(v.value, jurOf(v))} in ${jur(jurOf(v)).name}`,
   run: (v) => {
     const id = jurOf(v), j = jur(id), f = probateFee(id, v.value), w = waitWeeks(id);
-    const rows: Array<[string, string]> = [...basisRow(id), ['Document needed', `${v.will === 1 ? j.grant : id === 'sc' ? 'confirmation (executor-dative)' : 'letters of administration'}: the court paper that lets you deal with what they owned`]];
+    const sansTestament = id === 'sc' ? 'confirmation (executor-dative)' : 'letters of administration';
+    const doc = v.will === 1 ? j.grant : v.will === 3 ? `${j.grant} if a valid will turns up, otherwise ${sansTestament}` : sansTestament;
+    const si = (x: string) => (v.will === 3 ? `If there is no will, ${x.toLowerCase()}` : x);
+    const rows: Array<[string, string]> = [...basisRow(id), ['Document needed', `${doc}: the court paper that lets you deal with what they owned`]];
     if (f.next) rows.push([`Fee from ${d(f.next.from)}`, m(f.next.fee, id)]);
     rows.push(['Usual wait', w ? (w[0] === w[1] ? `about ${w[0]} weeks` : `${w[0]} to ${w[1]} weeks`) : 'not published']);
-    if (v.will === 0 && !hasIntestacy(id)) rows.push(['Who inherits', 'not covered yet for this place']);
-    if (v.will === 0 && hasIntestacy(id)) { const h = intestacy(id, v.value, { spouse: v.spouse === 1, children: v.children, parents: false }); if (v.spouse === 1) rows.push(['Spouse inherits', m(h.spouse, id)]); if (h.children) rows.push(['Children, all together', m(h.children, id)]); }
+    if (v.will > 1 && !hasIntestacy(id)) rows.push([si('Who inherits'), 'not covered yet for this place']);
+    if (v.will > 1 && hasIntestacy(id)) { const h = intestacy(id, v.value, { spouse: v.spouse === 1, children: v.children, parents: false }); if (v.spouse === 1) rows.push([si('Spouse inherits'), m(h.spouse, id)]); if (h.children) rows.push([si('Children, all together'), m(h.children, id)]); }
     const c = j.contest;
     const de = c?.from === 'death' ? 'the death' : 'the grant';
     rows.push([claimLabel, c ? (c.months ? `${c.months} months from ${de}` : `${c.days} days from ${de}`) : id === 'sc' ? 'none (legal rights instead)' : 'not covered yet']);

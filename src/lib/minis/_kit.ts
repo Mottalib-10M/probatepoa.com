@@ -8,10 +8,10 @@ export const yesNo = () => [{ value: '0', label: 'No' }, { value: '1', label: 'Y
 // Trame 2026-11-25 : valeur = rang dans JURS + 1 ; 0 = vide (« Choose the country or state », option ajoutée par mini-etat).
 export const jurOpts = (filtre?: (id: JurId) => boolean) => JURS.map((id, i) => ({ id, value: String(i + 1), label: jur(id).name })).filter((o) => !filtre || filtre(o.id)).map(({ value, label }) => ({ value, label }));
 export const jurOf = (v: Record<string, number>) => JURS[v.jur - 1] ?? JURS[0];
-/** Champ du lieu, commun à tous les outils : vide par défaut, retenu de page en page, quatre raccourcis. */
+/** Champ du lieu, commun à tous les outils : vide par défaut, retenu de page en page, cinq raccourcis (testeurs tour 5 : la Nouvelle-Zélande). */
 export const lieu = (label: string, filtre?: (id: JurId) => boolean) => {
   const options = jurOpts(filtre);
-  const rapides = (['ew', 'ie', 'on', 'nsw'] as JurId[]).map((id) => String(JURS.indexOf(id) + 1)).filter((x) => options.some((o) => o.value === x));
+  const rapides = (['ew', 'ie', 'on', 'nsw', 'nz'] as JurId[]).map((id) => String(JURS.indexOf(id) + 1)).filter((x) => options.some((o) => o.value === x));
   return { id: 'jur', label, def: 0, options, choisir: 'Choose the country or state', rapides, remember: 'probatepoa-lieu' };
 };
 /** Site officiel où l'on dépose la demande (ou, à défaut, le barème officiel) : lien direct sous chaque résultat. */

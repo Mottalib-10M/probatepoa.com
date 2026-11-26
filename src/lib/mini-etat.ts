@@ -22,6 +22,10 @@ export function valeurRetenue(i: MiniInput, brut: string | null): number | undef
 /** Options d'un champ, avec l'option vide « Choose your state » en tête quand `choisir` est donné. */
 export const optionsDe = (i: MiniInput) => (i.options && i.choisir && !i.options.some((o) => o.value === '0') ? [{ value: '0', label: i.choisir }, ...i.options] : i.options);
 
+/** Choix retenus repris au chargement : jamais sur un champ que la page donne (page d'un pays : toujours son pays). */
+export const reprendre = (retenu: Record<string, number>, defaults: Record<string, number>, locked: string[]) =>
+  Object.entries(retenu).filter(([id]) => defaults[id] === undefined && !locked.includes(id));
+
 interface Opts { defaults?: Record<string, number>; locked?: string[]; saisiParLeLecteur?: boolean }
 
 export function useMiniEtat(spec: MiniSpec, { defaults = {}, locked = [], saisiParLeLecteur = false }: Opts) {
@@ -34,8 +38,7 @@ export function useMiniEtat(spec: MiniSpec, { defaults = {}, locked = [], saisiP
     const r: Record<string, number> = {};
     for (const i of spec.inputs) { if (i.remember) { const x = valeurRetenue(i, lire(i.remember)); if (x !== undefined) r[i.id] = x; } }
     setRetenu(r);
-    // La page qui donne la valeur (État de la page) l'emporte ; ailleurs, le choix retenu devient celui du lecteur.
-    const repris = Object.entries(r).filter(([id]) => defaults[id] === undefined && !locked.includes(id));
+    const repris = reprendre(r, defaults, locked);
     if (repris.length) { setV((o) => ({ ...o, ...Object.fromEntries(repris) })); setTouched((o) => ({ ...o, ...Object.fromEntries(repris.map(([id]) => [id, true])) })); }
   }, [spec]); // eslint-disable-line react-hooks/exhaustive-deps
   const set = (id: string) => (x: number) => {
