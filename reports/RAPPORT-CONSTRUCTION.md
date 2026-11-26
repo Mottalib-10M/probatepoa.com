@@ -115,3 +115,33 @@ Domaines : `reports/DOMAINES.md` (préféré probatepoa.com, puis probatefeechec
 - Défauts de factory vus : captures.mjs, l'écran « -1 » d'un cas tapé part défilé (FAQ) ; check-premier-ecran prend la
   case du repli (`input.clamp-toggle`) pour un simulateur sur une page sans outil et exige alors `data-resultat` ;
   check-trame demande une date en haut à une page dont l'outil est remplacé par un lien (règle §9.3 de check-simulateurs).
+
+## 2026-11-26 (nuit) : correctif-tour06 vérifié sur les sources officielles, fusionné, tour 07
+Sources relues ce jour (texte officiel téléchargé, passages exacts) :
+- **Frais Irlande** — S.I. No. 80/2021 (https://www.irishstatutebook.ie/eli/2021/si/80/made/en/print), Schedule 1,
+  Part 8, item 3(a) : « where the net value of the estate does not exceed … €500,000 … €350.00 » ; item 5 : « Where any
+  grant is sought by personal application The total fee payable shall be double the appropriate amount that would be
+  chargeable under the item at reference number 3 or 4 ». Courts Service (https://www.courts.ie/guides/probate-fees) :
+  « Personal applicants — application fees … €250,001 – €500,000 €700 ». **Confirmé** : €350 via solicitor, €700 soi-même
+  (350,000). En marge, non changé : la même page courts.ie donne « Sealed and certified copy of will or grant €40 » pour
+  les solicitors, le S.I. 80/2021 item 13 « €20.00 » (paramètre `copies.certified` 20) ; à revoir avec la source du site.
+- **Irlande, s. 117** — Succession Act 1965, s. 117(1) (https://www.irishstatutebook.ie/eli/1965/act/27/section/117/enacted/en/html) :
+  « Where, on application by or on behalf of a child of a testator, the court is of opinion that the testator has failed
+  in his moral duty to make proper provision for the child … whether by his will or otherwise ». Champ de la Part IX,
+  s. 109(1) (texte révisé, https://revisedacts.lawreform.ie/eli/1965/act/27/revised/en/html, à jour au 1.11.2023) :
+  « Where … a person dies wholly or partly testate leaving a spouse … or children … the provisions of this Part shall
+  have effect ». Délai, s. 117(6) révisé : « within F62 [ 6 months ] from the first taking out of representation »
+  (F62 : Family Law (Divorce) Act 1996, s. 46 ; le texte d'origine disait « twelve months »). **Confirmé** : recours d'un
+  enfant seulement s'il y a un testament (même partiel), 6 mois à compter du premier grant.
+  **Précision ajoutée** : Civil Partnership and Certain Rights and Obligations of Cohabitants Act 2010, s. 194(1)
+  (https://www.irishstatutebook.ie/eli/2010/act/24/section/194/enacted/en/html) : « A qualified cohabitant may, after the
+  death of his or her cohabitant but not more than 6 months after representation is first granted … apply for an order
+  … for provision out of the net estate » — sans condition de testament. Irlande sans testament : « does not apply without
+  a will: the law fixes the shares (a qualified unmarried partner can still claim within 6 months from the grant) ».
+- **Colombie-Britannique** — WESA, S.B.C. 2009, c. 13 (https://www.bclaws.gov.bc.ca/civix/document/id/complete/statreg/09013_01),
+  s. 60 : « if a will-maker dies leaving a will that does not, in the court's opinion, make adequate provision for the
+  proper maintenance and support of the will-maker's spouse or children, the court may … order » ; s. 61(1)(a) : « the
+  proceeding is commenced within 180 days from the date the representation grant is issued in British Columbia ».
+  **Confirmé** (180 jours du grant, seulement avec testament).
+- Fusion `correctif-tour06` dans main (0eec392), précision s. 194, test `tests/estate-irlande-bc.test.ts` ;
+  build 0, vitest 142/142.

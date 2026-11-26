@@ -29,10 +29,11 @@ export default (): MiniSpec => ({
     const c = j.contest;
     const de = c?.from === 'death' ? 'the death' : 'the grant';
     // Testeurs tour 06 : Irlande (Succession Act 1965, s. 117 : « child of a testator ») et Colombie-Britannique (WESA s. 60 :
-    // « will-maker ») : ce recours ne vise qu'un testament ; sans testament, la loi fixe les parts.
+    // « will-maker ») : ce recours ne vise qu'un testament ; sans testament, la loi fixe les parts. Irlande : le cohabitant
+    // qualifié garde son recours même sans testament (Civil Partnership and Cohabitants Act 2010, s. 194(1), 6 mois).
     const surTestament = ['ie', 'bc'].includes(id);
     const delai = c ? (c.months ? `${c.months} months from ${de}` : `${c.days} days from ${de}`) : '';
-    rows.push([claimLabel, !c ? (id === 'sc' ? 'none (legal rights instead)' : 'not covered yet') : surTestament && v.will === 2 ? 'does not apply without a will: the law fixes the shares' : surTestament && v.will === 3 ? `${delai}, only if there is a will` : delai]);
+    rows.push([claimLabel, !c ? (id === 'sc' ? 'none (legal rights instead)' : 'not covered yet') : surTestament && v.will === 2 ? `does not apply without a will: the law fixes the shares${id === 'ie' ? ` (a qualified unmarried partner can still claim within ${delai})` : ''}` : surTestament && v.will === 3 ? `${delai}, only if there is a will` : delai]);
     const page = GUIDE[id] ?? 'probate-australia';
     // Testeurs tour 06 (Irlande) : le frais d'une demande faite soi-même (sans solicitor) est dit aussi, pas seulement celui du solicitor.
     const seul = probateFee(id, v.value, { personal: true }).fee;
