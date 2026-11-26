@@ -1,13 +1,13 @@
 /** Qui hérite sans testament (letters of administration). */
 import type { MiniSpec } from '../mini-types';
 import { intestacy, jur, hasIntestacy } from '../engine/index';
-import { lieu, jurOf, m, yesNo, childOpts } from './_kit';
+import { lieu, EX_VALUE, jurOf, m, yesNo, childOpts } from './_kit';
 export default (): MiniSpec => ({
   title: 'Who inherits if there is no will',
   cta: 'Fee and timing for letters of administration',
   inputs: [
     lieu('Where the person lived', hasIntestacy),
-    { id: 'value', label: 'Value of what they owned, after debts and funeral costs', def: 350000, max: 50000000 },
+    { id: 'value', label: 'Value of what they owned, after debts and funeral costs', def: EX_VALUE, max: 50000000 },
     { id: 'spouse', label: 'Married or in a civil partnership at death?', def: 1, options: yesNo() },
     { id: 'children', label: 'Children or grandchildren', def: 2, options: childOpts() },
     { id: 'parents', label: 'A parent, brother or sister still alive?', def: 0, options: yesNo() },

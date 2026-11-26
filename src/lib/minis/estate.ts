@@ -1,7 +1,7 @@
 /** Outil de l'accueil : la démarche entière pour une juridiction (frais, délai, héritiers, délai de recours). */
 import type { MiniSpec } from '../mini-types';
 import { probateFee, intestacy, jur, waitWeeks, hasIntestacy } from '../engine/index';
-import { lieu, jurOf, m, d, yesNo, childOpts, valueHelp, basisRow, feeNote, claimLabel, official } from './_kit';
+import { lieu, EX_VALUE, jurOf, m, d, yesNo, childOpts, valueHelp, basisRow, feeNote, claimLabel, official } from './_kit';
 /** Page guide de chaque juridiction (les petits États australiens partagent la page Australie). */
 const GUIDE: Record<string, string> = { ew: 'grant-of-probate', sc: 'confirmation-scotland', ni: 'probate-northern-ireland', ie: 'probate-ireland', nz: 'probate-new-zealand', on: 'probate-fees-ontario', bc: 'probate-fees-bc', ab: 'probate-fees-alberta', nsw: 'probate-nsw', vic: 'probate-victoria', qld: 'probate-queensland' };
 export default (): MiniSpec => ({
@@ -9,7 +9,7 @@ export default (): MiniSpec => ({
   cta: 'Next step: the full guide for this place',
   inputs: [
     lieu('Start here: country or state where the person lived'),
-    { id: 'value', label: 'Value of what they owned', def: 350000, max: 50000000, help: valueHelp },
+    { id: 'value', label: 'Value of what they owned', def: EX_VALUE, max: 50000000, help: valueHelp },
     // Testeurs tour 5 (2/3) : pas de « Yes » réglé d'avance, et « Not sure » ; 1 = Yes (lien de la page exécuteur), 2 = No, 3 = Not sure.
     { id: 'will', label: 'Is there a valid will?', def: 0, options: [{ value: '1', label: 'Yes' }, { value: '2', label: 'No' }, { value: '3', label: 'Not sure' }], choisir: 'Choose Yes, No or Not sure', rapides: ['1', '2', '3'] },
     { id: 'spouse', label: 'Married or civil partner at death?', def: 1, options: yesNo(), showIf: (v) => v.will > 1 },

@@ -6,7 +6,7 @@ import { createElement } from 'react';
 import { renderToStaticMarkup } from 'react-dom/server';
 import { describe, expect, it } from 'vitest';
 import { PAGES, pageById } from '../src/lib/guides';
-import { reprendre } from '../src/lib/mini-etat';
+import { depart } from '../src/lib/mini-etat';
 import { getSpec } from '../src/lib/mini-specs';
 import { idx, jurOf } from '../src/lib/minis/_kit';
 import { jur } from '../src/lib/engine/index';
@@ -18,7 +18,7 @@ const pays = PAGES.filter((p) => p.defaults?.jur);
 describe('page de pays : son propre pays, quel que soit le choix retenu', () => {
   it('Angleterre choisie sur l’accueil, puis page Nouvelle-Zélande', () => {
     const nz = pageById('probate-new-zealand')!;
-    expect(reprendre({ jur: idx('ew') }, nz.defaults!, verrou(nz))).toEqual([]);
+    expect(depart(getSpec(nz.tool, 'en').inputs, { jur: idx('ew') }, nz.defaults!, verrou(nz))).toEqual({});
     const spec = getSpec(nz.tool, 'en');
     const v = Object.fromEntries(spec.inputs.map((i) => [i.id, nz.defaults![i.id] ?? i.def]));
     expect(jurOf(v)).toBe('nz');
@@ -28,11 +28,11 @@ describe('page de pays : son propre pays, quel que soit le choix retenu', () => 
     expect(html).not.toContain('data-retour');
   });
   it.each(pays.map((p) => [p.id, p] as const))('%s : aucun choix retenu ne remplace le pays de la page', (_id, p) => {
-    for (const autre of [idx('ew'), idx('nz'), idx('on'), idx('nsw')]) expect(reprendre({ jur: autre }, p.defaults!, verrou(p))).toEqual([]);
+    for (const autre of [idx('ew'), idx('nz'), idx('on'), idx('nsw')]) expect(depart(getSpec(p.tool, 'en').inputs, { jur: autre }, p.defaults!, verrou(p))).toEqual({});
     expect(renderToStaticMarkup(createElement(MiniSim, { kind: p.tool, defaults: p.defaults, locked: verrou(p) }))).toContain(jur(jurOf(p.defaults!)).name);
   });
   it('page sans pays (accueil, guides généraux) : le choix retenu est repris', () => {
-    expect(reprendre({ jur: idx('ew') }, {}, [])).toEqual([['jur', idx('ew')]]);
+    expect(depart(getSpec('estate', 'en').inputs, { jur: idx('ew') }, {}, [])).toEqual({ jur: idx('ew') });
   });
 });
 

@@ -54,6 +54,9 @@ export interface PageDef {
   defaults?: Record<string, number>;
   /** Champs fixés par la page (non modifiables, nommés sous l'outil). */
   locked?: string[];
+  /** Trame 2026-11-26 (§9.3, check-simulateurs) : même outil qu'une autre page → un lien vers elle, avec la valeur de
+   *  la page dans l'adresse, à la place du mini-outil en double. `cible` : id de la page ; `q` : « jur=1 ». */
+  lienOutil?: { cible: string; q: string; texte: string };
   /** Page de destination du bouton de l'outil (sinon l'accueil). */
   toolHref?: string;
   /** Étapes visibles sous l'outil, hors repli (testeurs tour 5 : « what to do, in order » promis, caché). */

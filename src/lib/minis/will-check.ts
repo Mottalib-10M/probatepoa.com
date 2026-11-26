@@ -14,11 +14,11 @@ export default (): MiniSpec => ({
     { id: 'hand', label: 'Entirely handwritten and signed by the will-maker?', def: 0, options: yesNo(), showIf: (v) => jurOf(v) === 'on' },
   ],
   exemple: (v) => `Example for a will signed in ${jur(jurOf(v)).name}`,
-  run: (v, touched) => {
+  run: (v) => {
     const id = jurOf(v), r = willCheck(id, { age: v.age, written: true, signed: true, witnesses: v.witnesses, together: v.together === 1, witnessBenefits: v.benefits === 1, handwritten: v.hand === 1 });
     const w = jur(id).will;
-    const ex = !(touched && Object.keys(touched).filter((k) => k !== 'jur').length);
-    return { head: [ex ? 'Change the answers above to check a will' : 'Formal check', ex ? (r.ok ? 'Example: would be valid' : 'Example: not valid') : r.ok ? 'Validly signed' : 'Not valid as signed'], rows: [['Witnesses required', String(w.witnesses)], ['Minimum age', w.age === null ? 'see the statute' : `${w.age}`], ...r.problems.map((p) => ['Problem', p] as [string, string]), ...r.warnings.map((p) => ['Watch out', p] as [string, string])],
+    // Trame 2026-11-26 : verdict tu tant que les réponses sont celles de l'exemple (MiniSim : « Enter your own details… »).
+    return { head: ['Formal check', r.ok ? 'Validly signed' : 'Not valid as signed'], verdict: true, rows: [['Witnesses required', String(w.witnesses)], ['Minimum age', w.age === null ? 'see the statute' : `${w.age}`], ...r.problems.map((p) => ['Problem', p] as [string, string]), ...r.warnings.map((p) => ['Watch out', p] as [string, string])],
       note: 'Checks the signing formalities only, not mental capacity or the wording.' };
   },
 });

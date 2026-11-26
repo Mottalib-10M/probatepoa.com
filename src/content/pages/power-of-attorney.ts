@@ -4,6 +4,7 @@ import type { JurId } from '../../lib/engine/index';
 
 export default defineGuide({
   id: 'power-of-attorney', group: 'poa', order: 20, tool: 'poa-fee', defaults: { docs: 2 },
+  lienOutil: { cible: 'applying-for-power-of-attorney', q: 'docs=2', texte: 'Find the document and the registration cost where they live' },
   related: ['lasting-power-of-attorney', 'power-of-attorney-scotland', 'enduring-power-of-attorney', 'power-of-attorney-ontario', 'applying-for-power-of-attorney'],
   sources: ['opgFees', 'scPoa', 'niCourt', 'ieDss', 'onPoa', 'nzEpa'],
   en: {
@@ -11,7 +12,7 @@ export default defineGuide({
     title: 'Power of attorney 2026: the right document and fee by place',
     description: 'Power of attorney in 2026 for the UK, Ireland, Canada, Australia and New Zealand: which document each place uses, how it is witnessed, and the official fee.',
     h1: 'Power of attorney: which document applies where you live, and what it costs',
-    intro: 'Choose where the person giving the power lives: the tool names the document and the official registration cost.',
+    intro: 'The document and the official registration cost depend on where the person giving the power lives.',
     resume: (h) => `A power of attorney lets someone you choose make decisions for you, and the kind that matters most is the one that keeps working after you lose mental capacity. Every country on this site has one, under a different name and with different rules. England and Wales uses the lasting power of attorney, registered with the Office of the Public Guardian for ${cur(h, 'ew', poa(h, 'ew').register)} per document, with separate documents for money and for health. Scotland has continuing and welfare powers, which can be combined in one deed registered for ${cur(h, 'sc', poa(h, 'sc').register)}. Northern Ireland and Ireland still use the enduring power of attorney; in Ireland registration with the Decision Support Service costs ${cur(h, 'ie', poa(h, 'ie').register)}, plus ${cur(h, 'ie', poa(h, 'ie').notify!)} to activate it later. Ontario, British Columbia, Alberta and New Zealand have no public register and no fee: the document works once signed and witnessed properly. All of them end on death, when the executor takes over.`,
     faqs: () => [
       { q: 'What is the difference between an ordinary and a lasting or enduring power of attorney?', a: 'An ordinary (general) power of attorney stops the moment the donor loses mental capacity, which is exactly when families need it. A lasting, enduring or continuing power is designed to survive that loss. For planning ahead, only the second kind is useful; the first suits a short absence abroad.' },

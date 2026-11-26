@@ -4,6 +4,7 @@ import { idx } from '../../lib/minis/_kit';
 
 export default defineGuide({
   id: 'pa1p', group: 'probate', order: 5, tool: 'probate-fee', defaults: { jur: idx('ew') },
+  lienOutil: { cible: 'grant-of-probate', q: `jur=${idx('ew')}`, texte: 'Work out the fee to enclose for your estate' },
   related: ['apply-for-probate', 'grant-of-probate', 'letters-of-administration'],
   sources: ['ewApply', 'ewFees'],
   en: {

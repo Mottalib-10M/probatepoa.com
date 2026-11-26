@@ -3,6 +3,7 @@ import { fee, J } from '../_t';
 
 export default defineGuide({
   id: 'probate-court', group: 'probate', order: 7, tool: 'probate-fee', defaults: {},
+  lienOutil: { cible: 'probate', q: 'value=350000', texte: 'Choose the place to see the court fee for your estate' },
   related: ['probate', 'contentious-probate', 'confirmation-scotland', 'probate-northern-ireland'],
   sources: ['ewApply', 'scConfirm', 'niApply', 'ieApply', 'nzProbate'],
   en: {
@@ -10,7 +11,7 @@ export default defineGuide({
     title: 'Probate court 2026: which registry handles your application',
     description: 'Probate court in 2026: which registry or court deals with the grant in the UK, Ireland, Canada, Australia and New Zealand, and the official fee it charges.',
     h1: 'The probate court: which office deals with the application, and what it charges',
-    intro: 'The office depends on where the person lived. Choose it to see the court fee for your estate.',
+    intro: 'The office depends on where the person lived. The court fee depends on the same place.',
     resume: (h) => `There is no single “probate court”. In England and Wales applications go to the Probate Service of HM Courts and Tribunals Service, a national registry that deals with almost everything by post and online; disputes go to the Chancery Division of the High Court. Scotland uses the sheriff court of the area where the person lived, through its commissary department. Northern Ireland has the Probate Office of the High Court in Belfast, Ireland the Probate Office in Dublin and district registries, New Zealand a single probate unit at the Wellington High Court, and each Canadian province its superior court. For an estate of ${h.num(400000)} the official fee ranges from ${fee(h, 'ab', 400000)} in Alberta to ${fee(h, 'on', 400000)} in Ontario; it is ${fee(h, 'ew', 400000)} in England and Wales and ${fee(h, 'nz', 400000)} in New Zealand. Uncontested applications are handled on paper: hardly anyone goes to a courtroom.`,
     faqs: () => [
       { q: 'Do I have to attend a court hearing for probate?', a: 'Almost never. Uncontested applications are dealt with on the papers by registry staff. Ireland is the exception for personal applicants, who attend an appointment at the Probate Office to swear the papers. A hearing only happens when someone contests the will or the court must decide who should act.' },

@@ -11,7 +11,7 @@ const inGroup = (g: Group, lang: Locale) => PAGES.filter((p) => p.group === g).s
 // les pays ne sont plus une rubrique mais un seul choix « Your country » (navChoix). Toutes les pages restent au pied de page.
 const MENU: Array<[string, string, string[]]> = [
   ['Someone has died', 'What to do first, the official fee, how long it takes', ['role-of-executor', 'probate', 'apply-for-probate', 'probate-how-long']],
-  ['No will, or a family dispute', 'Who inherits, and how to challenge a will', ['letters-of-administration', 'contentious-probate']],
+  ['No will, or a dispute', 'Who inherits, and how to challenge a will', ['letters-of-administration', 'contentious-probate']],
   ['Planning ahead', 'Power of attorney and making a will', ['power-of-attorney', 'lasting-power-of-attorney', 'how-to-make-a-will', 'online-will-kit']],
 ];
 const PAYS: Array<[string, string]> = [['grant-of-probate', 'England and Wales'], ['confirmation-scotland', 'Scotland'], ['probate-northern-ireland', 'Northern Ireland'], ['probate-ireland', 'Ireland'], ['probate-fees-ontario', 'Canada: Ontario'], ['probate-fees-bc', 'Canada: British Columbia'], ['probate-fees-alberta', 'Canada: Alberta'], ['probate-nsw', 'Australia: New South Wales'], ['probate-australia', 'Australia: other states'], ['probate-new-zealand', 'New Zealand']];

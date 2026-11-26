@@ -4,7 +4,7 @@ import type { JurId } from '../../lib/engine/index';
 import { idx } from '../../lib/minis/_kit';
 
 export default defineGuide({
-  id: 'probate-australia', group: 'probate', order: 16, tool: 'probate-fee', defaults: { jur: idx('nsw') },
+  id: 'probate-australia', group: 'probate', order: 16, tool: 'estate', defaults: { jur: idx('nsw') },
   related: ['probate-nsw', 'probate-victoria', 'probate-queensland', 'enduring-power-of-attorney-australia'],
   sources: ['nswFees', 'vicFees', 'qldFees', 'waFees', 'saFees', 'tasFees', 'actFees', 'ntFees'],
   en: {

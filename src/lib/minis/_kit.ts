@@ -17,6 +17,8 @@ export const lieu = (label: string, filtre?: (id: JurId) => boolean) => {
 /** Site officiel où l'on dépose la demande (ou, à défaut, le barème officiel) : lien direct sous chaque résultat. */
 const APPLY: Record<string, SourceKey> = { ew: 'ewApply', sc: 'scApply', ni: 'niApply', ie: 'ieApply', nz: 'nzProbate', on: 'onApply', bc: 'bcApply', ab: 'abApply', nsw: 'nswTimes', vic: 'vicApply', qld: 'qldApply', wa: 'waFees', sa: 'saFees', tas: 'tasFees', act: 'actFees', nt: 'ntFees' };
 export const official = (id: JurId): [string, string] => { const s = P.sources[APPLY[id]]; return [`Official site: ${s.label.en.split(',')[0]} →`, s.url]; };
+/** Valeur du personnage d'exemple unique du site (params.exemple, trame 2026-11-26). */
+export const EX_VALUE = P.exemple.valeurs.value;
 export const idx = (id: JurId) => JURS.indexOf(id) + 1;
 export const m = (n: number, id: JurId) => moneyCite(n, jur(id).cur);
 export const d = (iso: string) => displayDate(iso, 'en-GB');
