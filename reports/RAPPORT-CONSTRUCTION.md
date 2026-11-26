@@ -37,6 +37,25 @@ Domaines : `reports/DOMAINES.md` (préféré probatepoa.com, puis probatefeechec
 - Contrôles sans navigateur : à 0. `avec-verrou-playwright.sh` a échoué une fois en code 75 (file d'attente de ~15 agents
   sur le verrou, plafond 10 min) : relancé sous le même verrou avec `lockf -t 3600`.
 
+## 2026-11-26 (après-midi) : arrêt demandé par l'éditeur, tour 6 NON fait
+- Arrêt du coordinateur : la factory va être corrigée à la source (résultat d'exemple, libellés « au-dessus », pages longues,
+  captures du menu) ; tours actuels faussés. Aucun tour lancé ni fini, aucun testeur passé, serveur 4397 arrêté.
+- Commits : 6a0972e, 57b2351, 12a8214 (dernier, non vérifié en navigateur).
+- Page de pays = toujours son pays : vérifié. Code : `reprendre()` dans `lib/mini-etat.ts` (aucun choix retenu sur un champ
+  donné par la page). Test vitest `tests/page-pays-son-pays.test.ts` (Angleterre retenue puis page NZ, et chaque page de pays).
+  Test navigateur `reports/test-main-nz.mjs` (appelé par `tour06-lancer.sh`) : raccourci England and Wales sur l'accueil, puis
+  `/en/probate-new-zealand/` → « Showing New Zealand », NZ$275, aucun « England » : **OK** (deux fois, sous le verrou).
+- « Is there a valid will? » : vide par défaut, Yes / No / Not sure (boutons dans le résultat) ; Not sure → « grant if a valid
+  will turns up, otherwise letters of administration » et héritiers « If there is no will, … ». Page exécuteur : garde Yes (valeur de la page).
+- Raccourcis : Nouvelle-Zélande ajoutée (5). FAQ de l'accueil « Is probate a percentage » sans Ontario ni BC.
+- `npm run check` sous verrou : 1er passage (6a0972e) KO premier écran `/en/letters-of-administration/` (489 px > 461,
+  chapeau du tour 5) → raccourci ; 2e passage (57b2351) KO contraste : les définitions de `mots-simples` en navy-700 sur le
+  bandeau sombre (9 pages, régression de 48f1c7a) → couleur héritée ; chapeau refait avec le terme-clé (check-motcle).
+  Sur 12a8214 : build, vitest (120), contrôles sans navigateur à 0 ; contrôles navigateur (premier écran, contraste, saisie) non relancés.
+- À reprendre quand la factory sera corrigée : `_trame/avec-verrou-playwright.sh bash reports/tour06-lancer.sh`, puis decoupe,
+  3 testeurs neufs, synthèse, check-test-naif `--moyenne-min=7`. Capture de l'accueil : deux appuis (lieu puis « valid will? »).
+- Reste signalé par les testeurs du tour 5, non traité : « CA$5,550 in Ontario » dans la page exécuteur.
+
 ## Déjà en place (tours 3 et 4)
 - Lieu vide par défaut (« Choose the country or state »), seul champ visible tant qu'il n'est pas choisi ; choix retenu
   de page en page (localStorage, repli sans lui) ; page d'un pays → l'outil part de ce pays, modifiable.
