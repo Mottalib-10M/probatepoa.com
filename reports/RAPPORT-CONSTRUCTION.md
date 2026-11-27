@@ -156,3 +156,32 @@ Sources relues ce jour (texte officiel téléchargé, passages exacts) :
   pour l'écran réel. Contourné par une phrase dans la consigne du tour 08. Correctif possible : relever `scrollY` avant
   la capture pleine page et le rétablir après. (2) Scratchpad partagé entre sessions : un `diag.sh` d'un autre agent
   (verduurzaamkosten.nl) a écrasé le mien ; noms uniques depuis.
+
+## 2026-11-27 : factory du 27/11 portée (C, D, D3, D4, D5 ; D6 non porté), tour 09
+- Fusion trois voies en une passe : base = `_trame` du 26/11 (`banc-C/_trame` 27e6d4e), trame = `_trame` actuelle.
+  Copiés (site = base) : scripts check-*, typo-nbsp, gen-legal-pages, onglet-neuf, check-charte, check-reste-autre-site,
+  libelles-trame, MiniSimAutonome, Exemple.astro, exemple-page.ts, tests 25/26/26c/27/27b/27c/27d. Fusionnés à la main :
+  MiniSim (lien officiel gardé, unité de devise, navy-700), kit (`rappel`), NumberField (`placeholder`), mini-types
+  (`official`), mini-specs (glob du site + KINDS + cache). package.json : typescript, tsc, check-charte,
+  check-reste-autre-site, relever-statique. PageLayout non touché (slot hero du site).
+- tsc à 0 : 12 erreurs anciennes corrigées (types Poa/wait, jur(), will-check, lastmod ISO, test IE/BC).
+- Specs : étape suivante partout (page officielle APPLY du lieu ; POA : page officielle de l'acte ; recours : demande au
+  tribunal dans le délai ; will-check par issue). will-check : `reponse` (« Yes: validly signed »), seuil = témoins,
+  âge dans Details. Lieu : même liste dans tous les outils (clé `remember` commune, test 27c) ; lieu sans données →
+  « Not covered on this site yet » + page officielle. Lignes : l'argent d'abord (D5), « Value counted » en dernier.
+- Reproches du tour 08 : part de chaque enfant (champ « Number of children », moteur borné à 2) ; délai nommé
+  « Court's usual time to issue the grant, after you apply » ; exemple anglais du bloc citable de l'accueil étiqueté
+  « Example: » et caché à la saisie (Clamp du site : replié juste avant `<span data-exemple-texte>`, lien « Read the
+  rest » caché ensuite) ; boutons non enfoncés d'office (trame D).
+- Irlande, copie certifiée : S.I. 80/2021 Sch. 1 item 13 « For a sealed and certified copy will or grant €20.00 » ;
+  courts.ie/guides/probate-fees : « Sealed and certified copy of a grant €20 », « of a will €20 », « of will and grant
+  €40 ». Pas de contradiction : €20 par document, €40 les deux. Page Irlande précisée, source `ieCopies` ajoutée.
+- Chapeaux « Terme : … » réécrits en phrase (7 pages, check-motcle). `dateEnHaut` retiré (pages à lien, check-trame).
+- Commit 0c8738c ; check:statique 0 ; vitest 205/205 ; check-puis-captures rc 0 (navigateur vert, 0 erreur JS).
+- **Tour 09 (0c8738c) : Niamh 7/8/7 · Tyler 8/8/7 · Graham 7/8/7 → 7,3 / 8,0 / 7,0. check-test-naif : 0 défaut →
+  VALIDÉ.** Avant / après : tour 08 7,7 / 7,0 / 7,3.
+- Défauts de factory : (1) `src/lib/clamp.ts` `replier()` : au moins 2 phrases et 25 mots, donc un exemple en ligne
+  placé après une 1re phrase courte n'est jamais replié (contourné dans Clamp.astro du site). (2) test 27c
+  `rememberDivergents` (l. 77) : une liste de lieux filtrée (sous-ensemble, même sens) est refusée ; contourné par la liste
+  complète partout. (3) `test 27` l. 84 exige `ensuite` au niveau de la spec même quand chaque réponse a la sienne
+  (contourné : étape générale + étape par réponse). D6 (libellé du repli) non porté : captures déjà en file.
