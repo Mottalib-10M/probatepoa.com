@@ -1,0 +1,16 @@
+01 / → /en/
+02 menu ☰ ouvert (rubriques dépliées)
+01 même page, replis ouverts (« 01-accueil-replis-… »)
+03 /en/role-of-executor/
+03 même page, replis ouverts (« 03-en-role-of-executor-replis-… »)
+04 /en/how-to-make-a-will/
+04 même page, replis ouverts (« 04-en-how-to-make-a-will-replis-… »)
+-- téléphone neuf : mémoire vide, les gestes qui suivent sont tapés de zéro
+05 /en/ (gestes : choisir=#home-estate-jur=4 · taper=#home-estate-value=420000 · cliquer=[data-boutons]:has-text("valid will") [data-choix="2"] · cliquer=[data-boutons]:has-text("Married") [data-choix="1"] · taper=#home-estate-children=3)
+05 même page, replis ouverts (« 05-en-4-420000-valid-will-Married-3-replis-… »)
+-- téléphone neuf : mémoire vide, les gestes qui suivent sont tapés de zéro
+06 /en/ (gestes : choisir=#home-estate-jur=7 · taper=#home-estate-value=500000 · cliquer=[data-boutons]:has-text("valid will") [data-choix="2"] · cliquer=[data-boutons]:has-text("Married") [data-choix="0"] · taper=#home-estate-children=2)
+06 même page, replis ouverts (« 06-en-7-500000-valid-will-Married-2-replis-… »)
+-- téléphone neuf : mémoire vide, les gestes qui suivent sont tapés de zéro
+07 /en/ (gestes : choisir=#home-estate-jur=5 · taper=#home-estate-value=300000 · cliquer=[data-boutons]:has-text("valid will") [data-choix="1"])
+07 même page, replis ouverts (« 07-en-5-300000-valid-will-replis-… »)
