@@ -6,7 +6,7 @@ import { describe, expect, it } from 'vitest';
 import estate from '../src/lib/minis/estate';
 import { claimLabel, idx } from '../src/lib/minis/_kit';
 
-const run = (j: string, will: number) => estate().run({ jur: idx(j), value: 350000, will, spouse: 1, children: 2 } as never) as { head: string[]; rows: string[][] };
+const run = (j: Parameters<typeof idx>[0], will: number) => estate().run({ jur: idx(j), value: 350000, will, spouse: 1, children: 2 } as never) as { head: string[]; rows: string[][] };
 const recours = (r: { rows: string[][] }) => r.rows.find((x) => x[0] === claimLabel || x[0].startsWith('Can a relative'))?.[1];
 
 describe('outil de l’accueil : Irlande et Colombie-Britannique', () => {

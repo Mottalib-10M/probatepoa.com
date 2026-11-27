@@ -21,7 +21,9 @@ const brut = html ? text.replace(/<\/?p\b[^>]*>/gi, ' ').replace(/\s+/g, ' ').tr
 const coupe = replier(brut, { phrases: sentences });
 // Coupure au milieu d'une balise (« <a …>Art. 5. Voir</a> ») : rien n'est replié plutôt qu'un HTML cassé.
 const ouvert = (t: string) => (t.match(/<(a|strong|em|b|i|span|abbr)\b/gi) ?? []).length !== (t.match(/<\/(a|strong|em|b|i|span|abbr)>/gi) ?? []).length;
-const { tete, suite } = html && ouvert(coupe.tete) ? { tete: brut, suite: '' } : coupe;
+// probatepoa.com (2026-11-27) : un exemple en ligne (<span data-exemple-texte>, exemple-page.ts) est la partie repliée.
+const ex = brut.indexOf('<span data-exemple-texte');
+const { tete, suite } = ex > 0 ? { tete: brut.slice(0, ex).trim(), suite: brut.slice(ex) } : html && ouvert(coupe.tete) ? { tete: brut, suite: '' } : coupe;
 ---
 <div class={`clamp ${cls}`}>
   {suite && <input type="checkbox" id={id} class="clamp-toggle" />}

@@ -5,13 +5,13 @@ import { idx } from '../../lib/minis/_kit';
 export default defineGuide({
   id: 'probate-ireland', group: 'probate', order: 11, tool: 'probate-fee', defaults: { jur: idx('ie'), personal: 1 },
   related: ['enduring-power-of-attorney-ireland', 'letters-of-administration', 'probate-how-long', 'contentious-probate'],
-  sources: ['ieFees', 'ieTimes', 'ieApply', 'ieSuccession'],
+  sources: ['ieFees', 'ieCopies', 'ieTimes', 'ieApply', 'ieSuccession'],
   en: {
     slug: 'probate-ireland', nav: 'Probate in Ireland', card: 'Probate Office bands, the personal application double fee, waits.',
     title: 'Probate Ireland 2026: Probate Office fees and current waits',
     description: 'Probate in Ireland for 2026: Probate Office fee bands on the net estate, double fees for personal applications, current waits, and shares without a will.',
     h1: 'Probate in Ireland: the fee bands, personal applications and waiting times',
-    intro: (h) => `Probate in Ireland: the court fee doubles when you apply yourself (${fee(h, 'ie', 350000, true)} instead of ${fee(h, 'ie', 350000)} in this example), and a solicitor bills their own fee on top of the lower court fee. Say how you apply.`,
+    intro: (h) => `For probate in Ireland, the court fee doubles when you apply yourself (${fee(h, 'ie', 350000, true)} instead of ${fee(h, 'ie', 350000)} in this example), and a solicitor bills their own fee on top of the lower court fee. Say how you apply.`,
     resume: (h) => {
       const ie = J(h, 'ie');
       return `In Ireland the grant comes from the Probate Office of the High Court, in Dublin or a district registry. The fee depends on the net value of the Irish estate, under S.I. No. 80 of 2021: ${fee(h, 'ie', 100000)} up to ${cur(h, 'ie', 100000)}, rising by bands to ${fee(h, 'ie', 1000000)} at one million euros, then ${cur(h, 'ie', h.M.enVigueur(ie.probate).tiers![0][3])} more for every further half-million or part of it. Those are solicitor fees; a family member applying in person pays double, so ${fee(h, 'ie', 350000, true)} instead of ${fee(h, 'ie', 350000)} on an estate of ${cur(h, 'ie', 320000)}. The Courts Service publishes how far behind each office is: personal applicants currently wait about ${h.num(ie.wait!.appointmentWeeks![0])} to ${h.num(ie.wait!.appointmentWeeks![1])} weeks for an appointment, and the grant usually follows within ${h.num(ie.wait!.postWeeks!)} weeks. Before applying, the SA.2 form (a statement of what the person owned and owed) must be filed with Revenue, the tax office. Without a will, a spouse with children takes two thirds.`;
@@ -27,7 +27,7 @@ export default defineGuide({
       return `
 <h2>The fee bands</h2>
 ${h.table(['Net estate', 'Through a solicitor', 'Personal application'], rows, 'Probate Office fee by net value of the Irish estate', ['l', 'r', 'r'])}
-<p>The scale is item 3 of Part 8 in the ${h.src('ieFees', 'Fees Order of 2021')}; the doubling for personal applications is written into the same order. Other charges: official copies ${cur(h, 'ie', ie.copies!.official)}, sealed and certified copies of the will or grant ${cur(h, 'ie', ie.copies!.certified)}, a caveat ${cur(h, 'ie', ie.caveat as number)}. Net value means after debts and funeral expenses, and only the Irish estate counts.</p>
+<p>The scale is item 3 of Part 8 in the ${h.src('ieFees', 'Fees Order of 2021')}; the doubling for personal applications is written into the same order. Other charges: official copies ${cur(h, 'ie', ie.copies!.official)}, a sealed and certified copy of the will or of the grant ${cur(h, 'ie', ie.copies!.certified)} each (item 13 of the order; the ${h.src('ieCopies', 'Courts Service')} lists ${cur(h, 'ie', ie.copies!.certified * 2)} for the will and the grant together), a caveat ${cur(h, 'ie', ie.caveat as number)}. Net value means after debts and funeral expenses, and only the Irish estate counts.</p>
 
 <h2>Applying in person</h2>
 <ol>

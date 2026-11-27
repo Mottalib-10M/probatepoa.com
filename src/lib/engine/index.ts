@@ -11,14 +11,14 @@ type Raw = typeof P.jur;
 export type JurId = keyof Raw;
 export const JURS = Object.keys(P.jur) as JurId[];
 export interface Sched { from: string; src: string; strict?: boolean; bands: Array<[number | null, number]>; tiers?: Array<[number, number | null, number, number]>; add?: { over: number; add: number }; personalMult?: number; personalAdd?: { over: number; add: number } }
-export interface Poa { from: string; name: string; register: number; src: string; notify?: number; weeks?: number[]; lowIncome?: number; witnesses?: number; minAge?: number; objectionWeeks?: number; registerWithinMonths?: number; attorneyMinAge?: number }
-export interface Jur { id: JurId; name: string; country: string; cur: Devise; grant: string; probate: Sched[]; poa: Poa[] | null; wait: null | { weeks?: number[]; workingDays?: number; src: string; appointmentWeeks?: number[]; postWeeks?: number };
+export interface Poa { from: string; name: string; register: number; src: string; notify?: number; weeks?: number[]; lowIncome?: number; witnesses?: number; minAge?: number; objectionWeeks?: number; registerWithinMonths?: number; attorneyMinAge?: number; registerGst?: number }
+export interface Jur { id: JurId; name: string; country: string; cur: Devise; grant: string; probate: Sched[]; poa: Poa[] | null; wait: null | { weeks?: number[]; workingDays?: number; src: string; appointmentWeeks?: number[]; postWeeks?: number; loaWeeks?: number[]; published?: number[] };
   intestacy: { model: string; legacy?: Array<number | null>; share?: number[]; house?: number; furniture?: number; cash?: number[]; legalRights?: number[]; legacyOther?: number; src: string };
   contest: null | { months?: number; days?: number; from: 'grant' | 'death' | string; src: string };
   will: null | { age: number | null; witnesses: number; together: boolean; witnessGiftVoid: boolean; holograph?: boolean; src: string };
   smallEstate?: number; basis?: string; previousFee?: number | number[]; copies?: Record<string, number>; caveat?: number; [k: string]: unknown }
 
-export const jur = (id: JurId): Jur => ({ id, ...(P.jur[id] as unknown as Omit<Jur, 'id'>) });
+export const jur = (id: JurId): Jur => ({ id, ...(P.jur[id] as object) }) as Jur;
 export const today = () => BUILD_TODAY.slice(0, 10);
 
 /** Barème en vigueur à une date : le dernier dont `from` ≤ date (le premier si la date le précède). */

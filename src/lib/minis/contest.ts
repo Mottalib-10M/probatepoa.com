@@ -10,6 +10,8 @@ export default (): MiniSpec => ({
     { id: 'weeks', label: 'Weeks since the grant (or since the death, where the limit runs from the death)', def: 10, max: 520, unit: 'weeks' },
   ],
   exemple: (v) => `Example for a grant issued ${v.weeks} weeks ago in ${jur(jurOf(v)).name}`,
+  // La loi de chaque lieu (sources du site) : la demande se fait au tribunal, dans le délai.
+  ensuite: { texte: 'A claim is an application to the court, made before the time limit ends.' },
   run: (v) => {
     const id = jurOf(v), c = jur(id).contest;
     if (!c) return { head: ['Court time limit', 'None of this kind'], rows: [], note: id === 'sc' ? 'Scotland has no family provision claim: a spouse or child claims legal rights instead, which do not depend on the will.' : 'This place’s time limit is not covered on this site yet: check the statute or ask a lawyer.' };

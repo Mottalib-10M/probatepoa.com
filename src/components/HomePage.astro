@@ -11,6 +11,7 @@ import { P } from '../lib/engine/params';
 import { expliquer, expliquerTexte } from '../lib/mots-simples';
 import type { SourceKey } from '../lib/engine/params';
 import { AUTHOR_NAME } from '../data/site-config';
+import { libelleDp, libellesTrame } from '../lib/libelles-trame';
 import { faqSchema, organizationSchema, websiteSchema, webPageSchema, webApplicationSchema } from '../lib/seo';
 interface Props { lang: Locale }
 const { lang } = Astro.props;
@@ -18,6 +19,10 @@ const x = HOME[lang];
 const H = helpers(lang);
 const path = route('home', lang);
 const faqs = x.faqs(H);
+// Testeurs tour 08 (3/3) : les chiffres anglais (HMCTS, £) sous un résultat d'un autre pays. Ils sont l'exemple de la page :
+// étiquetés « Example: » et cachés à la première saisie dans l'outil (annoncerSaisie), gardés dans le paragraphe citable (§21).
+const [avant, ex = ''] = x.resume(H).split('<!--ex-->');
+const resume = `${expliquerTexte(avant)}<span data-exemple-texte="estate"><strong>${libelleDp(libellesTrame(lang).exempleTitre, lang)}</strong> ${expliquerTexte(ex)}</span>`;
 const keys: SourceKey[] = ['ewFees', 'ewFeesNews', 'scConfirm', 'niProbate', 'ieFees', 'nzFees', 'onEat', 'bcFee', 'abFees', 'opgFees', 'ewNetSum', 'ewIa4'];
 const sources = keys.map((k) => ({ name: P.sources[k].label.en, url: P.sources[k].url, published: (P.sources[k] as { published?: string }).published, retrieved: P.retrieved_at }));
 const jsonLd = [websiteSchema(lang), organizationSchema(lang), webPageSchema({ name: x.h1, description: x.description, path, lang }), webApplicationSchema({ name: x.h1, description: x.description, path, lang }), faqSchema(faqs, lang)];
@@ -29,7 +34,7 @@ const jsonLd = [websiteSchema(lang), organizationSchema(lang), webPageSchema({ n
   <p class="mb-3 text-base text-navy-900">Or go straight to the guide for: <Fragment set:html={[['grant-of-probate', 'England and Wales'], ['confirmation-scotland', 'Scotland'], ['probate-northern-ireland', 'Northern Ireland'], ['probate-ireland', 'Ireland'], ['probate-fees-ontario', 'Canada'], ['probate-australia', 'Australia'], ['probate-new-zealand', 'New Zealand']].map(([id, t]) => H.a(id, t)).join(' · ')} /></p>
   <p class="mb-3 rounded-lg border-l-4 border-accent-500 bg-navy-50 p-3 text-base text-navy-900"><strong>Husband, wife or partner died?</strong> Things in both your names (a joint bank account, a home in both names) usually pass straight to you, without probate (in Scotland, only where the title deeds or the account say so). Probate is for what was in their name alone.</p>
   <p class="mb-2 text-sm text-navy-700">Fees checked on {H.date(P.retrieved_at)}.</p>
-  <Clamp text={expliquerTexte(x.resume(H))} lang={lang} id="clamp-home" sentences={1} class="mb-3" />
+  <Clamp text={resume} lang={lang} id="clamp-home" sentences={1} class="mb-3" />
   <p class="mb-8 text-sm text-navy-700">Site published by <a href={route('about', lang)} class="underline">{AUTHOR_NAME}</a> (the company that runs this site), an independent publisher with no link to any court, law firm or will writer.</p>
   <details data-fond class="group mb-8">
     <summary class="flex cursor-pointer list-none items-center justify-between gap-3 rounded-lg border border-accent-300 bg-accent-50 px-4 py-3 text-base font-semibold text-navy-900 [&::-webkit-details-marker]:hidden"><span>Read how it works and the rules (legal words explained in plain English)</span><span aria-hidden="true" class="shrink-0 transition-transform group-open:rotate-180">▾</span></summary>

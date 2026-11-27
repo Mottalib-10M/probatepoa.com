@@ -182,6 +182,13 @@
    },
    "published": "2021-02-23"
   },
+  "ieCopies": {
+   "url": "https://www.courts.ie/guides/probate-fees",
+   "label": {
+    "en": "Courts Service, Probate fees (copy fees)"
+   },
+   "retrieved": "2026-11-27"
+  },
   "ieTimes": {
    "url": "https://www.courts.ie/guides/probate-processing-times",
    "label": {

@@ -152,3 +152,6 @@ summary::-webkit-details-marker { display: none; }
 .hero-carte :is(h1, p) { color: inherit; }
 .hero-carte a { color: var(--color-accent-700); }
 .prose h2 { font-family: var(--font-serif); border-bottom: 3px solid var(--color-flag-red); padding-bottom: 0.2em; }
+
+/* probatepoa.com (2026-11-27) : exemple en ligne caché à la saisie, plus rien à déplier. */
+.clamp:has([data-exemple-texte][hidden]) .clamp-more { display: none; }
