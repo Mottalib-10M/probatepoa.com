@@ -160,3 +160,5 @@ main:has(:is(.hero, .hero-band, .bandeau, [data-hero])) > [data-fil] { backgroun
 main:has(:is(.hero, .hero-band, .bandeau, [data-hero])) > [data-fil] :is(nav, ol, li, a, span, p, time) { color: #fff !important; }
 main:has(:is(.hero, .hero-band, .bandeau, [data-hero])) > [data-fil] + div, main:not(:has(> [data-fil])) > div:first-child:has(:is(.hero, .hero-band, .bandeau, [data-hero])) { padding-top: 0 !important; }
 main > [data-hero] { margin-top: 0 !important; }
+/* 2026-11-29 : le fil d'Ariane posé dans le bandeau ne repousse pas le premier champ sous la ligne de flottaison (check-premier-ecran). */
+main > [data-fil] + [data-hero] > div { padding-top: .75rem; }
