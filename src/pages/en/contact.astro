@@ -1,4 +1,5 @@
 ---
+import Hero from '../../components/Hero.astro';
 import PageLayout from '../../layouts/PageLayout.astro';
 import LegalIdentity from '../../components/LegalIdentity.astro';
 import { AUTHOR_NAME, CONTACT_EMAIL, LAST_UPDATED, SITE_NAMES } from '../../data/site-config';
@@ -6,8 +7,8 @@ import { route } from '../../i18n/routes';
 const lang = 'en';
 ---
 <PageLayout title={`Contact – ${SITE_NAMES[lang]}`} description="Write to the publisher of Probate POA: report a fee order that has changed, a share worked out wrongly, a question on the method, or ask to embed the probate fee calculator." lang={lang} noindex={true} breadcrumbs={[{ label: 'Contact' }]} showAuthor={false}>
+  <Hero h1="Contact" slot="hero" />
   <div class="prose prose-slate max-w-none">
-    <h1>Contact</h1>
     <p>One address, read every week: <a href={`mailto:${CONTACT_EMAIL}`}>{CONTACT_EMAIL}</a>. We are not a law firm, a court or a will writer: we cannot apply for a grant, register a power of attorney or advise on a particular estate.</p>
     <h2>Reporting an error</h2>
     <p>Send the link to the fee order, statute or registry page that shows a different figure, and the page of ours where you saw it. Please send no will, death certificate or name of the person who died: we do not need them. What happens next is set out in the <a href={route('editorial', lang)}>editorial policy</a>.</p>

@@ -1,4 +1,5 @@
 ---
+import Hero from '../../components/Hero.astro';
 import PageLayout from '../../layouts/PageLayout.astro';
 import { AUTHOR_NAME, CONTACT_EMAIL, AUTHOR_ROLE, SITE_NAMES } from '../../data/site-config';
 import { route } from '../../i18n/routes';
@@ -8,7 +9,7 @@ import { P } from '../../lib/engine/params';
 const lang = 'en';
 ---
 <PageLayout title="Probate POA: who is behind the probate fee calculators" description="Who publishes Probate POA, why one site covers probate, powers of attorney and wills in five countries, and where each fee and time limit on it comes from." lang={lang} jsonLd={[personSchema(lang), organizationSchema(lang), profilePageSchema({ path: route('about', lang), lang }), breadcrumbSchema([{ name: 'Home', path: route('home', lang) }, { name: 'About', path: route('about', lang) }])]} breadcrumbs={[{ label: 'About' }]}>
-  <header class="mb-6"><h1 class="text-3xl font-bold text-navy-900 md:text-4xl">About {SITE_NAMES[lang]}</h1></header>
+  <Hero h1={`About ${SITE_NAMES[lang]}`} slot="hero" />
   <div class="prose prose-slate max-w-none">
     <div class="not-prose mb-6"><p class="text-lg font-semibold text-navy-900">{AUTHOR_NAME}</p><p class="text-navy-700">{AUTHOR_ROLE[lang]}</p></div>
     <p>{SITE_NAMES[lang]} is published by Radif Partners. It answers the practical questions that land on whoever is sorting out an estate or planning for a parent: what will the court charge, how long will it take, who inherits if there is no will, and what does registering a power of attorney cost here.</p>

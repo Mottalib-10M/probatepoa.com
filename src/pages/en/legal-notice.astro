@@ -1,4 +1,5 @@
 ---
+import Hero from '../../components/Hero.astro';
 import PageLayout from '../../layouts/PageLayout.astro';
 import LegalIdentity from '../../components/LegalIdentity.astro';
 import { AUTHOR_NAME, CLARITY_ID, CONTACT_EMAIL, GA4_ID, LAST_UPDATED, LEGAL, SITE_NAMES, SITE_URL } from '../../data/site-config';
@@ -6,8 +7,8 @@ import { route } from '../../i18n/routes';
 const lang = 'en';
 ---
 <PageLayout title={`Legal notice – ${SITE_NAMES[lang]}`} description="Who publishes Probate POA, who hosts it, what the calculators do and do not do, which official fee orders and statutes are reused, and the limits of liability." lang={lang} noindex={true} breadcrumbs={[{ label: 'Legal notice' }]} showAuthor={false}>
+  <Hero h1="Legal notice" slot="hero" />
   <div class="prose prose-slate max-w-none">
-    <h1>Legal notice</h1>
     <p>Publisher identification under French law (Loi pour la confiance dans l’économie numérique, article 6).</p>
     <h2>Publisher</h2>
     <LegalIdentity lang={lang} />

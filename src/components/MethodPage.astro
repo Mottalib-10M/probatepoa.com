@@ -1,5 +1,6 @@
 ---
 /** Méthode et sources (page de confiance, RECETTE §8.2) : d'où vient chaque barème, comment le moteur calcule, tests, limites. */
+import Hero from './Hero.astro';
 import PageLayout from '../layouts/PageLayout.astro';
 import { route, type Locale } from '../i18n/routes';
 import { P } from '../lib/engine/params';
@@ -20,7 +21,7 @@ const ie = M.probateFee('ie', 1200000), ieP = M.probateFee('ie', 1200000, { pers
 const ew = M.intestacy('ew', 500000, { spouse: true, children: 2, parents: false });
 ---
 <PageLayout title={title} description={description} lang={lang} jsonLd={[webPageSchema({ name: h1, description, path, lang }), breadcrumbSchema([{ name: 'Home', path: route('home', lang) }, { name: h1, path }])]} breadcrumbs={[{ label: h1 }]}>
-  <header class="mb-6"><h1 class="text-3xl font-bold text-navy-900 md:text-4xl">{h1}</h1></header>
+  <Hero h1={h1} slot="hero" />
   <div class="prose prose-slate max-w-none">
     <p>Every amount on this site lives in one file, <code>src/data/params-2026.json</code>, read against the official texts on {d(P.retrieved_at)}. No page types a fee by hand: the text and the calculators both read that file, so they cannot disagree.</p>
     <h2>1. Which fee applies on which day</h2>
