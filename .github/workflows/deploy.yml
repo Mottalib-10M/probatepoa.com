@@ -9,6 +9,9 @@ on:
     workflows: [update-data]
     types: [completed]
   workflow_dispatch:
+  # Le barème « du jour » est pris à la date du build : un build par mois bascule seul aux dates d'effet (1er avril, 1er juillet).
+  schedule:
+    - cron: '15 3 1 * *'
 
 permissions:
   contents: read

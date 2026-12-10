@@ -36,7 +36,7 @@ ${h.table(['Net estate', 'Through a solicitor', 'Personal application'], rows, '
 <li>Wait for an appointment, at which you swear the papers and pay the fee.</li>
 <li>The grant arrives by post.</li>
 </ol>
-<p>The ${h.src('ieApply', 'Courts Service guide')} lists the cases that must go through a solicitor. The online portal is open to solicitors only, which is partly why their applications move faster: about three to four weeks from lodgement, against months for personal applicants.</p>
+<p>The ${h.src('ieApply', 'Courts Service guide')} lists the cases that must go through a solicitor. The online portal is open to solicitors only, which is partly why their applications move faster: about ${h.num(ie.wait!.portalWeeks![0])} to ${h.num(ie.wait!.portalWeeks![1])} weeks from lodgement (${h.src('ieTimes', 'Courts Service')}), against months for personal applicants.</p>
 
 <h2>Current waiting times</h2>
 <p>The ${h.src('ieTimes', 'processing times page')} gives the date of application each office is now working on, separately for solicitor and personal applications, and the appointment wait. Check it before chasing.</p>

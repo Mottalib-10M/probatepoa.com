@@ -1,0 +1,44 @@
+[
+ {
+  "page": "/en/probate-ireland/",
+  "chiffre": "délais du Probate Office (rendez-vous, portail, date de dépôt traitée)",
+  "source": "https://www.courts.ie/guides/probate-processing-times",
+  "relireLe": "2027-01-11"
+ },
+ {
+  "page": "/en/probate-nsw/",
+  "chiffre": "dates de dépôt en cours de traitement (probate, letters of administration)",
+  "source": "https://supremecourt.nsw.gov.au/wills-probate.html",
+  "relireLe": "2027-01-11"
+ },
+ {
+  "page": "/en/probate-victoria/",
+  "chiffre": "délai réel du Probate Office (« late November 2026 »)",
+  "source": "https://www.supremecourt.vic.gov.au/wills-and-probate/support/probate-faqs",
+  "relireLe": "2027-01-11"
+ },
+ {
+  "page": "/en/confirmation-scotland/",
+  "chiffre": "bascule au barème du 1er avril 2027 (362 / 726 £) et procuration à 102 £",
+  "source": "https://www.legislation.gov.uk/ssi/2026/74/made",
+  "relireLe": "2027-04-01"
+ },
+ {
+  "page": "/en/probate-northern-ireland/",
+  "chiffre": "bascule au barème du 1er avril 2027 (333 £ + 83 £, EPA 193 £)",
+  "source": "https://www.legislation.gov.uk/nisr/2026/35/made",
+  "relireLe": "2027-04-01"
+ },
+ {
+  "page": "/en/probate-australia/",
+  "chiffre": "frais 2027-28 de chaque État au 1er juillet 2027 (NSW, Victoria, Queensland, WA, SA, Tasmanie, ACT, NT), seuil des petites successions et legs légal du Victoria",
+  "source": "barèmes des Supreme Courts",
+  "relireLe": "2027-06-21"
+ },
+ {
+  "page": "/en/probate-new-zealand/",
+  "chiffre": "frais de la High Court (dernier changement le 1er juillet 2026)",
+  "source": "https://www.legislation.govt.nz/secondary-legislation/pco-drafted/2013/226/en/latest/",
+  "relireLe": "2027-06-21"
+ }
+]

@@ -194,7 +194,7 @@
    "label": {
     "en": "Courts Service, Probate processing times"
    },
-   "published": "2026-11-23"
+   "published": "2026-12-07"
   },
   "ieApply": {
    "url": "https://www.courts.ie/guides/how-to-apply-for-probate",
@@ -417,7 +417,7 @@
    }
   },
   "qldFees": {
-   "url": "https://www.courts.qld.gov.au/fees-in-the-courts/supreme-court-fees",
+   "url": "https://www.courts.qld.gov.au/going-to-court/court-resources/fees/fees-in-the-courts/supreme-court-fees",
    "label": {
     "en": "Queensland Courts, Supreme Court fees 2026-27"
    }
@@ -879,7 +879,11 @@
      10,
      12
     ],
-    "postWeeks": 3
+    "postWeeks": 3,
+    "portalWeeks": [
+     6,
+     7
+    ]
    },
    "intestacy": {
     "model": "share",

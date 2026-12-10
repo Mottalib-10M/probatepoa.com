@@ -10,7 +10,8 @@ export const CURRENCY = 'GBP';
 export const YEAR = 2026;
 /** Année de création du site — signal d'ancienneté (RECETTE §8.0). */
 export const SITE_FOUNDED = '2026-11-25';
-export const LAST_UPDATED = '2026-11-25';
+/** Date du dernier vrai changement du contenu, tirée de git par scripts/date-maj.mjs (MASTERFACTORY IV.8.2). */
+export { date as LAST_UPDATED } from './date-maj.json';
 export const AUTHOR_NAME = 'Radif Partners';
 export const AUTHOR_ROLE: Record<string, string> = {"en": "Publisher of independent probate, power of attorney and will cost calculators for the UK, Ireland, Canada, Australia and New Zealand"};
 export const AUTHOR_DESC: Record<string, string> = {"en": "Radif Partners reads the court fee orders, probate registry notices and public guardian fee pages of each jurisdiction, from the HMCTS probate fee in England and Wales to the Probate Office bands in Victoria, dates every figure with the day it takes effect, and turns them into calculators that give the official cost, the waiting time and who inherits without a will. No solicitor, will writer or probate firm pays for the site, and it gives no legal advice."};

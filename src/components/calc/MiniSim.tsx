@@ -104,7 +104,9 @@ export default function MiniSim({ kind, lang = 'en', href, title, idPrefix = 'm'
       <p className="text-base font-semibold text-navy-900">{title ?? spec.title}</p>
       <div className="mt-3 grid gap-5 sm:grid-cols-2 [&>*]:min-w-0">
         <form className="space-y-3" onSubmit={(e) => e.preventDefault()}>
-          {visibles.filter((i) => !dansRepli(i)).map(champ)}
+          {visibles.some((i) => i.demi)
+            ? <div className="grid gap-3 lg:grid-cols-2">{visibles.filter((i) => !dansRepli(i)).map((i) => <div key={i.id} className={i.demi ? 'min-w-0' : 'min-w-0 lg:col-span-2'}>{champ(i)}</div>)}</div>
+            : visibles.filter((i) => !dansRepli(i)).map(champ)}
           {/* probatepoa.com : sous les champs, pas au-dessus (premier champ dans le premier écran sur ordinateur). */}
           {fixes.map((i) => (
             <p key={i.id} data-fixe className="flex flex-wrap items-baseline gap-x-3 gap-y-1 rounded-lg bg-accent-50 px-3 py-2 text-sm text-navy-700">

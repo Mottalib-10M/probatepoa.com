@@ -31,7 +31,10 @@ export interface MiniInput { id: string; label: string; def: number; unit?: stri
   groupe?: boolean;
   /** 2026-11-27 (eigenanteilrechner.de) — garde le champ en liste même à 5 options au plus : choix de nombres (années,
    *  nombre d'enfants, d'yeux), où des boutons n'apportent rien. */
-  liste?: boolean }
+  liste?: boolean;
+  /** 2026-12-10 (probatepoa.com, will-check) — champ court : deux `demi` qui se suivent partagent une ligne à partir de 1024 px,
+   *  pour que la colonne des champs ne dépasse pas de loin le panneau de résultat. */
+  demi?: boolean }
 /** 2026-11-27 — ligne « Étape suivante » sous le résultat : ce que le lecteur fait maintenant, lien facultatif. */
 export interface Ensuite { texte: string; lien?: [string, string] }
 export interface MiniOut { head: [string, string];
